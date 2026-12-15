@@ -457,6 +457,7 @@
   }
   function refreshPage() {
     if (!cfg) return;
+    if (cfg.onWall) cfg.onWall();
     var box = cfg.wallBar; if (!box) return;
     if (!photo) { box.hidden = true; decorate(cfg.grid); return; }
     var on = ls("wb_mw_grid") !== 0;
@@ -484,6 +485,8 @@
     },
     open: open,
     has: function () { return !!photo; },
+    /* the saved wall photo and where designs sit on it (for the Dial's "Your wall" window) */
+    wallPic: function () { return photo && wall ? { src: wall.data, x: place.x, y: place.y } : null; },
     decorate: function () { if (cfg) decorate(cfg.grid); },
     /* called by the catalogue when a design pop-up opens */
     noteOpen: function () {
