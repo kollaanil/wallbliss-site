@@ -210,6 +210,40 @@
   .vt-tog { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; background: var(--surface); flex: none; }
   .vt-tog button { width: 38px; height: 34px; border: 0; border-radius: 999px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
   .vt-tog button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  /* ---------- Design Dial: spin a wheel of thumbnails; the picked design fills the stage ---------- */
+  .dialv { display: grid; gap: 10px; max-width: 720px; margin: 0 auto; padding: 4px 0 8px; }
+  .dialv[hidden] { display: none; }
+  .dl-stage { position: relative; }
+  .dl-hero { position: relative; display: grid; place-items: center; width: 100%; height: 300px; padding: 0; border: 0; border-radius: 20px; cursor: zoom-in;
+    background: radial-gradient(120% 90% at 50% 30%, var(--surface), var(--wall)); }
+  .dl-hero img { position: absolute; inset: 0; margin: auto; max-width: 88%; max-height: 86%; object-fit: contain; border-radius: 3px; box-shadow: 0 14px 26px -10px rgba(0,0,0,.45); transition: opacity .2s, transform .3s var(--ease-out); }
+  .dl-hero img.out { opacity: 0; transform: scale(.96); }
+  .dl-tap { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(255,253,249,.9); box-shadow: 0 2px 8px -3px rgba(0,0,0,.3); font-size: .7rem; font-weight: 600; color: var(--muted); }
+  .dl-win { position: absolute; right: 10px; top: 10px; width: 66px; padding: 0; border: 0; background: none; text-align: center; cursor: pointer; z-index: 2; }
+  .dl-wf { position: relative; display: block; width: 66px; height: 74px; border-radius: 14px; overflow: hidden; border: 3px solid #fff; background: #ddd center / cover;
+    box-shadow: 0 12px 24px -8px rgba(0,0,0,.5), 0 0 0 2px var(--accent); }
+  .dl-wf img { position: absolute; left: 18%; top: 24%; width: 64%; }
+  .dl-win small { position: relative; display: inline-block; margin-top: -9px; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff; font: 700 .56rem var(--font-body); }
+  .dl-info { display: flex; gap: 12px; align-items: flex-start; padding: 0 2px; min-height: 76px; }
+  .dl-t { flex: 1; min-width: 0; }
+  .dl-t h3 { font-size: 1.15rem; line-height: 1.2; margin: 3px 0 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .dl-t .meta { font-size: .8rem; color: var(--muted); }
+  .dl-heart { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+  .dl-heart svg { width: 20px; height: 20px; }
+  .dl-heart[aria-pressed="true"] { color: #D2493F; } .dl-heart[aria-pressed="true"] path { fill: currentColor; }
+  .dl-track { position: relative; height: 176px; overflow: hidden; touch-action: pan-y; cursor: grab; margin-inline: calc(-1 * var(--gutter)); outline: none; }
+  .dl-track svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .dl-th { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0; border: 2px solid #fff; border-radius: 14px; overflow: hidden;
+    background: var(--wall); box-shadow: 0 6px 14px -6px rgba(0,0,0,.45); cursor: pointer; will-change: transform; }
+  .dl-th img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .dl-th[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15,107,110,.25), 0 10px 20px -6px rgba(0,0,0,.5); }
+  .dl-ctr { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 700 .7rem var(--font-body); white-space: nowrap; pointer-events: none; }
+  .dl-hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: .66rem; font-weight: 600; color: var(--faint); pointer-events: none; }
+  body.dial-on .wa-bar .mw-wa-btn, body.dial-on #mw-wallbar { display: none; }
+  @media (max-width: 560px) {   /* phones: room for the whole dial on the first screen; "1 / 84" on the dial replaces the count line */
+    body.dial-on .crumbs, body.dial-on #status { display: none; }
+    .dl-track { height: 156px; }
+  }   /* the "Your wall" window does this job in the Dial */
 
   .card { display: grid; gap: 8px; align-content: start; min-width: 0; }
   .thumb { position: relative; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 8px; overflow: hidden; background: var(--wall); cursor: zoom-in; border: 0; padding: 0; width: 100%; display: block; }
@@ -303,12 +337,21 @@
   </div>
 
   <div class="wrap">
-    <div class="status"><div class="status-l"><span id="status" aria-live="polite"></span><span class="sortbar" id="sortbar" role="group" aria-label="Sort designs"></span><div class="active-tags" id="tags"></div></div><span class="status-r"><button class="share-btn" id="q-share" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share these designs</button><button class="linkbtn" id="clear" type="button" hidden>Clear all</button><span class="vt-tog" role="group" aria-label="View"><button type="button" data-view="small" aria-label="Small pictures" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button type="button" data-view="large" aria-label="Large pictures" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5"/><rect x="3" y="17" width="18" height="4" rx="1.5"/></svg></button></span></span></div>
+    <div class="status"><div class="status-l"><span id="status" aria-live="polite"></span><span class="sortbar" id="sortbar" role="group" aria-label="Sort designs"></span><div class="active-tags" id="tags"></div></div><span class="status-r"><button class="share-btn" id="q-share" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share these designs</button><button class="linkbtn" id="clear" type="button" hidden>Clear all</button><span class="vt-tog" role="group" aria-label="View"><button type="button" data-view="dial" aria-label="Design dial" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0"/><circle cx="12" cy="17" r="2" fill="currentColor"/></svg></button><button type="button" data-view="small" aria-label="Small pictures" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button type="button" data-view="large" aria-label="Large pictures" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5"/><rect x="3" y="17" width="18" height="4" rx="1.5"/></svg></button></span></span></div>
     <p class="search-note" id="search-note" hidden></p>
     <div class="mw-wallbar" id="mw-wallbar" hidden></div>
     <section class="toprow" id="toprow" hidden><div class="tr-h"><h2 id="toprow-t"></h2></div><div class="tr-list" id="toprow-list"></div></section>
     <div class="grid" id="grid">
     </div>
+    <section class="dialv" id="dialv" hidden aria-label="Design dial">
+      <div class="dl-stage">
+        <button type="button" class="dl-hero" id="dl-hero"><img id="dl-img" alt=""><span class="dl-tap">Tap for details</span></button>
+        <button type="button" class="dl-win" id="dl-win" aria-label="See this design on your wall"><span class="dl-wf" id="dl-wf"><img id="dl-wimg" alt=""></span><small>Your wall</small></button>
+      </div>
+      <div class="dl-info"><div class="dl-t"><div class="tags" id="dl-tags"></div><h3 id="dl-name"></h3><div class="meta" id="dl-meta"></div></div>
+        <button type="button" class="dl-heart" id="dl-heart" aria-pressed="false" aria-label="Add to shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+      <div class="dl-track" id="dl-track" role="listbox" aria-label="Designs: drag sideways or use the arrow keys" tabindex="0"><svg id="dl-ring" aria-hidden="true"><circle fill="none" stroke="rgba(70,45,20,.22)" stroke-width="1.5" stroke-dasharray="2 7"/></svg><span class="dl-ctr" id="dl-ctr"></span><span class="dl-hint">⟵ spin the dial ⟶</span></div>
+    </section>
   </div>
 </main>
 
@@ -544,14 +587,108 @@
   }
   document.getElementById("toprow").addEventListener("click", function (e) { var b = e.target.closest("[data-open]"); if (b) { openDesign(b.dataset.open); WB.track("toprow_open", { code: b.dataset.open }); } });
   /* small / large pictures (remembered on this device); large uses the full picture so it stays sharp */
-  var big = false; try { big = localStorage.getItem("wb_view") === "large"; } catch (e) {}
-  function setBig(on, rerender) {
-    big = on; grid.classList.toggle("big", on);
-    document.querySelectorAll(".vt-tog [data-view]").forEach(function (b) { b.setAttribute("aria-pressed", (b.dataset.view === "large") === on); });
-    try { localStorage.setItem("wb_view", on ? "large" : "small"); } catch (e) {}
-    if (rerender) { render(); WB.track("view_size", { size: on ? "large" : "small" }); }
+  /* view: "dial" (first on phones), "small" or "large" grid. A new key, so phones that saved "small" before the Dial still start on it. */
+  var mode = ""; try { mode = localStorage.getItem("wb_view2") || ""; } catch (e) {}
+  if (["dial", "small", "large"].indexOf(mode) < 0) mode = matchMedia("(max-width: 560px)").matches ? "dial" : "small";
+  var big = mode === "large";
+  function setMode(m, rerender) {
+    mode = m; big = m === "large"; grid.classList.toggle("big", big);
+    document.querySelectorAll(".vt-tog [data-view]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === m); });
+    if (rerender) { try { localStorage.setItem("wb_view2", m); } catch (e) {} render(); WB.track("view_size", { size: m }); }
   }
-  document.querySelector(".vt-tog").addEventListener("click", function (e) { var b = e.target.closest("[data-view]"); if (b) setBig(b.dataset.view === "large", true); });
+  document.querySelector(".vt-tog").addEventListener("click", function (e) { var b = e.target.closest("[data-view]"); if (b && b.dataset.view !== mode) setMode(b.dataset.view, true); });
+
+  /* ---------- Design Dial ---------- */
+  var dialv = document.getElementById("dialv");
+  var Dial = (function () {
+    var track = document.getElementById("dl-track"), ring = document.getElementById("dl-ring"), hero = document.getElementById("dl-img");
+    var items = [], els = [], pos = 0, anim = 0, cur = -1, moved = false, W = 0, H = 0, R = 300, cx = 0, cy = 0, STEP = 16 * Math.PI / 180;
+    function size() {
+      W = track.clientWidth; H = track.clientHeight; R = Math.max(260, Math.min(W * 0.85, 420)); cx = W / 2; cy = H + R - (H < 170 ? 106 : 116);
+      ring.setAttribute("width", W); ring.setAttribute("height", H);
+      var c = ring.firstElementChild; c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", R);
+    }
+    /* the picture takes whatever height is left, so the dial sits above the bottom bar on the first screen */
+    function fit() {
+      var h = document.getElementById("dl-hero"), wb = document.querySelector(".wa-bar"), top = dialv.getBoundingClientRect().top + scrollY;
+      var bottom = innerHeight - (wb && getComputedStyle(wb).display !== "none" ? 96 : 16);
+      var room = bottom - top - document.querySelector(".dl-info").offsetHeight - track.offsetHeight - 20;
+      h.style.height = Math.round(Math.max(180, Math.min(room, 480))) + "px";
+    }
+    function wrap(x) { var n = items.length; if (n < 2) return 0; x = ((x % n) + n) % n; return x > n / 2 ? x - n : x; }
+    function sel() { var n = items.length; return n ? ((Math.round(pos) % n) + n) % n : -1; }
+    function draw() {
+      els.forEach(function (e, k) {
+        var rel = wrap(k - pos), a = -Math.PI / 2 + rel * STEP, ar = Math.abs(rel);
+        var x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+        if (ar < 6 && !e.firstChild.getAttribute("src")) e.firstChild.src = e.dataset.src;
+        e.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + (rel * 16).toFixed(1) + "deg) scale(" + Math.max(0.55, 1.3 - ar * 0.2).toFixed(3) + ")";
+        e.style.opacity = ar > 4.4 ? 0 : (1 - ar * 0.12).toFixed(2); e.style.zIndex = 100 - Math.round(ar * 10);
+        e.tabIndex = -1;
+      });
+      var s = sel();
+      els.forEach(function (e, k) { e.setAttribute("aria-selected", k === s); });
+      if (s !== cur) { cur = s; show(items[s]); document.getElementById("dl-ctr").textContent = (s + 1) + " / " + items.length; }
+    }
+    function show(d) {
+      if (!d) return;
+      var t = WB.thumb(d) || d.img;
+      hero.classList.add("out");
+      setTimeout(function () {
+        if (items[cur] !== d) return;
+        hero.src = t; hero.alt = d.name + " wall design"; hero.classList.remove("out");
+        if (t !== d.img) { var full = new Image(); full.onload = function () { if (items[cur] === d) hero.src = d.img; }; full.src = d.img; }
+      }, 110);
+      document.getElementById("dl-tags").innerHTML = badge(d) + '<span class="code-t">' + d.code + '</span>';
+      document.getElementById("dl-name").textContent = d.name;
+      document.getElementById("dl-meta").textContent = d.spaces.slice(0, 2).map(function (s) { return label("spaces", s); }).join(" · ");
+      document.getElementById("dl-wimg").src = t;
+      heart();
+    }
+    function heart() { var d = items[cur]; if (d) document.getElementById("dl-heart").setAttribute("aria-pressed", WB.shortlist.has(d.code)); }
+    function wallPic() {
+      var w = WB.myWall && WB.myWall.wallPic && WB.myWall.wallPic(), f = document.getElementById("dl-wf");
+      f.style.backgroundImage = "url(" + (w ? w.src : "assets/img/ba-before-m.jpg") + ")";
+      f.style.backgroundPosition = w ? Math.round(w.x * 100) + "% " + Math.round(w.y * 100) + "%" : "center";
+    }
+    function animTo(t) {
+      cancelAnimationFrame(anim);
+      (function step() { pos += (t - pos) * 0.2; if (Math.abs(t - pos) < 0.003) { pos = t; draw(); return; } draw(); anim = requestAnimationFrame(step); })();
+    }
+    function go(k) { animTo(pos + wrap(k - pos)); }
+    function load(list) {
+      var keep = items[cur] ? items[cur].code : null;
+      items = list; els.forEach(function (e) { e.remove(); });
+      els = list.map(function (d, k) {
+        var e = document.createElement("button"); e.type = "button"; e.className = "dl-th"; e.setAttribute("role", "option");
+        e.setAttribute("aria-label", d.name); e.dataset.src = WB.thumb(d) || d.img; e.innerHTML = '<img alt="">';
+        e.onclick = function () { if (!moved) go(k); };
+        track.appendChild(e); return e;
+      });
+      var k = -1; if (keep) list.some(function (d, i) { if (d.code === keep) { k = i; return true; } });
+      cancelAnimationFrame(anim); pos = k > -1 ? k : 0; cur = -1; fit(); size(); wallPic(); draw();
+    }
+    var sx = null, sp = 0, lx = 0, v = 0;
+    track.addEventListener("pointerdown", function (e) { sx = e.clientX; sp = pos; lx = e.clientX; v = 0; moved = false; cancelAnimationFrame(anim); });
+    addEventListener("pointermove", function (e) {
+      if (sx === null) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true;
+      v = e.clientX - lx; lx = e.clientX; pos = sp - dx / (R * STEP); draw();
+    });
+    function end() { if (sx === null) return; sx = null; if (moved) animTo(Math.round(pos - v / 10)); else animTo(Math.round(pos)); }
+    addEventListener("pointerup", end); addEventListener("pointercancel", end);
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); animTo(Math.round(pos) + (e.key === "ArrowRight" ? 1 : -1)); }
+      else if (e.key === "Enter" && items[cur]) openDesign(items[cur].code);
+    });
+    addEventListener("resize", function () { if (!dialv.hidden) { fit(); size(); draw(); } });
+    document.getElementById("dl-hero").onclick = function () { if (items[cur]) openDesign(items[cur].code); };
+    document.getElementById("dl-win").onclick = function () { if (items[cur]) WB.myWall.open(items[cur].code, "dial"); };
+    document.getElementById("dl-heart").onclick = function () {
+      var d = items[cur]; if (!d) return; var on = WB.shortlist.toggle(d.code); heart(); syncHearts();
+      WB.notify(on ? "Added to shortlist ♥" : "Removed from shortlist", on ? { ms: 5000, action: WB.myWall.heartAction(d.code) } : {});
+    };
+    return { load: load, heart: heart, wallPic: wallPic, code: function () { return items[cur] ? items[cur].code : null; } };
+  })();
   function render() {
     state.q = q.value.trim().toLowerCase();
     var pool = DATA.filter(function (d) { return matches(d, state.f); }), list, r = null;
@@ -564,7 +701,10 @@
       return popular(b.d) - popular(a.d) || WB.byNewest(a.d, b.d);
     });
     lastCount = list.length; shown = list.map(function (x) { return x.d; });
-    topRow(list);
+    var dialList = mode === "dial" ? shown.filter(function (d) { return d.img; }) : [];
+    var dialOn = dialList.length > 0;            /* no results: the grid shows its "describe your idea" card instead */
+    document.body.classList.toggle("dial-on", dialOn); grid.hidden = dialOn; dialv.hidden = !dialOn;
+    if (dialOn) { document.getElementById("toprow").hidden = true; Dial.load(dialList); } else topRow(list);
     grid.classList.toggle("tall", state.f.shape.length === 1 && state.f.shape[0] === "portrait");
     grid.innerHTML = "";
     list.forEach(function (x) { grid.appendChild(card(x.d)); });
@@ -847,6 +987,7 @@
     document.getElementById("sl-count-2").textContent = "(" + a.length + ")";
     document.getElementById("sl-count").hidden = !a.length;
     grid.querySelectorAll("[data-heart]").forEach(function (h) { h.setAttribute("aria-pressed", a.indexOf(h.dataset.heart) > -1); });
+    Dial.heart();
   }
   function slMessage() {
     var a = WB.shortlist.all(), size = document.getElementById("sl-size").value.trim(), area = document.getElementById("sl-area").value.trim();
@@ -911,11 +1052,12 @@
   else if (qs.get("room") && SPACE_WORDS[qs.get("room")]) state.f.spaces = [qs.get("room")];
   WB.myWall.init({
     designs: function () { return shown.length ? shown : DATA; }, byCode: BY,
-    first: function () { return (shown[0] || DATA[0]).code; }, current: function () { return cur && dlg.open ? cur.code : null; },
+    first: function () { return (shown[0] || DATA[0]).code; }, current: function () { return cur && dlg.open ? cur.code : (!dialv.hidden && Dial.code()) || null; },
     grid: grid, wallBar: document.getElementById("mw-wallbar"),
-    onClose: function () { syncHearts(); if (cur && dlg.open) { heartBtn(); setView(view); } }
+    onClose: function () { syncHearts(); if (cur && dlg.open) { heartBtn(); setView(view); } },
+    onWall: function () { Dial.wallPic(); }
   });
-  setBig(big, false);
+  setMode(mode, false);
   setScores({});
   fetch("assets/scores.json?d=" + new Date().toISOString().slice(0, 10)).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j && j.scores && Object.keys(j.scores).length) { setScores(j.scores); render(); } }).catch(function () {});
