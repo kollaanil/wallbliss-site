@@ -138,7 +138,7 @@ Until a page is set, it keeps its built-in card.
 - The Dial: thumbnails on a curved wheel at the bottom. Drag sideways (or tap a thumbnail, or use ← → keys) and the picked design fills the picture above, with its label, code, name, rooms and heart. Tapping the picture opens the normal design pop-up.
 - It follows the same search, rooms, shape, filters and sort as the grid. "1 / 84" on the dial is the count. With no results it falls back to the grid's "describe your idea" card.
 - **Your wall** window (top-right of the picture): the customer's saved wall photo (or a sample wall) with the design on it; tap opens My Wall. While the Dial is on, the bottom bar's "📷 Try on wall" button and the "Your wall ✓" strip are hidden, as the window does that job.
-- The picture is sized so the dial fits above the bottom bar on a normal phone screen; only the ±6 nearest thumbnails are loaded.
+- On phones the Dial view slims the controls (heading hidden visually but kept for Google, smaller chips, rooms on the label line, smaller wheel) so the picture gets about 40% of the screen; it is sized to leave the dial fully above the WhatsApp bar. Only the ±6 nearest thumbnails are loaded.
 
 ## Nudges toward booking (catalogue, projects, admin)
 - Designs page: "New this week" label (uploaded in the last 7 days, `addedAt`), "♥ Most loved" label (designs marked "Feature near the top" in admin, `pop >= 9`); with exactly one room picked and no search, a "Top picks · <room>" row (featured first, then newest).
