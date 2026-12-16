@@ -588,8 +588,10 @@
   document.getElementById("toprow").addEventListener("click", function (e) { var b = e.target.closest("[data-open]"); if (b) { openDesign(b.dataset.open); WB.track("toprow_open", { code: b.dataset.open }); } });
   /* small / large pictures (remembered on this device); large uses the full picture so it stays sharp */
   /* view: "dial" (first on phones), "small" or "large" grid. A new key, so phones that saved "small" before the Dial still start on it. */
+  /* phones open on the Dial on every page load; computers remember their last choice (grid first) */
   var mode = ""; try { mode = localStorage.getItem("wb_view2") || ""; } catch (e) {}
-  if (["dial", "small", "large"].indexOf(mode) < 0) mode = matchMedia("(max-width: 560px)").matches ? "dial" : "small";
+  if (matchMedia("(max-width: 560px)").matches) mode = "dial";
+  else if (["dial", "small", "large"].indexOf(mode) < 0) mode = "small";
   var big = mode === "large";
   function setMode(m, rerender) {
     mode = m; big = m === "large"; grid.classList.toggle("big", big);

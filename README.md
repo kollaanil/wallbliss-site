@@ -134,7 +134,7 @@ Until a page is set, it keeps its built-in card.
 - Score commits are named "Scores: …" so open admin tabs don't treat them as a code update.
 
 ## Design Dial (Designs page, phones first)
-- Three views in the switch next to the sort chips: **Dial** · small grid · large grid. Phones open on the Dial; computers open on the small grid. The choice is saved per device (`wb_view2`).
+- Three views in the switch next to the sort chips: **Dial** · small grid · large grid. Phones open on the Dial on every page load (switching to a grid lasts until the page is reloaded); computers open on the small grid and remember their choice (`wb_view2`).
 - The Dial: thumbnails on a curved wheel at the bottom. Drag sideways (or tap a thumbnail, or use ← → keys) and the picked design fills the picture above, with its label, code, name, rooms and heart. Tapping the picture opens the normal design pop-up.
 - It follows the same search, rooms, shape, filters and sort as the grid. "1 / 84" on the dial is the count. With no results it falls back to the grid's "describe your idea" card.
 - **Your wall** window (top-right of the picture): the customer's saved wall photo (or a sample wall) with the design on it; tap opens My Wall. While the Dial is on, the bottom bar's "📷 Try on wall" button and the "Your wall ✓" strip are hidden, as the window does that job.
