@@ -2810,6 +2810,246 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-19T03:14:29.564Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0234-1q9oit0.jpg"
+  },
+  {
+   "code": "WB-0235",
+   "name": "Cherry Blossoms Spring Birds",
+   "img": "assets/uploads/designs/wb-0235-127sycn.jpg",
+   "tags": [
+    "cherry blossoms",
+    "birds",
+    "flowering branches",
+    "spring",
+    "pink flowers",
+    "east asian art",
+    "serene",
+    "nature",
+    "botanical",
+    "peaceful",
+    "watercolor style",
+    "cloud patterns"
+   ],
+   "search": [
+    "cherry blossom wall mural",
+    "spring flowers birds",
+    "sakura design",
+    "pink floral wall art",
+    "eastern botanical art",
+    "peaceful nature mural",
+    "bedroom wall decor",
+    "living room flowers",
+    "east asian inspired",
+    "watercolor flowers",
+    "branch with birds",
+    "blooming tree mural",
+    "serene wall painting",
+    "sakura wall",
+    "फूल पक्षी",
+    "फूलों की दीवार",
+    "bahar ke phool",
+    "chehra wall art",
+    "spring decoration"
+   ],
+   "spaces": [
+    "living",
+    "office",
+    "cafe",
+    "hotel",
+    "bedroom"
+   ],
+   "styles": [
+    "traditional",
+    "nature",
+    "artistic"
+   ],
+   "orient": "square",
+   "added": "2026-12",
+   "addedAt": "2026-12-19T03:28:32.956Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0235-127sycn.jpg"
+  },
+  {
+   "code": "WB-0236",
+   "name": "Misty Blossom Garden",
+   "img": "assets/uploads/designs/wb-0236-krkroc.jpg",
+   "tags": [
+    "flowering trees",
+    "pink blossoms",
+    "birds",
+    "wildflowers",
+    "butterflies",
+    "foggy forest",
+    "botanical",
+    "serene landscape",
+    "spring garden",
+    "watercolor style",
+    "peaceful",
+    "ethereal",
+    "cherry blossom"
+   ],
+   "search": [
+    "flowering tree wall mural",
+    "pink blossom forest wallpaper",
+    "garden wall art",
+    "nature mural",
+    "spring flowers wall design",
+    "misty garden painting",
+    "botanical wall decor",
+    "birds and flowers mural",
+    "bedroom wall art",
+    "living room nature mural",
+    "peaceful garden wallpaper",
+    "cherry blossom wall",
+    "phool ke designs",
+    "bagaan wall art",
+    "calm nature wall",
+    "enchanted garden mural",
+    "soft pastel wall design",
+    "फूल वाली दीवार",
+    "bāgān ke phūl",
+    "bagiche ki drawing",
+    "peaceful sanctuary wall",
+    "meditation room wall art"
+   ],
+   "spaces": [
+    "living",
+    "bedroom",
+    "office",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "nature",
+    "artistic",
+    "minimal"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-19T03:28:32.958Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0236-krkroc.jpg"
+  },
+  {
+   "code": "WB-0237",
+   "name": "Cherry Blossoms Vertical 1",
+   "img": "assets/uploads/designs/wb-0237-1r7ca2d.jpg",
+   "tags": [
+    "lotus flowers",
+    "water lilies",
+    "orange berries",
+    "flowering vines",
+    "nature scene",
+    "botanical",
+    "peachy pink",
+    "teal green",
+    "ornamental leaves",
+    "folk art",
+    "indian traditional",
+    "serene",
+    "garden",
+    "cherry blossom"
+   ],
+   "search": [
+    "lotus mural",
+    "water lily wall art",
+    "botanical wall design",
+    "garden mural",
+    "pink lotus flowers",
+    "traditional indian art",
+    "nature wall painting",
+    "flowering vines mural",
+    "pond garden art",
+    "kamal phool",
+    "lotus pond",
+    "garden scene wall",
+    "floral mural design",
+    "decorative garden wall",
+    "parivartan kanya",
+    "living room mural",
+    "bedroom wall art",
+    "cafe wall painting",
+    "lotus in indian art",
+    "water garden mural"
+   ],
+   "spaces": [
+    "living",
+    "hotel",
+    "office"
+   ],
+   "styles": [
+    "traditional",
+    "folk",
+    "nature",
+    "artistic"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-19T03:28:32.959Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0237-1r7ca2d.jpg"
+  },
+  {
+   "code": "WB-0238",
+   "name": "Cherry Blossom Vertical 2",
+   "img": "assets/uploads/designs/wb-0238-1ldrxei.jpg",
+   "tags": [
+    "lotus flowers",
+    "berry vines",
+    "golden foliage",
+    "botanical",
+    "nature-inspired",
+    "folk art",
+    "ornamental",
+    "vertical garden",
+    "pink and teal",
+    "decorative climbing plants",
+    "peaceful",
+    "artistic",
+    "cherry blossom"
+   ],
+   "search": [
+    "lotus flower wall mural",
+    "botanical garden design",
+    "pink lotus painting",
+    "nature wall art",
+    "kamal phool wall",
+    "berry vine mural",
+    "golden leaf design",
+    "vertical garden mural",
+    "folk art botanical",
+    "nature inspired wall",
+    "lotus painting wall",
+    "garden theme mural",
+    "pink and teal wall",
+    "climbing flowers design",
+    "living room nature wall",
+    "bedroom botanical mural",
+    "cafe garden wall",
+    "hotel nature decor",
+    "कमल फूल",
+    "फूल की दीवार",
+    "बगीचे की दीवार",
+    "kamal wall",
+    "phool design",
+    "nature wall painting"
+   ],
+   "spaces": [
+    "living",
+    "cafe",
+    "hotel",
+    "office"
+   ],
+   "styles": [
+    "traditional",
+    "nature",
+    "artistic",
+    "folk"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-19T03:28:32.960Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0238-1ldrxei.jpg"
   }
  ],
  "edits": {},
@@ -2989,7 +3229,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 234
+  "lastCode": 238
  },
  "faqs": [
   {
@@ -3083,7 +3323,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-19T03:15:26.166Z",
+ "updated": "2026-12-19T03:28:35.616Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
@@ -3573,6 +3813,30 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0234/card-1ifavvr.jpg",
    "nm": "Shiva and Murugan Divine Blessing",
    "q": "1ifavvr"
+  },
+  "d:WB-0235": {
+   "sig": "15whsvd",
+   "card": "d/WB-0235/card-15whsvd.jpg",
+   "nm": "Cherry Blossoms Spring Birds",
+   "q": "15whsvd"
+  },
+  "d:WB-0236": {
+   "sig": "1hopn2k",
+   "card": "d/WB-0236/card-1hopn2k.jpg",
+   "nm": "Misty Blossom Garden",
+   "q": "1hopn2k"
+  },
+  "d:WB-0237": {
+   "sig": "15dz68c",
+   "card": "d/WB-0237/card-15dz68c.jpg",
+   "nm": "Cherry Blossoms Vertical 1",
+   "q": "15dz68c"
+  },
+  "d:WB-0238": {
+   "sig": "1b7ljx7",
+   "card": "d/WB-0238/card-1b7ljx7.jpg",
+   "nm": "Cherry Blossom Vertical 2",
+   "q": "1b7ljx7"
   }
  }
 };
