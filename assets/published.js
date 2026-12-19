@@ -2752,6 +2752,64 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-19T02:44:37.601Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0233-sp6h9e.jpg"
+  },
+  {
+   "code": "WB-0234",
+   "name": "Shiva and Murugan Divine Blessing",
+   "img": "assets/uploads/designs/wb-0234-1q9oit0.jpg",
+   "tags": [
+    "shiva",
+    "murugan",
+    "peacock",
+    "trishul",
+    "meditation",
+    "himalayan mountains",
+    "moon",
+    "golden light",
+    "hindu deities",
+    "spiritual",
+    "devotional art",
+    "mythological",
+    "serene",
+    "celestial"
+   ],
+   "search": [
+    "shiva murugan wall mural",
+    "lord shiva meditating",
+    "murugan peacock art",
+    "hindu god painting",
+    "shiva trishul design",
+    "spiritual wall decor",
+    "divine blessing mural",
+    "mountain deity art",
+    "moon shiva poster",
+    "celestial hindu art",
+    "shiva murugan pooja room",
+    "dhyan yoga wall",
+    "mahadev murugan together",
+    "kartikeya peacock design",
+    "lord shiva sitting meditation",
+    "शिव मुरुगन",
+    "शिव ध्यान",
+    "शिवपार्वती",
+    "కార్తికేయ",
+    "కుమారస్వామి",
+    "शिवस्तवन",
+    "murugan kartikeya subramanya"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "devotional",
+    "artistic",
+    "traditional"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-19T03:14:29.564Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0234-1q9oit0.jpg"
   }
  ],
  "edits": {},
@@ -2931,7 +2989,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 233
+  "lastCode": 234
  },
  "faqs": [
   {
@@ -3025,7 +3083,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-19T02:44:40.283Z",
+ "updated": "2026-12-19T03:15:26.166Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
@@ -3509,6 +3567,12 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0233/card-7tkv10.jpg",
    "nm": "Sacred Cow Mother and Calf",
    "q": "7tkv10"
+  },
+  "d:WB-0234": {
+   "sig": "1ifavvr",
+   "card": "d/WB-0234/card-1ifavvr.jpg",
+   "nm": "Shiva and Murugan Divine Blessing",
+   "q": "1ifavvr"
   }
  }
 };
