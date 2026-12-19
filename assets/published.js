@@ -2691,6 +2691,67 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-11-24T04:44:39.934Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0232-1968mfj.webp"
+  },
+  {
+   "code": "WB-0233",
+   "name": "Sacred Cow Mother and Calf",
+   "img": "assets/uploads/designs/wb-0233-sp6h9e.jpg",
+   "tags": [
+    "cow",
+    "calf",
+    "mother and child",
+    "divine bovine",
+    "gold ornaments",
+    "tree of life",
+    "lotus flowers",
+    "spiritual",
+    "protection",
+    "abundance",
+    "devotional art",
+    "3d relief",
+    "ornamental border"
+   ],
+   "search": [
+    "cow and calf mural",
+    "gau mata wall art",
+    "sacred cow design",
+    "mother cow painting",
+    "divine bovine",
+    "spiritual cow mural",
+    "hindu cow art",
+    "gold decorated cow",
+    "tree of life cow",
+    "lotus and cow",
+    "cow with calf",
+    "vastu cow",
+    "prosperity design",
+    "protection symbol",
+    "religious wall mural",
+    "temple art style",
+    "गाय माता",
+    "गौ माता",
+    "गाय बछड़ा",
+    "పవిత్ర ఆవిడ",
+    "పసువు శిల్పం",
+    "ಪವಿತ್ರ ಹಸುವು",
+    "living room spiritual",
+    "pooja room mural",
+    "home blessing art"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "devotional",
+    "texture3d",
+    "traditional",
+    "artistic"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-19T02:44:37.601Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0233-sp6h9e.jpg"
   }
  ],
  "edits": {},
@@ -2870,7 +2931,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 232
+  "lastCode": 233
  },
  "faqs": [
   {
@@ -2964,7 +3025,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-11-24T15:44:47.915Z",
+ "updated": "2026-12-19T02:44:40.283Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
@@ -3442,6 +3503,12 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0232/card-196wcn8.jpg",
    "nm": "Buddha in Lotus Serenity",
    "q": "196wcn8"
+  },
+  "d:WB-0233": {
+   "sig": "7tkv10",
+   "card": "d/WB-0233/card-7tkv10.jpg",
+   "nm": "Sacred Cow Mother and Calf",
+   "q": "7tkv10"
   }
  }
 };
