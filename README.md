@@ -143,7 +143,7 @@ Until a page is set, it keeps its built-in card.
 ## Nudges toward booking (catalogue, projects, admin)
 - Designs page: "New this week" label (uploaded in the last 7 days, `addedAt`), "♥ Most loved" label (designs marked "Feature near the top" in admin, `pop >= 9`); with exactly one room picked and no search, a "Top picks · <room>" row (featured first, then newest).
 - Small / large pictures toggle (catalogue + admin Designs, remembered per device): phones 2 per row / full width; desktop 4-ish / 2–3 across. Large uses the full picture.
-- Design pop-up: one real Google review (admin → Reviews, shown, 4★+) above the buttons with "See all reviews"; WhatsApp button "Get exact price in 10 minutes".
+- Design pop-up: one real Google review (admin → Reviews, shown, 4★+) above the buttons with "See all reviews"; WhatsApp button "Get price on WhatsApp".
 - Shortlist: "Send my N designs to WallBliss", "See them on my wall"; a returning visitor with unsent hearts gets one "Your N saved designs are still here" reminder (shares the one-pop-up-per-visit budget with My Wall).
 - Projects: "🖼 Printed: <design> · see this design ›" when the project's design is a live catalogue design; a "Know someone with a bare wall?" share card after every 4th project.
 - Admin → Projects: "Copy follow-up" copies a thank-you with the project link, the Google review link and a share link.
