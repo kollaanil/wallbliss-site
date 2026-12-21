@@ -360,10 +360,15 @@
     var d = cur, s = wall && wall.size;
     var msg = "Hi WallBliss" + (WB.lead && WB.lead.name ? ", this is " + WB.lead.name : "") + ". I tried " + d.code + " (" + d.name + ") on my wall" +
       (s && s.w ? " (about " + s.w + " × " + s.h + " ft)" : "") + ". " + (canShareFiles() ? "Sending you the picture now 👇" : "I'll attach the picture of my wall.") + " Please share the price and a preview.";
-    pending = { code: d.code, blob: null };
+    pending = { code: d.code, blob: null, sent: false, away: false, stage: canShareFiles() ? "intro" : "send", msg: msg, via: via || "button" };
+    if (remindBtn) remindBtn.hidden = true;
     composite(d).then(toBlob).then(function (b) { if (pending && pending.code === d.code) pending.blob = b; showSend(); });
-    track("mywall_send_text", { code: d.code, via: via || "button" });
-    var a = document.createElement("a"); a.href = WB.waLink(msg); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+    if (pending.stage === "send") openChat(); else showSend();   /* phones that can share pictures: explain the 2 steps first */
+  }
+  function openChat() {
+    pending.stage = "send";
+    track("mywall_send_text", { code: pending.code, via: pending.via });
+    var a = document.createElement("a"); a.href = WB.waLink(pending.msg); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
     showSend();
   }
   function showSend() {
@@ -372,33 +377,69 @@
       dlg.querySelector(".mw-in").appendChild(sendSheet);
       sendSheet.addEventListener("click", function (e) {
         var b = e.target.closest("[data-ss]"); if (!b) return;
-        if (b.dataset.ss === "share") sharePic();
+        if (b.dataset.ss === "start") openChat();
+        else if (b.dataset.ss === "cancel") { sendSheet.hidden = true; pending = null; }
+        else if (b.dataset.ss === "share") sharePic();
         else if (b.dataset.ss === "save") savePic();
-        else sendSheet.hidden = true;
+        else { sendSheet.hidden = true; remind(); }
       });
     }
     if (!pending) return;
-    var d = cfg.byCode[pending.code], files = canShareFiles();
-    sendSheet.innerHTML = '<div class="mw-card"><p class="mw-step">Step 2 of 2</p><h3>Now send the picture</h3>' +
+    var d = cfg.byCode[pending.code], files = canShareFiles(), back = pending.away;
+    if (pending.stage === "intro") {
+      sendSheet.innerHTML = '<div class="mw-card"><h3>Get your price in 2 easy steps</h3>' +
+        '<ol class="mw-steps"><li><b>Send our message on WhatsApp.</b> It opens ready to go: just tap send ➤</li>' +
+        '<li><b>Come back to this page</b> and tap <b>Send picture</b>, so we see this design on your wall.</li></ol>' +
+        '<div class="mw-prev mw-prev-s">' + (pending.blob ? '<img alt="Your wall with ' + esc(d.name) + '" src="' + URL.createObjectURL(pending.blob) + '">' : '<span class="mw-wait">Preparing your picture…</span>') + '</div>' +
+        '<button type="button" class="mw-btn mw-wa" data-ss="start">Step 1: Open WhatsApp</button>' +
+        '<button type="button" class="mw-btn mw-line" data-ss="cancel">Not now</button></div>';
+      sendSheet.hidden = false; return;
+    }
+    sendSheet.innerHTML = '<div class="mw-card' + (back ? ' mw-back' : '') + '"><p class="mw-step">Step 2 of 2</p><h3>' + (back ? "Almost done! Your wall picture isn't sent yet" : "Now send the picture") + '</h3>' +
       '<p>' + (files ? "Tap below, choose <b>WhatsApp</b>, then <b>WallBliss</b> (at the top of your recent chats)." : "Save the picture, then attach it in the WhatsApp chat that just opened.") + '</p>' +
       '<div class="mw-prev">' + (pending.blob ? '<img alt="Your wall with ' + esc(d.name) + '" src="' + URL.createObjectURL(pending.blob) + '">' : '<span class="mw-wait">Preparing your picture…</span>') + '</div>' +
       (files ? '<button type="button" class="mw-btn mw-wa" data-ss="share"' + (pending.blob ? "" : " disabled") + '>Send picture</button><button type="button" class="mw-btn mw-line" data-ss="save"' + (pending.blob ? "" : " disabled") + '>Save picture instead</button>'
              : '<button type="button" class="mw-btn mw-wa" data-ss="save"' + (pending.blob ? "" : " disabled") + '>Save picture</button>') +
-      '<button type="button" class="mw-btn mw-line" data-ss="done">Done</button></div>';
+      '<button type="button" class="mw-btn mw-line" data-ss="done">' + (files ? "Later" : "Done") + '</button></div>';
     sendSheet.hidden = false;
   }
   function file() { return new File([pending.blob], "my-wall-" + pending.code + ".jpg", { type: "image/jpeg" }); }
   function sharePic() {
     if (!pending || !pending.blob) return;
-    navigator.share({ files: [file()] }).then(function () { track("mywall_send_picture", { code: pending.code, via: "share" }); WB.notify("Sent. We'll reply with your price soon."); sendSheet.hidden = true; })
+    navigator.share({ files: [file()] }).then(function () { pending.sent = true; if (remindBtn) remindBtn.hidden = true; track("mywall_send_picture", { code: pending.code, via: "share" }); WB.notify("Sent. We'll reply with your price soon."); sendSheet.hidden = true; })
       .catch(function (e) { if (e && e.name !== "AbortError") savePic(); });
   }
   function savePic() {
     if (!pending || !pending.blob) return;
     var a = document.createElement("a"); a.href = URL.createObjectURL(pending.blob); a.download = "my-wall-" + pending.code + ".jpg";
     document.body.appendChild(a); a.click(); a.remove();
-    track("mywall_send_picture", { code: pending.code, via: "download" });
+    pending.sent = true; if (remindBtn) remindBtn.hidden = true; track("mywall_send_picture", { code: pending.code, via: "download" });
     WB.notify("Picture saved. Attach it in our WhatsApp chat.", { ms: 6000 });
+  }
+
+  /* coming back from WhatsApp without the picture: bring step 2 back up, louder */
+  document.addEventListener("visibilitychange", function () {
+    if (!pending || pending.sent || pending.stage !== "send") return;
+    if (document.hidden) { pending.away = true; return; }
+    if (pending.away && sendSheet) {
+      if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+      showSend();
+      if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {}
+    }
+  });
+  var remindBtn = null;
+  function remind() {
+    if (!pending || pending.sent || pending.stage !== "send" || !canShareFiles()) return;
+    if (dlg && dlg.open) {                       /* inside My Wall: a green pill that stays until the picture is sent */
+      if (!remindBtn) {
+        remindBtn = document.createElement("button"); remindBtn.type = "button"; remindBtn.className = "mw-remind";
+        remindBtn.onclick = function () { remindBtn.hidden = true; showSend(); };
+        dlg.querySelector(".mw-in").appendChild(remindBtn);
+      }
+      remindBtn.textContent = "📷 Your wall picture isn't sent yet · Send";
+      remindBtn.hidden = false; return;
+    }
+    WB.notify("Your wall picture isn't sent yet.", { ms: 8000, action: { label: "Send picture", fn: function () { if (!dlg.open && dlg.showModal) dlg.showModal(); showSend(); } } });
   }
 
   /* ---------- "My wall view": every catalogue preview on their wall ---------- */

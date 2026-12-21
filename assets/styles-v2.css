@@ -724,6 +724,16 @@ dialog.mw::backdrop { background: #121010; }
 .mw-card h3 { margin: 0; font-size: 1.25rem; color: var(--ink); }
 .mw-card p { margin: 0; color: var(--muted); font-size: .9rem; }
 .mw-card small { color: var(--muted); text-align: center; font-size: .78rem; }
+.mw-steps { margin: 4px 0 2px; padding-left: 22px; display: grid; gap: 8px; color: var(--ink); font-size: .95rem; line-height: 1.45; }
+.mw-steps li::marker { color: #0F6B6E; font-weight: 800; }
+.mw-prev.mw-prev-s img { max-height: 22dvh; }
+.mw-prev.mw-prev-s { min-height: 0; }
+.mw-remind { position: absolute; left: 50%; top: calc(64px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 6; border: 0; border-radius: 999px; padding: 10px 16px; background: #25D366; color: #06371a; font: 700 .86rem var(--font-body); white-space: nowrap; box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); cursor: pointer; animation: mwsend 1.4s ease-out 3; }
+.mw-remind[hidden] { display: none; }
+.mw-back { box-shadow: 0 0 0 3px #25D366, 0 18px 40px -12px rgba(0,0,0,.45); }
+.mw-back [data-ss="share"] { animation: mwsend 1.4s ease-out 3; }
+@keyframes mwsend { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6); } 100% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } }
+@media (prefers-reduced-motion: reduce) { .mw-back [data-ss="share"] { animation: none; } }
 .mw-step { font: 700 .74rem var(--font-body) !important; letter-spacing: .08em; text-transform: uppercase; color: #0F6B6E !important; }
 .mw-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mw-picks button { position: relative; padding: 0; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; background: #ddd; aspect-ratio: 4 / 3; cursor: pointer; }
