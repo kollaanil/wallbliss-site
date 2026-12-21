@@ -303,16 +303,18 @@
   .seg button { border: 0; background: none; font: 600 .84rem var(--font-body); padding: 10px 12px; min-height: 40px; border-radius: 6px; cursor: pointer; color: #2E2A26; }
   .seg button[aria-pressed="true"] { background: #0F6B6E; color: #fff; }
   .dlg-view canvas.photo { aspect-ratio: auto; object-fit: contain; touch-action: none; cursor: grab; background: #F5EDE1; }
-  .mw-cta { position: absolute; left: 12px; top: 12px; z-index: 2; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #0F6B6E; color: #fff; font: 700 .9rem var(--font-body); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: calc(100% - 80px); }
-  .mw-cta.pulse { animation: mwpulse 1.6s ease-out 2; }
+  /* "On your wall" tab stands out (it opens My Wall); nothing sits on top of the picture except a small close button */
+  .seg #v-photo { color: #0F6B6E; box-shadow: inset 0 0 0 1.5px #0F6B6E; }
+  .seg #v-photo.pulse { animation: mwpulse 1.6s ease-out 2; }
   @keyframes mwpulse { 0% { box-shadow: 0 0 0 0 rgba(15,107,110,.55); } 100% { box-shadow: 0 0 0 16px rgba(15,107,110,0); } }
-  @media (prefers-reduced-motion: reduce) { .mw-cta.pulse { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .seg #v-photo.pulse { animation: none; } }
   .photo-tools { display: grid; gap: 8px; padding: 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
   .photo-tools input[type=range] { width: 100%; accent-color: #0F6B6E; }
   .upload { display: grid; place-items: center; gap: 10px; padding: 26px; text-align: center; min-height: 260px; color: var(--muted); }
   .seg { flex-wrap: wrap; }
   .dlg-info { padding: 22px; display: grid; gap: 14px; align-content: start; overflow-y: auto; max-height: calc(100dvh - 24px); }
-  .dlg-close { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: #1A1714; font-size: 1.3rem; cursor: pointer; z-index: 2; }
+  .dlg-close { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(26,23,20,.5); color: #fff; font-size: 1.15rem; line-height: 1; cursor: pointer; z-index: 2; }
+  .dlg-close::after { content: ""; position: absolute; inset: -8px; }   /* 48px touch target */
   .mini-est { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .similar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .similar button { border: 0; padding: 0; background: var(--wall); border-radius: 6px; overflow: hidden; aspect-ratio: 1; cursor: pointer; }
@@ -385,11 +387,9 @@
       <canvas id="d-canvas" aria-hidden="true"></canvas>
       <img id="d-img" alt="" hidden>
       <input type="file" id="wall-file" accept="image/*" hidden>
-      <button type="button" class="mw-cta" id="d-mywall">📷 See it on your wall</button>
       <div class="seg" role="group" aria-label="View">
         <button type="button" id="v-design" aria-pressed="true">Design</button>
-        <button type="button" id="v-room" aria-pressed="false">In a room</button>
-        <button type="button" id="v-photo" aria-pressed="false">On your wall</button>
+        <button type="button" id="v-photo" aria-pressed="false">📷 On your wall</button>
       </div>
     </div>
     <div class="dlg-info">
@@ -866,7 +866,7 @@
     document.getElementById("d-sample").hidden = !!cur.img;
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
     setView(view === "photo" && photo ? "photo" : "design"); waMsg(); heartBtn(); similar(); reviewLine();
-    var cta = document.getElementById("d-mywall");
+    var cta = document.getElementById("v-photo");
     if (!localStorage.getItem("wb_mw_pulsed")) { cta.classList.remove("pulse"); void cta.offsetWidth; cta.classList.add("pulse"); try { localStorage.setItem("wb_mw_pulsed", "1"); } catch (e) {} }
     if (WB.myWall) WB.myWall.noteOpen();
     WB.track("design_open", { code: cur.code });
@@ -875,10 +875,9 @@
   var photo = null, place = { x: 0.5, y: 0.42, w: 0.55 }, designImg = null;
   function setView(v) {
     view = v;
-    ["design", "room", "photo"].forEach(function (k) { document.getElementById("v-" + k).setAttribute("aria-pressed", v === k); });
+    ["design", "photo"].forEach(function (k) { document.getElementById("v-" + k).setAttribute("aria-pressed", v === k); });
     var c = document.getElementById("d-canvas"), img = document.getElementById("d-img");
     document.getElementById("photo-tools").hidden = v !== "photo";
-    document.getElementById("d-mywall").textContent = v === "room" ? "Like it here? Try it on your wall →" : (WB.myWall && WB.myWall.has() ? "📷 See it on your wall ✓" : "📷 See it on your wall");
     c.classList.toggle("photo", v === "photo"); c.style.aspectRatio = "";
     designImg = null;
     if (cur.img) { designImg = new Image(); designImg.src = cur.img; }
@@ -889,10 +888,7 @@
     }
     if (cur.img && v === "design") { img.src = cur.img; img.alt = cur.name; img.hidden = false; c.hidden = true; return; }
     img.hidden = true; c.hidden = false;
-    if (v === "room") {
-      if (cur.img) { var im = new Image(); im.onload = function () { WBArt.room(c, Object.assign({}, cur, { imgEl: im }), { wall: "#EFE7DA" }); }; im.src = cur.img; }
-      else WBArt.room(c, cur, { wall: "#EFE7DA" });
-    } else WBArt.draw(c, cur);
+    WBArt.draw(c, cur);
   }
   function drawPrompt(c) {
     var r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
@@ -943,9 +939,7 @@
     ["pointerup", "pointercancel"].forEach(function (t) { c.addEventListener(t, function () { drag = null; c.style.cursor = ""; }); });
   })();
   document.getElementById("v-design").onclick = function () { setView("design"); };
-  document.getElementById("v-room").onclick = function () { setView("room"); WB.track("view_in_room", { code: cur.code }); };
   document.getElementById("v-photo").onclick = function () { WB.myWall.open(cur.code, "tab"); };
-  document.getElementById("d-mywall").onclick = function () { WB.myWall.open(cur.code, view === "room" ? "room" : "button"); };
   document.getElementById("d-close").onclick = function () { dlg.close(); };
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("close", function () { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
