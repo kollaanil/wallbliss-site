@@ -299,6 +299,16 @@
   .ht-pick[aria-pressed="true"] i { display: grid; }
   .ht-pick span { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: linear-gradient(transparent, rgba(0,0,0,.65)); color: #fff; font-size: .74rem; padding: 12px 6px 4px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 560px) { .ht-st { display: none; } .ht-row .btn { padding-inline: 12px; } }
+  /* print sizes */
+  .sz-hd { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .sz-hd img { width: 84px; max-height: 96px; object-fit: contain; border-radius: 8px; background: var(--wall, #EDE4D6); }
+  .sz-hd .code { font-size: .7rem; letter-spacing: .1em; color: var(--accent, #0F6B6E); font-weight: 700; }
+  .sz-hd h3 { font-size: 1.15rem; margin: 2px 0; }
+  .sz-hd > div { min-width: 0; }
+  .sz-t { min-width: 0; width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; background: var(--surface, #FFFDF9); border-radius: 12px; overflow: hidden; }
+  .sz-t th { background: #E6F2F2; color: #0F6B6E; text-align: left; padding: 8px 12px; font-size: .8rem; text-transform: none; letter-spacing: 0; vertical-align: middle; }
+  .sz-t td { padding: 7px 12px; border-bottom: 0; border-top: 1px solid rgba(70,45,20,.1); vertical-align: middle; }
+  .sz-t td:last-child, .sz-t th:last-child { text-align: right; }
 </style>
 </head>
 <body class="admin">
@@ -586,6 +596,15 @@
   </div>
 </dialog>
 
+<!-- ================= PRINT SIZES (indicative, for quoting) ================= -->
+<dialog class="sheet" id="sz-dlg" aria-labelledby="sz-title">
+  <div class="sheet-in">
+    <header><h2 id="sz-title">📐 Print sizes</h2><button class="x" type="button" data-close aria-label="Close">×</button></header>
+    <div class="body" id="sz-body"></div>
+    <footer><span class="grow"></span><button class="btn btn-ghost" type="button" data-close>Close</button><button class="btn btn-wa" type="button" id="sz-copy">Copy for WhatsApp</button></footer>
+  </div>
+</dialog>
+
 <!-- ================= HOMEPAGE PICTURE PICKER ================= -->
 <dialog class="sheet" id="ht-dlg" aria-labelledby="ht-title">
   <div class="sheet-in">
@@ -732,11 +751,13 @@
   function renderDesigns() {
     renderThemes();
     var q = $("#d-q").value.trim().toLowerCase(), all = designs();
+    var qn = q.replace(/[\s-]/g, "").match(/^(?:wb)?0*(\d+)$/);   // "187", "0187", "wb187", "WB-0187" all find WB-0187
     var list = all.filter(function (d) {
       if (dFilter === "live" && d.hidden) return false;
       if (dFilter === "hidden" && !d.hidden) return false;
       if (dFilter === "sample" && d.img) return false;
       if (dFilter === "noorig" && !(window.WBOrigUI && d.img && !d.builtIn && WBOrigUI.isMissing(d.code))) return false;
+      if (qn && String(+d.code.replace(/\D/g, "")).indexOf(qn[1]) > -1) return true;
       return !q || (d.name + " " + d.code + " " + (d.tags || []).join(" ")).toLowerCase().indexOf(q) > -1;
     }).sort(WB.byNewest);
     var samples = all.filter(function (d) { return !d.img; }).length;
@@ -744,7 +765,7 @@
     $("#d-grid").innerHTML = '<button class="d-add" type="button" id="d-add-tile"><span>+</span>Add a design</button>' + list.map(function (d) {
       return '<div class="d-card' + (d.hidden ? " off" : "") + '"><button class="pic" type="button" data-edit="' + d.code + '" aria-label="Edit ' + esc(d.name) + '">' + thumb(d) + '<span class="code">' + d.code + '</span>' + (d.img ? "" : '<span class="pill sample">Sample</span>') + '</button>' +
         '<div class="body"><b>' + esc(d.name) + '</b><span class="stats">' + (d.spaces || []).slice(0, 2).map(function (s) { return lbl(DESIGN_ROOMS.concat(ROOMS), s); }).join(", ") + '</span>' +
-        '<div class="row"><label class="switch" style="font-size:.78rem"><input type="checkbox" data-live="' + d.code + '"' + (d.hidden ? "" : " checked") + '> ' + (d.hidden ? "Hidden" : "Live") + '</label><button class="linkbtn" type="button" data-edit="' + d.code + '" style="font-size:.84rem">Edit</button></div></div></div>';
+        '<div class="row"><label class="switch" style="font-size:.78rem"><input type="checkbox" data-live="' + d.code + '"' + (d.hidden ? "" : " checked") + '> ' + (d.hidden ? "Hidden" : "Live") + '</label>' + (d.img ? '<button class="linkbtn" type="button" data-sizes="' + d.code + '" style="font-size:.84rem">📐 Sizes</button>' : "") + '<button class="linkbtn" type="button" data-edit="' + d.code + '" style="font-size:.84rem">Edit</button></div></div></div>';
     }).join("");
     paintThumbs($("#d-grid"));
     if (window.WBOrigUI) WBOrigUI.decorate();                        // "Original saved / No original" on each picture
@@ -754,8 +775,46 @@
     if (selecting) $$(".d-card", $("#d-grid")).forEach(function (c) { var code = c.querySelector("[data-edit]").dataset.edit; c.classList.toggle("sel", !!picked[code]); });
     $$("[data-edit]", $("#d-grid")).forEach(function (b) { b.onclick = function () { if (selecting) togglePick(b.dataset.edit); else openDesign(b.dataset.edit); }; });
     bulkBar();
+    $$("[data-sizes]", $("#d-grid")).forEach(function (b) { b.onclick = function () { openSizes(b.dataset.sizes); }; });
     $$("[data-live]", $("#d-grid")).forEach(function (c) { c.onchange = function () { setDesign(c.dataset.code || c.dataset.live, { hidden: !c.checked }); renderDesigns(); autoPublish(c.checked ? "Shown" : "Hidden"); }; });
   }
+  /* ---------- 📐 print sizes: indicative sizes for quoting (admin only) ----------
+     width in 6" steps; height rounded UP to the next half foot; area rounded UP to a whole sq ft; 15-50 sq ft */
+  var szText = "";
+  function ftIn(x) { var f = Math.floor(x + 1e-9), i = Math.round((x - f) * 12); return f + "\u2032" + (i ? " " + i + "\u2033" : ""); }
+  function sizeRows(ratio) {
+    var out = [];
+    for (var w = 0.5; w <= 40; w += 0.5) {
+      var h = Math.ceil(w / ratio * 2 - 1e-9) / 2, a = Math.ceil(w * h - 1e-9);
+      if (a > 50) break;
+      if (a >= 15) out.push([w, h, a]);
+    }
+    return out;
+  }
+  function openSizes(code) {
+    var d = byCode()[code]; if (!d || !d.img) return;
+    $("#sz-body").innerHTML = '<p class="muted">Reading the picture…</p>'; openDlg($("#sz-dlg"));
+    var im = new Image();
+    im.onload = function () {
+      var r = im.naturalWidth / im.naturalHeight, rows = sizeRows(r);
+      var shape = r >= 2.5 ? "Panoramic landscape" : r >= 1.2 ? "Landscape" : r > 0.8 ? "Square" : "Portrait";
+      $("#sz-body").innerHTML = '<div class="sz-hd"><img alt="" src="' + esc(WB.thumb(d) || d.img) + '"><div><div class="code">' + d.code + " · " + r.toFixed(2) + " : 1 · " + shape.toUpperCase() + '</div><h3>' + esc(d.name) + '</h3>' +
+        '<div class="muted" style="font-size:.8rem;line-height:1.35">Indicative sizes, 15 to 50 sq ft. Width in 6″ steps; height and area rounded up.</div></div></div>' +
+        '<table class="sz-t"><thead><tr><th>Print width</th><th>Print height</th><th>Area (sq ft)</th></tr></thead><tbody>' +
+        rows.map(function (x) { return "<tr><td>" + ftIn(x[0]) + "</td><td>" + ftIn(x[1]) + "</td><td>" + x[2] + "</td></tr>"; }).join("") + "</tbody></table>";
+      szText = "*" + d.code + " · " + d.name + "*\nPrint sizes (width × height):\n" +
+        rows.map(function (x) { return "• " + ftIn(x[0]) + " × " + ftIn(x[1]) + " — " + x[2] + " sq ft"; }).join("\n") +
+        "\n\nAny other size on request.\nSee the design: https://wallbliss.in/d/" + d.code + "/";
+    };
+    im.onerror = function () { $("#sz-body").innerHTML = '<p class="muted">Couldn\'t read this picture. Try again in a moment.</p>'; szText = ""; };
+    szText = ""; im.src = d.img;
+  }
+  $("#sz-copy").onclick = function () {
+    if (!szText) return;
+    var p = navigator.clipboard && navigator.clipboard.writeText(szText);
+    if (p) p.then(function () { toast("Copied. Paste it in WhatsApp"); }, function () { prompt("Copy this message", szText); }); else prompt("Copy this message", szText);
+  };
+
   /* ---------- select several designs and change their rooms in one go ---------- */
   var selecting = false, picked = {}, shown = [];
   function pickedCodes() { return Object.keys(picked).filter(function (c) { return picked[c]; }); }

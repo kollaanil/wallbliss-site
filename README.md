@@ -149,6 +149,12 @@ Until a page is set, it keeps its built-in card.
 - Admin → Projects: "Copy follow-up" copies a thank-you with the project link, the Google review link and a share link.
 - Analytics: view_size, toprow_open, shortlist_reminder, refer_share.
 
+## Admin: 📐 Print sizes (designs)
+- "📐 Sizes" on each design card opens indicative print sizes for quoting (admin only; customers don't see it).
+- Shape comes from the uploaded picture. Width is the base, in 6″ steps; height is rounded UP to the next half foot; area is width × that height rounded UP to a whole sq ft. Rows run from 15 to 50 sq ft.
+- "Copy for WhatsApp" copies the code, name, the sizes and the design link (wallbliss.in/d/CODE/, which shows the picture card in WhatsApp).
+- Admin search also finds codes typed as 187, 0187, wb187 or WB-0187.
+
 ## My Wall: designs on the customer's own wall (catalogue) — assets/mywall.js
 - Full-screen studio (`WB.myWall.open(code, via)`): the whole wall photo as large as the screen allows (phone sideways → side column for designs). Drag to move, pinch / corner-drag / mouse wheel to resize, swipe across the photo or tap the strip to swap designs at the same spot and size. Strip order: this design, hearted ones, designs that suit the wall's shape, the rest. "Wall size" (optional) shows "≈ 9 × 6 ft on your 14 ft wall" (assumes the photo shows the full wall width).
 - The photo is resized to 1600 px and kept only on the device (IndexedDB `wb_mywall`, 30 days), with the design's position and size.
