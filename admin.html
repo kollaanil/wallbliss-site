@@ -37,6 +37,11 @@
     .shell { grid-template-columns: 1fr; }
     .a-nav { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; top: auto; height: auto; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); background: rgba(255,253,249,.97); border-top: 1px solid var(--line); backdrop-filter: blur(10px); }
     .a-nav .sep, .a-nav .desk { display: none; }
+    /* the "Unpublished changes" bar floats above the bottom menu, never on it */
+    .pub { bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; gap: 8px !important; padding-left: 14px !important; width: max-content; }
+    .pub .msg { font-size: .84rem; white-space: nowrap; }
+    .pub button { padding: 9px 13px !important; }
+    .pub button.ghost { padding: 9px 4px !important; }
     .a-nav button { flex-direction: column; gap: 3px; font-size: .7rem; padding: 6px 2px; justify-content: center; align-items: center; text-align: center; border-radius: 12px; }
     .a-nav button[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
     .a-nav .badge { position: absolute; margin: -4px 0 0 18px; }
