@@ -46,8 +46,6 @@
   .a-main > section { padding: 0; display: grid; gap: 16px; align-content: start; }
   .a-main > section[hidden] { display: none; }
   @media (max-width: 860px) { .d-add { display: none; } }
-  .preview-note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 10px; background: #FFF3DC; border: 1px solid #F2D29A; font-size: .86rem; color: #6B4A12; }
-  .preview-note b { color: #4A3208; }
   .view-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
   .view-head h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); }
   .view-head p { color: var(--muted); font-size: .95rem; margin-top: 4px; max-width: 60ch; }
@@ -309,6 +307,9 @@
   .sz-t th { background: #E6F2F2; color: #0F6B6E; text-align: left; padding: 8px 12px; font-size: .8rem; text-transform: none; letter-spacing: 0; vertical-align: middle; }
   .sz-t td { padding: 7px 12px; border-bottom: 0; border-top: 1px solid rgba(70,45,20,.1); vertical-align: middle; }
   .sz-t td:last-child, .sz-t th:last-child { text-align: right; }
+  .pub [data-act="publish"].nudge { animation: pubnudge 1.2s ease-out 3; }
+  @keyframes pubnudge { 0% { box-shadow: 0 0 0 0 rgba(15,107,110,.55); } 100% { box-shadow: 0 0 0 14px rgba(15,107,110,0); } }
+  @media (prefers-reduced-motion: reduce) { .pub [data-act="publish"].nudge { animation: none; outline: 3px solid #0F6B6E; } }
 </style>
 </head>
 <body class="admin">
@@ -347,8 +348,6 @@
     </nav>
 
     <main class="a-main" id="main">
-      <div class="preview-note" id="preview-note"><span aria-hidden="true">✍️</span><span><b>How saving works.</b> Designs, projects, reviews and FAQs go on the website as soon as you save (it updates in 1–2 minutes). Only Settings changes wait for the <b>Publish</b> button at the bottom. Visitor numbers (views, searches, WhatsApp taps) are in Google Analytics.</span><button class="linkbtn" type="button" id="pn-x" style="margin-left:auto;padding:0;color:#6B4A12" aria-label="Hide this note">Hide</button></div>
-
       <!-- ===== DESIGNS ===== -->
       <section data-pane="designs" id="d-section" hidden>
         <div class="view-head">
@@ -1639,11 +1638,17 @@
   $("#s-save").onclick = function () {
     var wa = $("#s-wa").value.replace(/\D/g, ""); if (wa.length === 10) wa = "91" + wa;
     if (wa.length < 11) { toast("Enter the WhatsApp number with country code, e.g. 917676701113"); return; }
-    db.settings.whatsapp = wa; db.settings.phoneDisplay = $("#s-phone").value.trim(); save(); renderSettings(); toast("Saved. Every WhatsApp button now uses this number");
+    db.settings.whatsapp = wa; db.settings.phoneDisplay = $("#s-phone").value.trim(); save(); renderSettings(); pubNudge("Saved on this device. Tap Publish at the bottom to put the new number on the website");
   };
-  $("#s-wm-on").onchange = function () { db.settings.wmOn = this.checked; save(); toast("Saved"); };
-  $("#s-wm-text").onchange = function () { db.settings.wmText = this.value.trim() || "WallBliss Studio"; save(); toast("Saved"); };
-  $("#s-wm-style").addEventListener("change", function () { db.settings.wmStyle = segVal(this); save(); toast("Saved"); });
+  $("#s-wm-on").onchange = function () { db.settings.wmOn = this.checked; save(); pubNudge("Saved. Tap Publish at the bottom so both of you get this watermark setting"); };
+  $("#s-wm-text").onchange = function () { db.settings.wmText = this.value.trim() || "WallBliss Studio"; save(); pubNudge("Saved. Tap Publish at the bottom so both of you get this watermark setting"); };
+  $("#s-wm-style").addEventListener("change", function () { db.settings.wmStyle = segVal(this); save(); pubNudge("Saved. Tap Publish at the bottom so both of you get this watermark setting"); });
+  /* the few changes that don't publish by themselves: say so, and make the Publish button pulse */
+  function pubNudge(t) {
+    toast(t);
+    var tries = 0;   /* the bar appears within ~1.5 s of a save */
+    (function go() { var b = document.querySelector('.pub:not([hidden]) [data-act="publish"]'); if (!b) { if (++tries < 10) setTimeout(go, 250); return; } b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); })();
+  }
   $("#s-export").onclick = function () {
     var blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), data: db, }, null, 1)], { type: "application/json" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wallbliss-admin-backup.json"; document.body.appendChild(a); a.click(); a.remove();
@@ -1653,8 +1658,6 @@
     try { localStorage.removeItem("wb_admin_db"); } catch (e) {} db = WB.db.load(); toast("Back to what is live on the website"); route();
   };
 
-  try { if (sessionStorage.getItem("wb_pn")) $("#preview-note").hidden = true; } catch (e) {}
-  $("#pn-x").onclick = function () { $("#preview-note").hidden = true; try { sessionStorage.setItem("wb_pn", 1); } catch (e) {} };
   window.WBAdmin = { enter: enter, db: function () { return db; }, reload: function () { db = WB.db.load(); if (user) route(); }, save: save, designs: designs, renderDesigns: renderDesigns, setFilter: setFilter, nextCode: nextCode, noteCode: noteCode, toast: toast, openDlg: openDlg, esc: esc, ROOMS: DESIGN_ROOMS, niceName: niceName, themeDesigns: themeDesigns, slugify: slugify, STYLES: STYLES, styleList: styleList, ownStyle: ownStyle, autoPublish: autoPublish };
   if (user) enter(user);
 })();
