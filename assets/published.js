@@ -3054,7 +3054,7 @@ window.WB_PUBLISHED = {
   {
    "code": "WB-0239",
    "name": "Ethereal Blooms",
-   "img": "assets/uploads/designs/wb-0239-tod7x6.jpg",
+   "img": "assets/uploads/designs/wb-0239-vjh4xx.jpg",
    "tags": [
     "iris flowers",
     "botanical",
@@ -3087,21 +3087,22 @@ window.WB_PUBLISHED = {
    ],
    "spaces": [
     "living",
+    "bedroom",
     "office",
     "cafe",
-    "hotel",
-    "bedroom"
+    "hotel"
    ],
    "styles": [
     "artistic",
-    "minimal",
-    "nature"
+    "nature",
+    "minimal"
    ],
    "orient": "tall",
    "added": "2026-12",
    "addedAt": "2026-12-27T10:43:25.916Z",
    "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0239-tod7x6.jpg"
+   "thumb": "assets/uploads/designs/thumbs/wb-0239-vjh4xx.jpg",
+   "hidden": false
   }
  ],
  "edits": {},
@@ -3375,7 +3376,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-27T10:43:34.807Z",
+ "updated": "2026-12-27T11:24:03.759Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
@@ -3891,10 +3892,10 @@ window.WB_PUBLISHED = {
    "q": "1b7ljx7"
   },
   "d:WB-0239": {
-   "sig": "1xib4bu",
-   "card": "d/WB-0239/card-1xib4bu.jpg",
+   "sig": "1wyrofr",
+   "card": "d/WB-0239/card-1wyrofr.jpg",
    "nm": "Ethereal Blooms",
-   "q": "1xib4bu"
+   "q": "1wyrofr"
   }
  }
 };
