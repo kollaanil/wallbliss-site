@@ -3187,16 +3187,17 @@ window.WB_PUBLISHED = {
     "hotel"
    ],
    "styles": [
+    "traditional",
     "devotional",
     "texture3d",
-    "traditional",
     "artistic"
    ],
    "orient": "square",
    "added": "2026-12",
    "addedAt": "2026-12-28T02:48:39.809Z",
    "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0242-125mxml.jpg"
+   "thumb": "assets/uploads/designs/thumbs/wb-0242-125mxml.jpg",
+   "hidden": false
   }
  ],
  "edits": {},
@@ -3470,7 +3471,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T02:59:40.414Z",
+ "updated": "2026-12-28T04:10:12.026Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
