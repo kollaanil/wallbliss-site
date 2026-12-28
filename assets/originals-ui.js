@@ -208,7 +208,29 @@
   var input = document.createElement("input"); input.type = "file"; input.hidden = true; document.body.appendChild(input);
   input.onchange = function () { if (this.files[0]) choose(this.files[0]); this.value = ""; };
 
-  function section(d) { cur = d; pick = null; editFile = null; paintSection(); }
+  function section(d) { cur = d; pick = null; editFile = null; paintSection(); saveLabel(); }
+  /* the dialog's main button says what Save will do */
+  function saveLabel() {
+    var b = $("#d-save"); if (!b) return;
+    if (!pick || !cur) { b.textContent = "Save design"; return; }
+    var s = O.status(cur.code), replacing = s.s === "saved" || s.s === "uploading" || s.s === "queued";
+    b.innerHTML = pick.wait ? "Save <small style=\"font-weight:500;opacity:.8\">(upload original on Wi-Fi)</small>"
+      : (replacing ? "Save + replace original" : "Save + upload original") + ' <small style="font-weight:500;opacity:.8">' + O.mb(pick.file.size) + "</small>";
+  }
+  /* closing with a picked original that isn't saved: ask once */
+  var dlg = $("#d-dlg");
+  function guardClose(e) {
+    if (!pick || !cur) return false;
+    var ok = confirm("Upload the original you picked?\n\n" + pick.file.name + " (" + O.mb(pick.file.size) + ") isn’t uploaded yet.\n\nOK: save the design and upload it\nCancel: discard the file");
+    if (ok) { if (e) e.preventDefault(); $("#d-save").click(); return true; }
+    URL.revokeObjectURL(pick.url); pick = null; saveLabel(); return false;
+  }
+  dlg.addEventListener("cancel", function (e) { if (pick && cur) { e.preventDefault(); if (!guardClose(e)) dlg.close(); } });   // Esc
+  dlg.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-close]"); if (!b || !pick || !cur) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (!guardClose(e)) dlg.close();
+  }, true);
   function paintSection() {
     var d = cur;
     if (!d || !d.img || d.builtIn) { box.hidden = true; return; }
@@ -256,32 +278,28 @@
     var p = pick, s = O.status(cur.code), replacing = s.s === "saved" || s.s === "uploading" || s.s === "queued";
     var big = p.file.size > 25 * 1048576 && O.coarse();
     box.className = "og-sec";
-    box.innerHTML = '<span class="t">Is this the right original for ' + esc(cur.code) + '?</span>' +
+    box.innerHTML = '<span class="t">Original file (for printing) · ready to upload</span>' +
       '<div class="og-cmp"><figure><div class="bx"><img src="' + esc(cur.img) + '" alt=""></div><figcaption>Design on the website</figcaption></figure>' +
       '<figure><div class="bx">' + (p.ok ? '<img src="' + p.url + '" alt="">' : "No preview for this file type<br>" + esc((p.file.name.split(".").pop() || "").toUpperCase()) + "</div>") + (p.ok ? "</div>" : "") +
       '<figcaption>' + esc(p.file.name) + " · " + (p.w ? p.w + " × " + p.h + " px · " : "") + O.mb(p.file.size) + '</figcaption></figure></div>' +
       (p.dup ? '<div class="og-dup">This exact file is already the original for ' + esc(p.dup) + '. Use it here too?</div>' : "") +
       (replacing ? '<div class="og-dup" style="background:var(--surface);color:var(--muted)">The current original moves to the “Retired” folder. Nothing is deleted.</div>' : "") +
-      '<div class="og-row" style="justify-content:flex-end">' + '<button class="og-btn" type="button" data-oa="nopick">Cancel</button>' +
-      (big ? '<button class="og-btn" type="button" data-oa="later">Later on Wi-Fi</button>' : "") +
-      '<button class="og-btn pri" type="button" data-oa="confirm">' + (replacing ? "Replace original" : "Save original") + (big ? " now (" + O.mb(p.file.size) + ")" : "") + '</button></div>';
+      '<div class="og-row og-ready"><span class="grow">✓ ' + (replacing ? "Replaces the current original" : "Uploads to Drive") + ' when you tap <b style="display:inline">Save</b>.</span><button class="linkbtn" type="button" data-oa="nopick">Remove</button></div>' +
+      (big ? '<label class="switch" style="font-size:.84rem"><input type="checkbox" id="og-wifi"' + (p.wait ? " checked" : "") + '> Wait for Wi-Fi (big file on mobile data)</label>' : "");
+    saveLabel();
   }
+  box.addEventListener("change", function (e) { if (e.target.id === "og-wifi" && pick) { pick.wait = e.target.checked; saveLabel(); } });
   box.addEventListener("click", function (e) {
     var b = e.target.closest("[data-oa]"); if (!b) return;
     var k = b.dataset.oa;
     if (k === "connect") return O.connect().then(paintSection);
     if (k === "open") return O.open(cur.code);
     if (k === "pick") return input.click();
-    if (k === "nopick") { if (pick) URL.revokeObjectURL(pick.url); pick = null; return paintSection(); }
+    if (k === "nopick") { if (pick) URL.revokeObjectURL(pick.url); pick = null; saveLabel(); return paintSection(); }
     if (k === "retry") { if (O.needsTap()) O.connect().then(function () { O.retry(cur.code); }); else O.retry(cur.code); return; }
     if (k === "cancel") { O.cancel(cur.code); return paintSection(); }
     if (k === "link") return O.link(cur.code, cur.name).then(function (ok) { if (ok && (design(cur.code) || {}).noOrig) setNoOrig(cur.code, false); paintSection(); A.renderDesigns(); });
     if (k === "noneed" || k === "need") { setNoOrig(cur.code, k === "noneed"); paintSection(); A.renderDesigns(); return; }
-    if (k === "confirm" || k === "later") {
-      var p = pick, needTap = O.needsTap() && k === "confirm";
-      var go = function () { if (cur.noOrig || (design(cur.code) || {}).noOrig) setNoOrig(cur.code, false); return O.save(cur.code, cur.name, p.file, { wait: k === "later" }); };
-      (needTap ? O.connect().then(go) : go()).then(function () { URL.revokeObjectURL(p.url); pick = null; paintSection(); A.renderDesigns(); WB.notify(k === "later" ? "Original saved on this device. Tap “Upload now” on Wi-Fi." : "Saving the original to Drive…"); });
-    }
   });
   ["dragenter", "dragover"].forEach(function (t) { box.addEventListener(t, function (e) { if (box.hidden || !cur) return; e.preventDefault(); box.classList.add("drag"); }); });
   ["dragleave", "drop"].forEach(function (t) { box.addEventListener(t, function (e) { e.preventDefault(); box.classList.remove("drag"); if (t === "drop" && e.dataTransfer.files[0]) choose(e.dataTransfer.files[0]); }); });
@@ -294,6 +312,18 @@
     newImage: function (file) { editFile = file || null; paintSection(); },
     /* after Save in Edit design */
     saved: function (code, oldName, newName) {
+      if (pick && cur && cur.code === code) {
+        var p = pick; pick = null;
+        if ((design(code) || {}).noOrig) setNoOrig(code, false);
+        O.save(code, newName, p.file, { wait: !!p.wait }).then(function () {
+          URL.revokeObjectURL(p.url); A.renderDesigns();
+          WB.notify(p.wait ? code + " saved. Original kept on this device; it uploads on Wi-Fi (tap the strip → Upload now)."
+            : O.needsTap() ? code + " saved. Reconnect Drive to upload the original." : code + " saved. Original uploading (" + O.mb(p.file.size) + ")…",
+            { ms: 7000, action: O.needsTap() ? { label: "Reconnect", fn: function () { O.connect(); } } : { label: "Details", fn: function () { var bb = document.getElementById("og-bar"); if (bb) bb.click(); } } });
+        });
+        editFile = null; saveLabel(); if (oldName !== newName && O.status(code).s === "saved") O.rename(code, newName);
+        return;
+      }
       if (editFile && $("#og-also") && $("#og-also").checked) O.save(code, newName, editFile, { note: "new image" });
       else if (oldName !== newName) O.rename(code, newName);
       editFile = null;

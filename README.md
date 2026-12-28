@@ -254,3 +254,8 @@ Google One Tap offers "Continue as …" with the account already in the browser;
 
 ## Your wall strip (customer Designs page)
 - "⋯" on the strip: Change photo (camera/gallery) or Remove my wall (confirm; deletes the photo from that phone, the only place it is kept).
+
+## Edit design: Save + upload original
+- Picking an original in Edit design shows the side-by-side check and "✓ Uploads to Drive when you tap Save" (Remove to drop it). The dialog's main button becomes "Save + upload original (size)" / "Save + replace original"; big files on a phone get a "Wait for Wi-Fi" switch.
+- Closing with a picked but unsaved original asks once: OK saves and uploads, Cancel discards.
+- Note: the Original box only stores the print file in Drive. To redo the website picture (e.g. a black background), use "Change image" at the top of Edit design; it keeps that file as the original too.
