@@ -30,6 +30,9 @@
     ".ogs-sec{font:700 .7rem var(--font-body);letter-spacing:.1em;color:var(--muted);margin:16px 0 4px}" +
     ".ogs-job{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ogs-job img,.ogs-ph{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--wall);flex:none}" +
     ".ogs-job .t{flex:1;min-width:0;display:grid;gap:3px}.ogs-job .t b{font-size:.88rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ogs-job .t small{color:var(--muted);font-size:.78rem}.ogs-job.bad .og-prog i{background:#B42318}" +
+    ".ogs-list{max-height:44vh;overflow:auto;overscroll-behavior:contain;margin-top:6px}.ogs-all{display:block;margin-top:2px}" +
+    ".ogs-job.now{background:#EEF7F6;margin:0 -8px;padding:8px;border-radius:10px;border-top-color:transparent}" +
+    ".ogs-job.done .t b{color:var(--ink-2)}.ogs-ok{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#E3F3EA;color:#1A7F4B;font-weight:800}" +
     ".ogs-x{border:1px solid var(--line-strong);background:var(--surface);border-radius:50%;width:32px;height:32px;flex:none;cursor:pointer;color:var(--muted);font-size:.85rem}" +
     ".ogs-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ogs-row b{color:var(--ink)}.ogs-stor{display:block;margin-top:6px}.ogs-stor.warn i{background:#D97706}.ogs-stor.bad i{background:#B42318}" +
     ".ogs-btns{display:flex;gap:8px;margin-top:10px}.ogs-btns:empty{display:none}.ogs-btns .og-btn{flex:1;min-height:44px}" +
@@ -91,7 +94,8 @@
      fixes the problem in one tap; anywhere else opens the details sheet (queue, storage, Drive actions). */
   function snap() {
     var st = O.state(), n = counts(), up = O.pending().filter(function (j) { return j.op === "upload"; });
-    return { st: st, n: n, up: up, busy: up.filter(function (j) { return j.busy; })[0], failed: up.filter(function (j) { return j.failed; }),
+    var bt = O.batch ? O.batch() : [], bd = bt.filter(function (b) { return b.done; });
+    return { st: st, n: n, up: up, bt: bt, bd: bd, busy: up.filter(function (j) { return j.busy; })[0], failed: up.filter(function (j) { return j.failed; }),
       wifi: up.filter(function (j) { return j.wait && !j.failed; }), q: st.quota, used: st.quota && +st.quota.limit ? +st.quota.usage / +st.quota.limit : 0 };
   }
   function mini(p) { return '<span class="og-mini"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></span>'; }
@@ -100,9 +104,11 @@
     if (st.need === "folder") { cls = "warn"; left = "☁ Connect Drive to keep originals"; right = '<button class="og-act" type="button" data-og="connect">Connect</button>'; }
     else if (st.full) { cls = "bad"; left = "! Drive is full" + (x.up.length ? " · " + x.up.length + " waiting" : ""); right = '<span class="og-go">›</span>'; }
     else if (st.need === "reconnect") { cls = "warn"; left = "☁ Reconnect Drive" + (x.up.length ? " · " + x.up.length + " waiting" : ""); right = '<button class="og-act" type="button" data-og="connect">Reconnect</button>'; }
-    else if (x.busy) { cls = "up"; left = '⟳ Saving <b>' + esc(x.busy.code) + '</b>' + (x.up.length > 1 ? " · 1 of " + x.up.length : "") + " " + mini(x.busy.pct || 0) + " " + (x.busy.pct || 0) + "%"; right = '<span class="og-go">›</span>'; }
+    else if (x.busy) { cls = "up"; var tot = Math.max(x.bt.length, x.up.length), nth = Math.min(tot, x.bd.length + 1);
+      left = '⟳ Saving <b>' + esc(x.busy.code) + '</b>' + (tot > 1 ? " · " + nth + " of " + tot : "") + " " + mini(x.busy.pct || 0) + " " + (x.busy.pct || 0) + "%"; right = '<span class="og-go">›</span>'; }
     else if (x.failed.length) { cls = "bad"; left = "! " + x.failed.length + " couldn’t upload (" + esc(x.failed.map(function (j) { return j.code; }).slice(0, 2).join(", ")) + (x.failed.length > 2 ? "…" : "") + ")"; right = '<button class="og-act" type="button" data-og="retry">Retry</button>'; }
     else if (x.wifi.length) { left = "⏸ " + x.wifi.length + " waiting for Wi-Fi"; right = '<button class="og-act" type="button" data-og="retry">Upload now</button>'; }
+    else if (x.bt.length > 1 && x.bd.length === x.bt.length && Date.now() - Math.max.apply(null, x.bd.map(function (b) { return b.doneAt || 0; })) < 15 * 60000) { cls = "up"; left = "✓ " + x.bd.length + " of " + x.bt.length + " originals uploaded"; right = '<span class="og-go">›</span>'; }
     else if (!O.known()) { left = "☁ Checking Drive…"; right = '<span class="og-go">›</span>'; }
     else if (!n.missing) { cls = "up"; left = "✓ All " + n.all + " originals saved"; right = '<span class="og-go">›</span>'; }
     else { left = "☁ Originals <b>" + n.saved + "/" + n.all + "</b> " + mini(n.all ? n.saved / n.all * 100 : 0); right = '<span class="og-miss">' + n.missing + ' missing ›</span>'; }
@@ -120,6 +126,7 @@
     if (k === "folder") { if (confirm("Change the originals folder for both of you? Originals already saved stay where they are.")) O.changeFolder(); return; }
     if (k === "disconnect") { if (confirm("Disconnect Drive on this device? Uploads waiting here pause until you reconnect.")) O.disconnect(); return; }
     if (k === "wait") return O.waitAll();
+    if (k === "clearbatch") return O.clearBatch();
     if (k === "missing") { sheet.close(); A.setFilter("noorig"); var g = $("#d-grid"); if (g) g.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (k === "drive") {
       return O.linkMany().then(function (r) {
@@ -147,9 +154,15 @@
     if (b.dataset.ogx) { var j = O.pending().filter(function (q) { return q.id === b.dataset.ogx; })[0]; if (j && confirm("Stop uploading " + j.code + "’s original from this device?")) { O.cancelJob(j.id); } return; }
     act(b.dataset.og);
   });
+  function doneRow(b) {
+    var d = design(b.code) || {}, t = b.doneAt ? new Date(b.doneAt) : null;
+    return '<div class="ogs-job done">' + (d.img ? '<img src="' + esc(WB.thumb ? WB.thumb(d) || d.img : d.img) + '" alt="">' : '<span class="ogs-ph"></span>') +
+      '<span class="t"><b>' + esc(b.code) + (d.name ? " · " + esc(d.name) : "") + '</b><small>Saved to Drive' + (b.size ? " · " + O.mb(b.size) : "") + (t ? " · " + t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "") + '</small></span>' +
+      '<span class="ogs-ok" aria-label="Saved">✓</span></div>';
+  }
   function jobRow(j) {
     var d = design(j.code) || {}, st = j.failed ? "Stopped" + (j.pctAt ? " at " + j.pctAt + "%" : "") + " · " + reason(j) : j.busy ? (j.pct || 0) + "% · " + O.mb(j.size || 0) + (O.coarse() ? " · keep this page open" : "") : j.wait ? "Waiting for Wi-Fi · " + O.mb(j.size || 0) : "Waiting · " + O.mb(j.size || 0);
-    return '<div class="ogs-job' + (j.failed ? " bad" : "") + '">' + (d.img ? '<img src="' + esc(d.img) + '" alt="">' : '<span class="ogs-ph"></span>') +
+    return '<div class="ogs-job' + (j.failed ? " bad" : j.busy ? " now" : "") + '">' + (d.img ? '<img src="' + esc(WB.thumb ? WB.thumb(d) || d.img : d.img) + '" alt="">' : '<span class="ogs-ph"></span>') +
       '<span class="t"><b>' + esc(j.code) + (d.name ? " · " + esc(d.name) : " · design deleted") + '</b><small>' + esc(st) + '</small>' +
       (j.busy || j.failed ? '<span class="og-prog"><i style="width:' + (j.busy ? j.pct || 0 : j.pctAt || 0) + '%"></i></span>' : "") + '</span>' +
       '<button type="button" class="ogs-x" data-ogx="' + esc(j.id) + '" aria-label="Stop uploading ' + esc(j.code) + '">✕</button></div>';
@@ -164,8 +177,16 @@
     if (st.full) h += '<div class="ogs-note bad">The studio Drive is full. Free space in Drive or upgrade storage, then tap Retry.</div><div class="ogs-btns"><button class="og-btn pri" type="button" data-og="retry">Retry</button></div>';
     if (x.failed.length) h += '<p class="ogs-sec">NEEDS ATTENTION</p>' + x.failed.map(jobRow).join("") + '<p class="ogs-tip">Retry checks Drive first, so nothing is uploaded twice.</p><div class="ogs-btns"><button class="og-btn pri" type="button" data-og="retry">Retry</button></div>';
     var rest = x.up.filter(function (j) { return !j.failed; });
-    if (rest.length) {
-      h += '<p class="ogs-sec">UPLOADING ON THIS DEVICE · ' + rest.length + '</p>' + rest.map(jobRow).join("");
+    var inBatch = {}; x.bt.forEach(function (b) { inBatch[b.id] = 1; });
+    var extra = rest.filter(function (j) { return !inBatch[j.id]; });
+    if (x.bt.length || rest.length) {
+      /* the whole batch: in progress first, then waiting, then the ones already saved (newest first), so progress reads 3 of 10 */
+      var tot = x.bt.length + extra.length, nd = x.bd.length, rank = function (b) { return b.job && b.job.busy ? 0 : b.job && !b.job.failed ? 1 : b.done ? 3 : 2; };
+      var rows = x.bt.filter(function (b) { return !(b.job && b.job.failed); }).sort(function (a, b) { return rank(a) - rank(b) || (b.doneAt || 0) - (a.doneAt || 0); });
+      h += '<p class="ogs-sec">' + (nd === tot ? "UPLOADED ON THIS DEVICE" : "UPLOADING ON THIS DEVICE") + ' · ' + nd + ' OF ' + tot + ' SAVED</p>' +
+        '<span class="og-prog ogs-all"><i style="width:' + Math.round(nd / Math.max(1, tot) * 100) + '%"></i></span>' +
+        '<div class="ogs-list">' + extra.map(jobRow).join("") + rows.map(function (b) { return b.done ? doneRow(b) : jobRow(b.job); }).join("") + '</div>' +
+        (nd && nd === tot ? '<div class="ogs-btns"><button class="og-btn" type="button" data-og="clearbatch">Clear this list</button></div>' : "");
       var waitable = rest.some(function (j) { return !j.busy && !j.wait; });
       h += '<div class="ogs-btns">' + (x.wifi.length ? '<button class="og-btn" type="button" data-og="retry">Upload now</button>' : waitable ? '<button class="og-btn" type="button" data-og="wait">⏸ Wait for Wi-Fi</button>' : "") + '</div>';
     }
@@ -178,7 +199,9 @@
         '<button type="button" data-og="refresh"><span>↻ Check Drive again</span>›</button><button type="button" data-og="folder"><span>📁 Change folder</span>›</button>' +
         (O.needsTap() ? "" : '<button type="button" class="red" data-og="disconnect"><span>Disconnect Drive on this device</span>›</button>') + '</div>';
     }
+    var o1 = sheet.querySelector(".ogs-in"), o2 = sheet.querySelector(".ogs-list"), s1 = o1 ? o1.scrollTop : 0, s2 = o2 ? o2.scrollTop : 0;
     sheet.innerHTML = '<div class="ogs-in">' + h + '</div>';
+    var n1 = sheet.querySelector(".ogs-in"), n2 = sheet.querySelector(".ogs-list"); if (n1) n1.scrollTop = s1; if (n2) n2.scrollTop = s2;
   }
   /* "No original" filter: one line on how to fix them */
   var tip = document.createElement("p"); tip.className = "og-tip"; tip.hidden = true;

@@ -155,9 +155,26 @@
   function coarse() { return matchMedia && matchMedia("(pointer: coarse)").matches; }
 
   /* ---------------- the queue: upload / rename / retire, one at a time ---------------- */
+  /* ---------------- the batch: every original queued together, done ones included, so progress reads 3 of 10 ----------------
+     A new batch starts when an upload is added while nothing else is waiting. Kept on this device until the next batch. */
+  var BKEY = "wb_orig_batch", batch = (function () { try { return JSON.parse(localStorage.getItem(BKEY) || "[]"); } catch (e) { return []; } })();
+  function bSave() { try { localStorage.setItem(BKEY, JSON.stringify(batch)); } catch (e) {} }
+  function bAdd(j) {
+    var waiting = queue.some(function (q) { return q.op === "upload" && q !== j; });
+    if (!waiting) batch = batch.filter(function (b) { return !b.done; });
+    if (!batch.some(function (b) { return b.id === j.id; })) batch.push({ id: j.id, code: j.code, size: j.size || 0, at: Date.now() });
+    bSave();
+  }
+  function bDone(j) { batch.forEach(function (b) { if (b.id === j.id || (b.code === j.code && !b.done && !queue.some(function (q) { return q.id === b.id; }))) { b.done = true; b.doneAt = Date.now(); } }); bSave(); }
+  function bDrop(j) { batch = batch.filter(function (b) { return b.id !== j.id; }); bSave(); }
+  function bSync() {   /* after loading the queue: every waiting job is in the batch; entries whose job vanished without finishing go */
+    var ids = {}; queue.forEach(function (q) { if (q.op === "upload") { ids[q.id] = 1; if (!batch.some(function (b) { return b.id === q.id; })) batch.push({ id: q.id, code: q.code, size: q.size || 0, at: q.at || Date.now() }); } });
+    batch = batch.filter(function (b) { return b.done || ids[b.id]; }); bSave();
+  }
   function add(job) {
     job.id = job.id || job.op + "-" + job.code + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     job.at = job.at || Date.now(); job.tries = 0; job.err = "";
+    if (job.op === "upload") bAdd(job);
     queue.push(job); changed();
     return qSave(job).catch(function () {
       /* the browser has no room to keep the file for later: upload now if possible, otherwise ask to attach again */
@@ -176,12 +193,13 @@
     if (!navigator.onLine) { changed(); addEventListener("online", run, { once: true }); return; }
     running = true; next.busy = true; changed();
     (next.op === "upload" ? doUpload(next) : next.op === "rename" ? doRename(next) : doRetire(next)).then(function () {
+      if (next.op === "upload") { if (next.cancelled) bDrop(next); else bDone(next); }
       var i = queue.indexOf(next); if (i > -1) queue.splice(i, 1); return Q.del(next.id).catch(function () {});
     }, function (e) {
       next.busy = false; next.pct = 0;
       if (e.message === "AUTH") { state.need = "reconnect"; return; }
       if (e.message === "FULL") { state.full = true; return; }
-      if (next.cancelled || e.message === "CANCELLED") { var i = queue.indexOf(next); if (i > -1) queue.splice(i, 1); return Q.del(next.id).catch(function () {}); }
+      if (next.cancelled || e.message === "CANCELLED") { bDrop(next); var i = queue.indexOf(next); if (i > -1) queue.splice(i, 1); return Q.del(next.id).catch(function () {}); }
       if (!/paused/.test(e.message)) next.tries++;
       next.err = e.message; next.errAt = Date.now(); next.pctAt = next.lastPct || 0;
       if (next.tries >= 3) { next.failed = true; return qSave(next).catch(function () {}); }
@@ -196,7 +214,7 @@
   }
   function reconcile() {
     queue.filter(function (j) { return j.op === "upload" && !j.busy && inDrive(j); }).forEach(function (j) {
-      queue.splice(queue.indexOf(j), 1); Q.del(j.id).catch(function () {});
+      bDone(j); queue.splice(queue.indexOf(j), 1); Q.del(j.id).catch(function () {});
       if (j.failed || j.tries) WB.notify(j.code + "’s original was already in Drive. Marked as saved.", { ms: 5000 });
     });
   }
@@ -448,6 +466,8 @@
         .catch(function (e) { if (e.message === "CANCEL") return false; WB.notify(e.message === "AUTH" ? "Reconnect Drive and try again." : popupHelp(e), { type: "error" }); return false; });
     },
     cancel: function (code) { queue.filter(function (j) { return j.code === code && j.op === "upload"; }).forEach(stopJob); changed(); },
+    batch: function () { return batch.map(function (b) { var q = queue.filter(function (x) { return x.id === b.id; })[0]; return { id: b.id, code: b.code, size: b.size || (q && q.size) || 0, done: !!b.done, doneAt: b.doneAt, job: q || null }; }); },
+    clearBatch: function () { batch = batch.filter(function (b) { return !b.done; }); bSave(); changed(); },
     cancelJob: function (id) { queue.filter(function (j) { return j.id === id; }).forEach(stopJob); changed(); },
     waitAll: function () { queue.forEach(function (j) { if (j.op === "upload" && !j.busy) { j.wait = true; qSave(j).catch(function () {}); } }); changed(); },
     linkMany: linkMany,
@@ -466,7 +486,7 @@
   function stopJob(j) {
     var i = queue.indexOf(j);
     if (j.busy) { j.cancelled = true; if (live) live.abort(); }
-    else if (i > -1) { queue.splice(i, 1); Q.del(j.id).catch(function () {}); }
+    else if (i > -1) { queue.splice(i, 1); Q.del(j.id).catch(function () {}); bDrop(j); }
   }
   /* queued originals of designs that no longer exist (deleted on this or the other device) */
   function dropOrphans() {
@@ -477,7 +497,7 @@
   function pendingCount() { return queue.filter(function (j) { return !j.wait; }).length; }
 
   /* start: load the queue, then catch up quietly if this device is still signed in to Drive */
-  qLoad().then(function () { dropOrphans(); changed(); if (tokenOk()) refresh().then(run); else if (pendingCount()) { state.need = "reconnect"; changed(); } });
+  qLoad().then(function () { dropOrphans(); bSync(); changed(); if (tokenOk()) refresh().then(run); else if (pendingCount()) { state.need = "reconnect"; changed(); } });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) return;
     if (live && live.stalledAt() > 8000) live.abort();   /* back on the page after a lock/background: restart the stuck chunk now */
