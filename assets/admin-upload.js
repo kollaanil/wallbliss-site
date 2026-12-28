@@ -139,7 +139,7 @@
     items = []; $("#u-items").innerHTML = ""; $("#u-file").value = ""; $("#u-pick").hidden = false; aiState(); update();
     A.openDlg(dlg);
   }
-  $("#d-new").onclick = open;
+  if ($("#d-new")) $("#d-new").onclick = open;   /* the "+ Add a design" tile in the grid is the way in now */
 
   /* ---------- codes ---------- */
   function usedCodes(except) {

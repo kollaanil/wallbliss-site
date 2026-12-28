@@ -50,7 +50,6 @@
   }
   .a-main > section { padding: 0; display: grid; gap: 16px; align-content: start; }
   .a-main > section[hidden] { display: none; }
-  @media (max-width: 860px) { .d-add { display: none; } }
   .view-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
   .view-head h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); }
   .view-head p { color: var(--muted); font-size: .95rem; margin-top: 4px; max-width: 60ch; }
@@ -357,7 +356,6 @@
       <section data-pane="designs" id="d-section" hidden>
         <div class="view-head">
           <div><h1>Designs</h1><p>Every design on the website. Saving puts your changes on the website by itself.</p></div>
-          <button class="btn btn-wa" type="button" id="d-new" style="background:var(--ink);box-shadow:none">+ Add design</button>
         </div>
         <div class="toolbar">
           <span class="qwrap"><input type="search" id="d-q" placeholder="Search by name, code or tag" aria-label="Search designs"><button class="q-x" type="button" id="d-q-x" aria-label="Clear search" hidden>×</button></span>
@@ -1075,7 +1073,7 @@
     openDlg($("#d-dlg"));
     if (wantWord) toast("People searched “" + wantWord + "”. Add a photo and it will appear for that search.");
   }
-  $("#d-new").onclick = function () { openDesign(null); };
+
   $("#d-save").onclick = function () {
     var name = niceName($("#d-name").value);
     if (!name) { toast("Give the design a name"); $("#d-name").focus(); return; }
