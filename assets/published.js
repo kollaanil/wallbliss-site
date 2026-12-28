@@ -5,7 +5,7 @@ window.WB_PUBLISHED = {
    "code": "WB-0137",
    "added": "2026-10",
    "pop": 5,
-   "name": "Kamadhenu colored marble",
+   "name": "Kamadhenu Colored Marble",
    "spaces": [
     "living"
    ],
@@ -3456,7 +3456,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T04:38:54.376Z",
+ "updated": "2026-12-28T05:00:26.591Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
