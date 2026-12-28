@@ -4332,6 +4332,276 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-28T06:49:04.244Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0262-1r8etve.webp"
+  },
+  {
+   "code": "WB-0263",
+   "name": "Temple Gopuram",
+   "img": "assets/uploads/designs/wb-0263-fh04zw.jpg",
+   "tags": [
+    "gopuram",
+    "meenakshi",
+    "hindu temple",
+    "deity sculptures",
+    "dravidian architecture",
+    "religious figures",
+    "colorful",
+    "ornate",
+    "spiritual",
+    "south indian",
+    "architectural",
+    "devotional"
+   ],
+   "search": [
+    "meenakshi temple gopuram",
+    "south indian temple tower",
+    "dravidian architecture wall art",
+    "hindu gopuram mural",
+    "colorful temple tower",
+    "religious wall design",
+    "tamil nadu temple art",
+    "gopuram wall painting",
+    "mandir tower design",
+    "deity temple sculpture",
+    "spiritual wall mural",
+    "नंदी मंदिर",
+    "मीनाक्षी मंदिर",
+    "గోపురం",
+    "గుండె",
+    "దేవాలయం",
+    "temple gopuram wall sticker",
+    "pooja room wall art",
+    "puja mandap design"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "devotional",
+    "traditional",
+    "texture3d"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T07:20:17.208Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0263-fh04zw.webp"
+  },
+  {
+   "code": "WB-0264",
+   "name": "Dusshera Procession",
+   "img": "assets/uploads/designs/wb-0264-12zwxom.jpg",
+   "tags": [
+    "elephant",
+    "royal procession",
+    "palace architecture",
+    "parasol",
+    "ornate decorations",
+    "indian royalty",
+    "historical scene",
+    "temple",
+    "crowd",
+    "festive",
+    "golden dome",
+    "majestic",
+    "ceremonial",
+    "dusshera"
+   ],
+   "search": [
+    "elephant procession mural",
+    "royal palace wall art",
+    "indian elephant decoration",
+    "haathi procession",
+    "maharaja parade",
+    "temple elephant",
+    "festive wall design",
+    "golden elephant mural",
+    "royal ceremony wall",
+    "indian historical art",
+    "palace architecture mural",
+    "ornate elephant design",
+    "राजकीय हाथी जुलूस",
+    "రాజ హాతి జెలవరణ",
+    "రాజ పరేడ్",
+    "haathi ka juloos",
+    "maharaja procession",
+    "festive indian wall art",
+    "ornamental palace mural",
+    "luxury elephant wall"
+   ],
+   "spaces": [
+    "living",
+    "hotel",
+    "cafe"
+   ],
+   "styles": [
+    "traditional",
+    "artistic",
+    "devotional"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T07:20:17.210Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0264-12zwxom.webp"
+  },
+  {
+   "code": "WB-0265",
+   "name": "Shiva Pariwar",
+   "img": "assets/uploads/designs/wb-0265-19qs0g5.jpg",
+   "tags": [
+    "shiva",
+    "parvati",
+    "murugan",
+    "ganesha",
+    "nandi",
+    "trident",
+    "himalayan mountains",
+    "devotional",
+    "hindu mythology",
+    "family blessing",
+    "gold ornaments",
+    "religious iconography",
+    "pariwar",
+    "parivar",
+    "shiv"
+   ],
+   "search": [
+    "shiva parvati murugan ganesha",
+    "divine family mural",
+    "lord shiva family",
+    "parvati murugan ganesha",
+    "shiv parivar",
+    "शिव पार्वती",
+    "శివ పార్వతి",
+    "ಶಿವ ಪಾರ್ವತೀ",
+    "nandi bull",
+    "himalaya mountain",
+    "temple wall art",
+    "hindu god family",
+    "devotional wall mural",
+    "shiva family blessings",
+    "religious home decor",
+    "pooja room design"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "devotional",
+    "traditional",
+    "artistic"
+   ],
+   "orient": "square",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T07:20:17.213Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0265-19qs0g5.webp"
+  },
+  {
+   "code": "WB-0267",
+   "name": "Srinivasa Kalyanam",
+   "img": "assets/uploads/designs/wb-0267-1ouqi07.jpg",
+   "tags": [
+    "krishna",
+    "lakshmi",
+    "deities gathering",
+    "fire ritual",
+    "temple architecture",
+    "golden palace",
+    "hindu mythology",
+    "devotional scene",
+    "celestial gathering",
+    "traditional indian art",
+    "srinivasa",
+    "kalyanam"
+   ],
+   "search": [
+    "dev darbar",
+    "gods gathering",
+    "hindu deities together",
+    "temple wall art",
+    "krishna rama shiva",
+    "celestial assembly",
+    "divine court",
+    "parivar",
+    "family of gods",
+    "lakshmi hanuman",
+    "hindu pantheon mural",
+    "traditional religious art",
+    "भगवान दरबार",
+    "देव दरबार",
+    "దేవతల సమావేశం",
+    "దేవుల కోర్టు",
+    "దేవుల చిత్రం",
+    "भगवान की तस्वीर",
+    "घर के लिए धार्मिक चित्र",
+    "mandir wall design",
+    "puja room decoration",
+    "living room pooja wall"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "traditional",
+    "devotional",
+    "artistic"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T07:20:17.216Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0267-1ouqi07.webp"
+  },
+  {
+   "code": "WB-0268",
+   "name": "Srinivasa Kalyanam Kolam Border",
+   "img": "assets/uploads/designs/wb-0268-18jwwsb.jpg",
+   "tags": [
+    "religious gathering",
+    "celestial decorations",
+    "golden ornaments",
+    "devotional scene",
+    "traditional indian art",
+    "temple aesthetic",
+    "festive mood",
+    "spiritual gathering",
+    "srinivasa",
+    "kalyanam"
+   ],
+   "search": [
+    "krishna radha wall mural",
+    "divine family painting",
+    "temple wall art",
+    "krishna janmashtami decor",
+    "radha krishna with gopis",
+    "traditional hindu wall design",
+    "devotional wall painting",
+    "spiritual family scene",
+    "golden temple art",
+    "krishna leela mural",
+    "divine celebration artwork",
+    "राधा कृष्ण भित्ति चित्र",
+    "कृष्ण जन्माष्टमी दीवार",
+    "radha krishna murals for home",
+    "religious wall mural",
+    "temple inspired home decor",
+    "krishna darshan wall art",
+    "devotional wall sticker"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "traditional",
+    "devotional",
+    "artistic"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T07:20:17.217Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0268-18jwwsb.webp"
   }
  ],
  "edits": {},
@@ -4511,7 +4781,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 262
+  "lastCode": 268
  },
  "faqs": [
   {
@@ -4605,7 +4875,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T06:49:06.935Z",
+ "updated": "2026-12-28T07:20:32.577Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
@@ -5263,6 +5533,36 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0262/card-y5dm2k.jpg",
    "nm": "Kamadhenu Floral Designs",
    "q": "y5dm2k"
+  },
+  "d:WB-0263": {
+   "sig": "wfb100",
+   "card": "d/WB-0263/card-wfb100.jpg",
+   "nm": "Temple Gopuram",
+   "q": "wfb100"
+  },
+  "d:WB-0264": {
+   "sig": "jlirgr",
+   "card": "d/WB-0264/card-jlirgr.jpg",
+   "nm": "Dusshera Procession",
+   "q": "jlirgr"
+  },
+  "d:WB-0265": {
+   "sig": "1izx1ou",
+   "card": "d/WB-0265/card-1izx1ou.jpg",
+   "nm": "Shiva Pariwar",
+   "q": "1izx1ou"
+  },
+  "d:WB-0267": {
+   "sig": "f4trl",
+   "card": "d/WB-0267/card-f4trl.jpg",
+   "nm": "Srinivasa Kalyanam",
+   "q": "f4trl"
+  },
+  "d:WB-0268": {
+   "sig": "1n890lg",
+   "card": "d/WB-0268/card-1n890lg.jpg",
+   "nm": "Srinivasa Kalyanam Kolam Border",
+   "q": "1n890lg"
   }
  }
 };
