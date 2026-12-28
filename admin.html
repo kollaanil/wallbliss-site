@@ -86,6 +86,16 @@
   .pill.off { background: #F3E3E0; color: #9A3A26; }
   .pill.sample { background: rgba(0,0,0,.55); color: #fff; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  /* Designs: compact top, so designs start on the first screen */
+  .d-head { align-items: baseline; justify-content: flex-start; gap: 10px; }
+  .d-head h1 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .d-head #d-count { font-size: .9rem; }
+  .d-tools { flex-wrap: nowrap; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; }
+  .d-tools .qwrap { min-width: 0; flex: none; }
+  .d-tools .chips { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
+  .d-tools .chips::-webkit-scrollbar { display: none; }
+  .d-tools .chips .fchip { flex: none; white-space: nowrap; }
+  #d-section { row-gap: 12px; }
   .toolbar input[type=search] { flex: 1 1 220px; border-radius: 999px; padding-left: 16px; padding-right: 44px; height: 44px; width: 100%; }
   .toolbar .qwrap { position: relative; flex: 1 1 220px; display: flex; }
   .toolbar input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
@@ -354,22 +364,19 @@
     <main class="a-main" id="main">
       <!-- ===== DESIGNS ===== -->
       <section data-pane="designs" id="d-section" hidden>
-        <div class="view-head">
-          <div><h1>Designs</h1><p>Every design on the website. Saving puts your changes on the website by itself.</p></div>
-        </div>
-        <div class="toolbar">
-          <span class="qwrap"><input type="search" id="d-q" placeholder="Search by name, code or tag" aria-label="Search designs"><button class="q-x" type="button" id="d-q-x" aria-label="Clear search" hidden>×</button></span>
+        <div class="view-head d-head"><h1>Designs</h1><span class="muted" id="d-count"></span></div>
+        <div class="toolbar d-tools">
+          <span class="qwrap"><input type="search" id="d-q" placeholder="Code or name" aria-label="Search designs"><button class="q-x" type="button" id="d-q-x" aria-label="Clear search" hidden>×</button></span>
           <button class="btn btn-ghost btn-xs" type="button" id="d-select" aria-pressed="false">Select</button>
           <span class="vt-tog" role="group" aria-label="View"><button type="button" data-view="small" aria-label="Small pictures" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button type="button" data-view="large" aria-label="Large pictures" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5"/><rect x="3" y="17" width="18" height="4" rx="1.5"/></svg></button></span>
-          <div class="chips" role="group" aria-label="Show"><button class="fchip" type="button" data-df="all" aria-pressed="true">All</button><button class="fchip" type="button" data-df="live">Live</button><button class="fchip" type="button" data-df="hidden">Hidden</button></div>
+          <div class="chips" role="group" aria-label="Show"><button class="fchip" type="button" data-df="all" aria-pressed="true">All</button><button class="fchip" type="button" data-df="live">Live</button><button class="fchip" type="button" data-df="hidden">Hidden</button><button class="fchip th-chip" type="button" id="th-chip" aria-pressed="false" aria-controls="th-card">🔗 Themes <span id="th-chip-n"></span></button></div>
         </div>
-        <details class="card themes" id="th-card">
+        <details class="card themes" id="th-card" hidden>
           <summary><b>Theme links</b> <span class="muted" id="th-count"></span><small class="muted">Share a whole theme (e.g. Srinivasa Kalyanam) in one tap</small></summary>
           <div class="th-add"><input type="text" id="th-name" placeholder="Theme name, e.g. Srinivasa Kalyanam" maxlength="40" aria-label="Theme name"><input type="text" id="th-q" placeholder="Search words (optional)" maxlength="60" aria-label="Search words"><button class="btn btn-ghost btn-xs" type="button" id="th-addbtn">Add theme</button></div>
           <p class="muted th-hint" id="th-preview"></p>
           <ul class="th-list" id="th-list"></ul>
         </details>
-        <p class="muted" id="d-count" style="font-size:.88rem"></p>
         <p class="sel-help" id="sel-help" hidden>Tap designs to select them. <button class="linkbtn" type="button" id="sel-all">Select all shown</button> · <button class="linkbtn" type="button" id="sel-none">Clear</button></p>
         <div class="d-grid" id="d-grid"></div>
         <div class="bulk" id="bulk" hidden><span id="bulk-n">0 selected</span><button class="btn btn-wa" type="button" id="bulk-rooms" style="background:#fff;color:var(--ink);box-shadow:none">Rooms</button></div>
@@ -747,6 +754,11 @@
   })();
   function setFilter(f) { dFilter = f; $$("[data-df]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.df === f); }); renderDesigns(); }
   $$("[data-df]").forEach(function (b) { b.onclick = function () { setFilter(b.dataset.df); }; });
+  /* Theme links: a chip opens the panel (it used to take a whole card on the page) */
+  $("#th-chip").onclick = function () {
+    var c = $("#th-card"), on = c.hidden; c.hidden = !on; c.open = on; this.setAttribute("aria-pressed", on);
+    if (on) c.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
   $("#d-q").addEventListener("input", function () { $("#d-q-x").hidden = !this.value; renderDesigns(); });
   $("#d-q").addEventListener("keydown", function (e) { if (e.key === "Escape" && this.value) { this.value = ""; $("#d-q-x").hidden = true; renderDesigns(); } });
   $("#d-q-x").onclick = function () { var q = $("#d-q"); q.value = ""; this.hidden = true; renderDesigns(); q.focus(); };
@@ -763,7 +775,8 @@
       return !q || (d.name + " " + d.code + " " + (d.tags || []).join(" ")).toLowerCase().indexOf(q) > -1;
     }).sort(WB.byNewest);
     var samples = all.filter(function (d) { return !d.img; }).length;
-    $("#d-count").textContent = all.length + " designs · " + all.filter(function (d) { return !d.hidden; }).length + " live" + "";
+    var nLive = all.filter(function (d) { return !d.hidden; }).length;
+    $("#d-count").textContent = all.length + " · " + (nLive === all.length ? "all live" : nLive + " live");
     $("#d-grid").innerHTML = '<button class="d-add" type="button" id="d-add-tile"><span>+</span>Add a design</button>' + list.map(function (d) {
       return '<div class="d-card' + (d.hidden ? " off" : "") + '"><button class="pic" type="button" data-edit="' + d.code + '" aria-label="Edit ' + esc(d.name) + '">' + thumb(d) + '<span class="code">' + d.code + '</span>' + (d.img ? "" : '<span class="pill sample">Sample</span>') + '</button>' +
         '<div class="body"><b>' + esc(d.name) + '</b><span class="stats">' + (d.spaces || []).slice(0, 2).map(function (s) { return lbl(DESIGN_ROOMS.concat(ROOMS), s); }).join(", ") + '</span>' +
@@ -904,6 +917,7 @@
   function renderThemes() {
     var list = (db.settings.themes || []);
     $("#th-count").textContent = list.length ? "(" + list.length + ")" : "";
+    if ($("#th-chip-n")) $("#th-chip-n").textContent = list.length ? list.length : "";
     $("#th-list").innerHTML = list.map(function (t, i) {
       var n = themeDesigns(t.q || t.name).length;
       return '<li><b>' + esc(t.name) + '</b><small>' + n + (n === 1 ? " design" : " designs") + " · wallbliss.in/t/" + slugify(t.name) + '/</small>' +
@@ -1667,8 +1681,8 @@
 </script>
 <script src="assets/watermark.js"></script>
 <script src="assets/admin-upload.js"></script>
-<script src="assets/originals.js?v=20261228b"></script>
-<script src="assets/originals-ui.js?v=20261228b"></script>
+<script src="assets/originals.js?v=20261228c"></script>
+<script src="assets/originals-ui.js?v=20261228c"></script>
 <script src="assets/admin-auth.js"></script>
 <script src="assets/publish.js"></script>
 <script>

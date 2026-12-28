@@ -57,6 +57,12 @@
       im.src = url;
     });
   }
+  /* the customer removes their wall photo: it is only ever kept on this device, so this deletes it everywhere */
+  function clearWall() {
+    wall = null; photo = null; place = { x: 0.5, y: 0.42, w: 0.5 };
+    idb("readwrite", function (s) { return s.delete("wall"); }).catch(function () {});
+    refreshPage();
+  }
   function pickPhoto() {
     var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
     inp.onchange = function () {
@@ -504,9 +510,21 @@
     var on = ls("wb_mw_grid") !== 0;
     box.hidden = false;
     box.innerHTML = '<span class="mw-wb-pic" style="background-image:url(' + wall.data + ')"></span><span class="mw-wb-t"><b>Your wall ✓</b><small>Designs shown on your wall</small></span>' +
-      '<label class="mw-sw"><input type="checkbox"' + (on ? " checked" : "") + '><span>On my wall</span></label><button type="button" class="mw-wb-open">Open</button>';
+      '<label class="mw-sw"><input type="checkbox"' + (on ? " checked" : "") + '><span>On my wall</span></label><button type="button" class="mw-wb-open">Open</button>' +
+      '<button type="button" class="mw-wb-more" aria-label="Change or remove your wall photo" aria-expanded="false">⋯</button>' +
+      '<div class="mw-wb-menu" hidden><button type="button" data-wb="change">📷 Change photo</button><button type="button" data-wb="remove" class="red">Remove my wall</button></div>';
     box.querySelector("input").onchange = function () { ls("wb_mw_grid", this.checked ? 1 : 0); decorate(cfg.grid); track("mywall_grid", { on: this.checked }); };
     box.querySelector(".mw-wb-open").onclick = function () { open(cfg.first(), "bar"); };
+    var more = box.querySelector(".mw-wb-more"), menu = box.querySelector(".mw-wb-menu");
+    var shut = function () { menu.hidden = true; more.setAttribute("aria-expanded", "false"); document.removeEventListener("click", away, true); };
+    var away = function (e) { if (!box.contains(e.target)) shut(); };
+    more.onclick = function () { var o = menu.hidden; menu.hidden = !o; more.setAttribute("aria-expanded", o); if (o) document.addEventListener("click", away, true); else shut(); };
+    menu.onclick = function (e) {
+      var b = e.target.closest("[data-wb]"); if (!b) return; shut();
+      if (b.dataset.wb === "change") { track("mywall_change", {}); pickPhoto(); return; }
+      if (!confirm("Remove your wall photo from this phone? You can add a new one any time.")) return;
+      clearWall(); track("mywall_remove", {}); WB.notify("Your wall photo is removed from this phone.", { ms: 4000 });
+    };
     decorate(cfg.grid);
   }
 

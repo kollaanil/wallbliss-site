@@ -244,3 +244,13 @@ Google One Tap offers "Continue as …" with the account already in the browser;
 - `assets/catalogue-data.js` holds the built-in sample designs (drawn by `assets/art.js`). Replace them with real photos from the admin.
 - Hero and "Look closer" videos live in `assets/video/` (WebM for Android/Chrome, MP4 for iPhone). Posters show first; videos load after the page and are skipped on data saver.
 - Analytics: paste GA4 and Microsoft Clarity snippets where each page says `<!-- Analytics -->`.
+
+
+## Admin Designs top (28 Dec 2026)
+- Compact title ("Designs · 92 all live"), search + Select + view on one row, filters in one scrolling row; Theme links open from the "🔗 Themes" chip.
+- Originals strip: one line showing saved count, the upload in progress (code, 1 of N, %), or a problem with a one-tap fix (Reconnect / Retry / Upload now / Connect). Tapping it opens the details sheet: each queued upload (✕ to stop it, even mid-upload), saved count and Drive storage, Show N missing, Add files uploaded from the Drive app, Check Drive again, Change folder, Disconnect.
+- Deleting a design stops its upload at once; a file that still lands goes to Retired. Queued uploads of designs that no longer exist are dropped when admin opens.
+- Drive app uploads: name files starting with the code (WB-0219 …), upload into the originals folder in the Google Drive app, then "Add files uploaded from the Drive app" and select them (the site can only see files picked in Google's picker). Each is matched by the code, renamed to the usual name, and any older original moves to Retired.
+
+## Your wall strip (customer Designs page)
+- "⋯" on the strip: Change photo (camera/gallery) or Remove my wall (confirm; deletes the photo from that phone, the only place it is kept).
