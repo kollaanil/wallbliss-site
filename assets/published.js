@@ -3056,15 +3056,16 @@ window.WB_PUBLISHED = {
     "bedroom"
    ],
    "styles": [
+    "traditional",
     "artistic",
-    "nature",
-    "traditional"
+    "nature"
    ],
    "orient": "wide",
    "added": "2026-12",
    "addedAt": "2026-12-28T02:19:57.096Z",
    "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0240-1gd0g70.jpg"
+   "thumb": "assets/uploads/designs/thumbs/wb-0240-1gd0g70.jpg",
+   "hidden": false
   },
   {
    "code": "WB-0241",
@@ -3456,7 +3457,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T05:00:26.591Z",
+ "updated": "2026-12-28T05:00:39.378Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
