@@ -4665,6 +4665,27 @@ window.WB_PUBLISHED = {
  "edits": {},
  "projects": [
   {
+   "slug": "the-wall-that-brings-radha-krishna-home-vlwm",
+   "title": "The wall that brings Radha Krishna home",
+   "locality": "JP Nagar",
+   "space": "Living room",
+   "segment": "residential",
+   "size": "12 ft by 10 ft",
+   "design": "WB-0269",
+   "time": "2",
+   "month": "2026-12",
+   "summary": "We printed the Radha Krishna Divine Dance design straight onto this 12 ft by 10 ft wall in JP Nagar in 2 hours. The living room now feels serene and sacred, a space where spirituality breathes through the walls.",
+   "quote": "",
+   "consent": true,
+   "hidden": false,
+   "noHome": false,
+   "w": 1344,
+   "h": 756,
+   "ratio": 1.7778,
+   "before": "assets/uploads/projects/the-wall-that-brings-radha-krishna-home--before-erylq3.jpg",
+   "after": "assets/uploads/projects/the-wall-that-brings-radha-krishna-home--after-oi9mxz.jpg"
+  },
+  {
    "slug": "a-living-room-where-tradition-comes-alive-8abd",
    "title": "A living room where tradition comes alive",
    "locality": "Devagiri Opal",
@@ -4933,7 +4954,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T07:36:19.580Z",
+ "updated": "2026-12-28T07:39:51.505Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
