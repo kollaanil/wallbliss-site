@@ -81,7 +81,7 @@
       html = '<span class="ic">☁</span><span class="grow"><b>' + esc(f.folderName || "Design originals") + ' · reconnect Drive on this device</b><small>' + (up.length ? up.length + " original(s) waiting to upload. " : "") + 'Google asks again about once an hour.</small></span><button class="og-btn pri" type="button" data-og="connect">Reconnect Drive</button>';
     } else {
       if (failed) cls = "warn"; if (used >= .8) cls = used >= .95 ? "bad" : "warn";
-      var line = busy ? "Saving " + up.length + " original" + (up.length > 1 ? "s" : "") + "… " + (busy.pct || 0) + "%"
+      var line = busy ? "Saving " + busy.code + (up.length > 1 ? " (1 of " + up.length + ")" : "") + "… " + (busy.pct || 0) + "%"
         : failed ? failed + " original" + (failed > 1 ? "s" : "") + " couldn’t upload (" + up.filter(function (j) { return j.failed; }).map(function (j) { return j.code; }).slice(0, 4).join(", ") + ")"
         : wifi ? wifi + " original" + (wifi > 1 ? "s" : "") + " waiting for Wi-Fi"
         : O.known() ? n.saved + " of " + n.all + " designs have their original saved" + (n.skip ? " · " + n.skip + " not needed" : "") : "Checking Drive…";
