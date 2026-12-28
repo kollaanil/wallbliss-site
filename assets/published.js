@@ -3113,7 +3113,8 @@ window.WB_PUBLISHED = {
    "added": "2026-12",
    "addedAt": "2026-12-28T02:19:57.098Z",
    "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0241-1htqvku.jpg"
+   "thumb": "assets/uploads/designs/thumbs/wb-0241-1htqvku.jpg",
+   "hidden": false
   },
   {
    "code": "WB-0242",
@@ -3447,8 +3448,8 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T04:10:56.140Z",
- "by": "Manasa",
+ "updated": "2026-12-28T04:27:21.629Z",
+ "by": "Anil",
  "og": {
   "d:WB-0137": {
    "sig": "1uva2wb",
