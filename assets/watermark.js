@@ -119,7 +119,8 @@
     var small = window.createImageBitmap && file ? createImageBitmap(file, { resizeWidth: tw, resizeHeight: th, resizeQuality: "high" }) : Promise.reject(new Error("no bitmap"));
     return small.catch(function () { return img; }).then(function (src) {
       var c = document.createElement("canvas"); c.width = tw; c.height = th;
-      var x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, tw, th);
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, tw, th);   /* transparent PNGs onto white: JPEG would turn see-through parts black */
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, tw, th);
       if (src.close) src.close();
       if (blank(c)) throw tooBig(W, H);
       return new Promise(function (res, rej) {
