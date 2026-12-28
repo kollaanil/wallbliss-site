@@ -327,7 +327,7 @@ window.WB_PUBLISHED = {
   },
   {
    "code": "WB-0156",
-   "name": "Kamadhenu classic",
+   "name": "Kamadhenu Classic",
    "img": "assets/uploads/designs/wb-0156-15r7sgx.jpg",
    "tags": [
     "kamadhenu",
@@ -336,8 +336,8 @@ window.WB_PUBLISHED = {
    ],
    "search": [],
    "spaces": [
-    "hotel",
     "living",
+    "hotel",
     "clinic"
    ],
    "styles": [
@@ -349,7 +349,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0156-15r7sgx.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0157",
@@ -3455,7 +3456,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T04:38:34.321Z",
+ "updated": "2026-12-28T04:38:54.376Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
