@@ -170,7 +170,7 @@ window.WB_PUBLISHED = {
   },
   {
    "code": "WB-0144",
-   "name": "3d marble kamadhenu",
+   "name": "3d Marble Kamadhenu",
    "img": "assets/uploads/designs/wb-0144-f6qu1u.jpg",
    "tags": [
     "kamadhenu",
@@ -193,7 +193,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0144-f6qu1u.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0145",
@@ -3460,7 +3461,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T06:13:46.654Z",
+ "updated": "2026-12-28T06:17:26.455Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
