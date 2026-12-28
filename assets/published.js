@@ -4665,6 +4665,27 @@ window.WB_PUBLISHED = {
  "edits": {},
  "projects": [
   {
+   "slug": "a-living-room-that-breathes-with-quiet-beauty-4xf1",
+   "title": "A living room that breathes with quiet beauty",
+   "locality": "JP Nagar",
+   "space": "Living room",
+   "segment": "residential",
+   "size": "6 ft by 8 ft",
+   "design": "WB-0241",
+   "time": "2",
+   "month": "2026-12",
+   "summary": "We printed the Ethereal Blooms design straight onto this 6 ft by 8 ft wall in JP Nagar in 2 hours. The living room now feels serene and contemplative, a space where gentle elegance surrounds you.",
+   "quote": "",
+   "consent": true,
+   "hidden": false,
+   "noHome": false,
+   "w": 1125,
+   "h": 2000,
+   "ratio": 0.5625,
+   "before": "assets/uploads/projects/a-living-room-that-breathes-with-quiet-b-before-1d1z0xz.jpg",
+   "after": "assets/uploads/projects/a-living-room-that-breathes-with-quiet-b-after-95xgxp.jpg"
+  },
+  {
    "slug": "the-wall-where-divinity-finds-a-home-zl7f",
    "title": "The wall where divinity finds a home",
    "locality": "Horamavu",
@@ -4975,7 +4996,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T07:42:56.490Z",
+ "updated": "2026-12-28T07:47:06.533Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
