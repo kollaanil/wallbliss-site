@@ -850,30 +850,6 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-10-30T11:14:28.000Z"
   },
   {
-   "code": "WB-0178",
-   "name": "Kerala Netipattam",
-   "img": "assets/uploads/designs/wb-0178-mfyist.jpg",
-   "tags": [
-    "kerala",
-    "netipattam",
-    "traditional"
-   ],
-   "search": [],
-   "spaces": [
-    "living"
-   ],
-   "styles": [
-    "traditional",
-    "devotional"
-   ],
-   "orient": "tall",
-   "added": "2026-10",
-   "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0178-mfyist.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z",
-   "hidden": false
-  },
-  {
    "code": "WB-0179",
    "name": "Corp Global Client Mapping",
    "img": "assets/uploads/designs/wb-0179-19c3po.jpg",
@@ -3471,7 +3447,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T04:10:12.026Z",
+ "updated": "2026-12-28T04:10:56.140Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
