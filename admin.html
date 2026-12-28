@@ -727,7 +727,9 @@
   function byCode() { var m = {}; designs().forEach(function (d) { m[d.code] = d; }); return m; }
   function thumb(d, w, h) {
     if (d && d.img) {
-      var src = /^idb:/.test(d.img) ? ' data-idb="' + d.img + '"' : ' src="' + d.img + '" loading="lazy"';
+      /* the small website thumbnail (~65 KB), not the full picture (~560 KB): admin cards are small */
+      var small = (window.WB && WB.thumb && WB.thumb(d)) || d.img;
+      var src = /^idb:/.test(d.img) ? ' data-idb="' + d.img + '"' : ' src="' + esc(small) + '" loading="lazy" decoding="async"';
       return '<span class="fitbox"><img class="fit-bg"' + src + ' alt="" aria-hidden="true"><img class="fit"' + src + ' alt=""></span>';
     }
     return '<canvas data-code="' + (d ? d.code : "") + '" data-w="' + (w || 0) + '" data-h="' + (h || 0) + '"></canvas>';
