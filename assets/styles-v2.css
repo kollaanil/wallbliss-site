@@ -575,7 +575,9 @@ th.us { color: var(--accent); }
   background: #1A1714; color: #fff; font: 600 .9rem/1.35 var(--font-body, system-ui); box-shadow: 0 14px 30px -12px rgba(26, 23, 20, .45);
   animation: wbNoteIn .28s var(--ease-out, ease-out) both; cursor: pointer; }
 .wb-note.err { background: #8E2A1B; }
-.wb-note .x { font-weight: 400; opacity: .8; margin-left: auto; }
+.wb-note .x { width: 26px; height: 26px; flex: none; display: grid; place-items: center; margin: -2px 0 0 auto; padding: 0; border-radius: 50%;
+  background: rgba(255,255,255,.16); color: #fff; font: 400 1.05rem/1 var(--font-body, system-ui); opacity: 1; }   /* own size: admin's big ".x" close button must not apply here */
+.wb-note .act + .x { margin-left: 0; }
 .wb-note .act { margin-left: auto; border: 0; background: #fff; color: #1A1714; border-radius: 999px; padding: 4px 12px; font: 700 .82rem var(--font-body, system-ui); cursor: pointer; }
 .wb-note.out { animation: wbNoteOut .3s ease forwards; }
 @keyframes wbNoteIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

@@ -106,6 +106,36 @@
     if (sn) WB.notify("Updated with " + sn.by + "'s latest changes" + (sn.merged ? "; your unpublished edits are kept" : "") + (sn.clashes && sn.clashes.length ? " (you both changed " + sn.clashes.slice(0, 3).join(", ") + ")" : "") + ".", { ms: 6000 });
   } catch (e) {}
 
+  /* ---------- a newer admin version went live while this tab was open ----------
+     Checked when the tab comes back into view (at most every 2 min) and every 5 min. The tab then refreshes by
+     itself as soon as nothing is open, publishing or uploading; until then a calm note offers Refresh.
+     Saved changes are kept on this device across the refresh. */
+  var codeWanted = false, codeNoted = false, codeAt = 0;
+  function uploading() { var O = window.WBOriginals; return !!(O && O.pending && O.pending().some(function (j) { return j.busy; })); }
+  function codeIdle() { return !busy && !formOpen() && !uploading(); }
+  function wantNewCode() {
+    var last = 0; try { last = +sessionStorage.getItem("wb_code_at") || 0; } catch (e) {}
+    if (!codeWanted) { codeWanted = true; try { sessionStorage.setItem("wb_code_note", "1"); } catch (e) {} }
+    if (Date.now() - last < 120000) { codeWanted = false; return; }          /* just refreshed for this: the site may still be finishing its update; never loop */
+    try { sessionStorage.setItem("wb_code_at", String(Date.now())); } catch (e) {}
+    if (codeIdle()) return location.reload();
+    if (!codeNoted) { codeNoted = true; WB.notify("A new admin version is ready. It refreshes by itself when you finish (your changes are kept).", { ms: 12000, action: { label: "Refresh now", fn: function () { location.reload(); } } }); }
+  }
+  function checkCode(force) {
+    if (codeWanted || document.hidden || (!force && Date.now() - codeAt < 120000)) return;
+    codeAt = Date.now();
+    var k = key();
+    fetch(API + "/repos/" + OWNER + "/" + REPO + "/commits?sha=" + BRANCH + "&per_page=20", { headers: k ? { Authorization: "Bearer " + k, Accept: "application/vnd.github+json" } : { Accept: "application/vnd.github+json" }, cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+        var c = (list || []).filter(function (x) { return !/^(Publish from admin|Scores: )/.test(x.commit.message); })[0];
+        if (c && new Date(c.commit.committer.date).getTime() > LOADED - 90000 + 120000) wantNewCode();   // ignore the deploy this page was opened just after
+      }).catch(function () {});
+  }
+  document.addEventListener("visibilitychange", function () { checkCode(false); });
+  setInterval(function () { checkCode(true); }, 300000);
+  setInterval(function () { if (codeWanted && codeIdle()) location.reload(); }, 3000);   /* waits for open forms, publishing and uploads */
+  try { if (sessionStorage.getItem("wb_code_note")) { sessionStorage.removeItem("wb_code_note"); setTimeout(function () { WB.notify("Admin updated to the latest version. Your changes are kept.", { ms: 4000 }); }, 800); } } catch (e) {}
+
   /* an admin tab opened before the latest website update runs old code: ask for a refresh before publishing */
   function freshCode(k) {
     return gh("/repos/" + OWNER + "/" + REPO + "/commits?sha=" + BRANCH + "&per_page=30", null, k).then(function (list) {
@@ -167,7 +197,7 @@
       return go();
     }).catch(function (e) {
       done(); pubBtn.disabled = false; say("Not published");
-      if (e.message === "OLDADMIN") { WB.notify("The admin was updated. Refresh this page, then publish (your changes are kept).", { type: "error", action: { label: "Refresh", fn: function () { location.reload(); } } }); return; }
+      if (e.message === "OLDADMIN") { codeNoted = true; WB.notify("A new admin version is ready. Refreshing, then tap Publish (your changes are kept).", { ms: 8000, action: { label: "Refresh now", fn: function () { location.reload(); } } }); wantNewCode(); return; }
       if (/key/.test(e.message)) askKey(e.message); else alertMsg(e.message);
     });
 
