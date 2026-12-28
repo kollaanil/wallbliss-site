@@ -4602,6 +4602,64 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-28T07:20:17.217Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0268-18jwwsb.webp"
+  },
+  {
+   "code": "WB-0269",
+   "name": "Radha Krishna Divine Dance",
+   "img": "assets/uploads/designs/wb-0269-rlm8t.jpg",
+   "tags": [
+    "radha krishna",
+    "divine love",
+    "classical dance",
+    "ornamental relief",
+    "floral baroque",
+    "peacock feather",
+    "gold embellished",
+    "devotional",
+    "romantic mythology",
+    "3d sculpture",
+    "festive mood",
+    "ornate scrollwork",
+    "sdf",
+    "wef"
+   ],
+   "search": [
+    "radha krishna wall mural",
+    "divine couple wallpaper",
+    "krishna radha dancing",
+    "राधा कृष्ण",
+    "radha krishna bedroom wall",
+    "devotional wall art",
+    "radha-krishna relief",
+    "classical indian art",
+    "radha krishna gold design",
+    "peacock krishna",
+    "radha krishna love story",
+    "temple art mural",
+    "radha krishna 3d wall",
+    "ornate religious wall",
+    "राधाकृष्ण भित्तिचित्र",
+    "radha krishna sculpture wall",
+    "radha krishna living room",
+    "radha krishna mandir design",
+    "राधा और कृष्ण",
+    "radha krishna baroque style"
+   ],
+   "spaces": [
+    "living",
+    "bedroom"
+   ],
+   "styles": [
+    "devotional",
+    "texture3d",
+    "artistic",
+    "traditional"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T07:36:16.166Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0269-rlm8t.webp"
   }
  ],
  "edits": {},
@@ -4781,7 +4839,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 268
+  "lastCode": 269
  },
  "faqs": [
   {
@@ -4875,7 +4933,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T07:20:32.577Z",
+ "updated": "2026-12-28T07:36:19.580Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
@@ -5563,6 +5621,12 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0268/card-1n890lg.jpg",
    "nm": "Srinivasa Kalyanam Kolam Border",
    "q": "1n890lg"
+  },
+  "d:WB-0269": {
+   "sig": "7u1hy4",
+   "card": "d/WB-0269/card-7u1hy4.jpg",
+   "nm": "Radha Krishna Divine Dance",
+   "q": "7u1hy4"
   }
  }
 };
