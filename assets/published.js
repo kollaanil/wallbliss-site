@@ -694,15 +694,16 @@ window.WB_PUBLISHED = {
     "hotel"
    ],
    "styles": [
-    "texture3d",
+    "traditional",
     "devotional",
-    "traditional"
+    "texture3d"
    ],
    "orient": "tall",
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0170-19qwak1.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0171",
@@ -3450,7 +3451,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T04:31:32.234Z",
+ "updated": "2026-12-28T04:34:50.464Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
