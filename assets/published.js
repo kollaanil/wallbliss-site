@@ -869,7 +869,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0178-mfyist.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0179",
@@ -3409,7 +3410,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T02:46:29.112Z",
+ "updated": "2026-12-28T02:47:37.116Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
