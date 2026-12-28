@@ -551,7 +551,7 @@ window.WB_PUBLISHED = {
   },
   {
    "code": "WB-0165",
-   "name": "Baby gods",
+   "name": "Baby Gods",
    "img": "assets/uploads/designs/wb-0165-1c62vxp.jpg",
    "tags": [
     "baby",
@@ -572,7 +572,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0165-1c62vxp.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0166",
@@ -3454,7 +3455,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T04:37:51.057Z",
+ "updated": "2026-12-28T04:38:34.321Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
