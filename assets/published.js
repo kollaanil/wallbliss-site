@@ -196,7 +196,7 @@ window.WB_PUBLISHED = {
   },
   {
    "code": "WB-0145",
-   "name": "Kid radha krishna",
+   "name": "Kid Radha Krishna",
    "img": "assets/uploads/designs/wb-0145-113z4kh.jpg",
    "tags": [
     "radha",
@@ -216,7 +216,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0145-113z4kh.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0152",
@@ -3457,7 +3458,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T05:00:39.378Z",
+ "updated": "2026-12-28T05:03:32.177Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
