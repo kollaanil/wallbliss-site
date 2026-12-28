@@ -3758,6 +3758,580 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-28T06:42:47.662Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0252-1e31vq0.webp"
+  },
+  {
+   "code": "WB-0253",
+   "name": "Krishna and Radha",
+   "img": "assets/uploads/designs/wb-0253-zdp8v7.jpg",
+   "tags": [
+    "krishna",
+    "radha",
+    "banyan tree",
+    "cows",
+    "river",
+    "flowers",
+    "pastoral",
+    "devotional",
+    "golden hour",
+    "indian classical",
+    "mythological",
+    "romantic",
+    "peaceful"
+   ],
+   "search": [
+    "krishna radha wall mural",
+    "radha krishna banyan tree",
+    "krishna flute radha painting",
+    "devotional wall art",
+    "mythological mural",
+    "radha krishna poster",
+    "krishna cow grazing",
+    "religious wall design",
+    "hindu deity mural",
+    "krishna radha canvas",
+    "banyan tree radha krishna",
+    "कृष्ण राधा दीवार",
+    "కృష్ణ రాధ",
+    "कृष्ण बांसुरी",
+    "राधा-कृष्ण धार्मिक",
+    "भगवान कृष्ण मुराल",
+    "devotional home decor",
+    "temple wall art",
+    "krishna radha love story",
+    "radha krishna golden sunset"
+   ],
+   "spaces": [
+    "living",
+    "bedroom"
+   ],
+   "styles": [
+    "traditional",
+    "devotional",
+    "artistic"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.234Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0253-zdp8v7.webp"
+  },
+  {
+   "code": "WB-0254",
+   "name": "Idea Bulb Mind Map",
+   "img": "assets/uploads/designs/wb-0254-46mpn4.jpg",
+   "tags": [
+    "lightbulb",
+    "brainstorm",
+    "creativity",
+    "innovation",
+    "motivation",
+    "business",
+    "success",
+    "positive thinking",
+    "words",
+    "abstract",
+    "minimal"
+   ],
+   "search": [
+    "idea bulb wall art",
+    "creative thinking mural",
+    "innovation wall decal",
+    "brainstorm decoration",
+    "motivational office wall",
+    "lightbulb design",
+    "startup wall art",
+    "creative space decor",
+    "think big wall",
+    "inspiration mural",
+    "positive words wall",
+    "business office mural",
+    "creativity poster",
+    "idea generation art",
+    "khyal bulb",
+    "udyog wall",
+    "samajik motivation"
+   ],
+   "spaces": [
+    "office",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "abstract",
+    "minimal",
+    "artistic"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.236Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0254-46mpn4.webp"
+  },
+  {
+   "code": "WB-0255",
+   "name": "Royal Dining Room Design",
+   "img": "assets/uploads/designs/wb-0255-1s30abs.jpg",
+   "tags": [
+    "mughal court",
+    "royal banquet",
+    "feast",
+    "architecture",
+    "palace",
+    "traditional dress",
+    "food",
+    "celebration",
+    "peacock",
+    "garden",
+    "ornate",
+    "historical",
+    "dining"
+   ],
+   "search": [
+    "mughal darbar wall mural",
+    "royal feast painting",
+    "palace banquet art",
+    "traditional indian celebration",
+    "shahi khana",
+    "maharaja court scene",
+    "historical mughal design",
+    "ornate palace mural",
+    "feasting scene",
+    "traditional indian architecture",
+    "peacock garden",
+    "royal gathering",
+    "mughal art style",
+    "maharaja bhoj",
+    "darbari silsila",
+    "राजकीय भोज",
+    "शाही दरबार",
+    "royal court wall",
+    "maharaj dining mural",
+    "traditional feast design"
+   ],
+   "spaces": [
+    "living",
+    "cafe"
+   ],
+   "styles": [
+    "traditional",
+    "artistic",
+    "devotional"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.238Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0255-1s30abs.webp"
+  },
+  {
+   "code": "WB-0256",
+   "name": "Golden Buddha Money Tree",
+   "img": "assets/uploads/designs/wb-0256-3oc1oe.jpg",
+   "tags": [
+    "buddha",
+    "tree",
+    "money",
+    "gold",
+    "prosperity",
+    "spiritual",
+    "wealth",
+    "meditation",
+    "peaceful",
+    "decorative",
+    "eastern philosophy",
+    "luxury"
+   ],
+   "search": [
+    "buddha tree wallpaper",
+    "money tree mural",
+    "golden buddha wall art",
+    "prosperity tree design",
+    "feng shui wall",
+    "buddhist wall decor",
+    "wealth tree",
+    "peace tree mural",
+    "gold buddha art",
+    "meditation room wall",
+    "living room spiritual art",
+    "office prosperity wall",
+    "lakshmi tree",
+    "dhan vriksh",
+    "abundance tree",
+    "dhanlakshmi wall",
+    "buddha ki chhaya",
+    "शांति वृक्ष",
+    "సుమారు చెట్టు",
+    "ಸುವರ್ణ ಬುದ್ಧ",
+    "spiritual wealth",
+    "eastern wall design"
+   ],
+   "spaces": [
+    "living",
+    "office",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "devotional",
+    "artistic",
+    "nature",
+    "minimal"
+   ],
+   "orient": "square",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.239Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0256-3oc1oe.webp"
+  },
+  {
+   "code": "WB-0257",
+   "name": "Baby Krishna on Lotus",
+   "img": "assets/uploads/designs/wb-0257-cl1vc1.jpg",
+   "tags": [
+    "krishna",
+    "deity",
+    "lotus",
+    "peacock feathers",
+    "flute",
+    "jewelry",
+    "spiritual",
+    "ivory sculpture style",
+    "divine child",
+    "devotional",
+    "serene",
+    "golden tones"
+   ],
+   "search": [
+    "krishna mural",
+    "baby krishna wall art",
+    "lord krishna painting",
+    "krishna on lotus",
+    "makhan chor",
+    "कृष्ण",
+    "కృష్ణ",
+    "ಕೃಷ್ಣ",
+    "krishna janmashtami",
+    "divine baby",
+    "spiritual wall design",
+    "hindu deity mural",
+    "krishna with flute",
+    "peacock feathers design",
+    "krishna devotional art",
+    "temple aesthetic",
+    "living room krishna",
+    "kids room krishna",
+    "ivory white krishna",
+    "krishna sculpture style",
+    "lord krishna decor"
+   ],
+   "spaces": [
+    "living",
+    "bedroom",
+    "kids"
+   ],
+   "styles": [
+    "devotional",
+    "traditional",
+    "artistic",
+    "texture3d"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.240Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0257-cl1vc1.webp"
+  },
+  {
+   "code": "WB-0258",
+   "name": "Celestial Srinivasa Kalyanam",
+   "img": "assets/uploads/designs/wb-0258-15ej0lb.jpg",
+   "tags": [
+    "krishna",
+    "rama",
+    "hanuman",
+    "garuda",
+    "deities",
+    "gods",
+    "heavenly court",
+    "divine gathering",
+    "hindu mythology",
+    "spiritual",
+    "celestial realm",
+    "golden light",
+    "devotional art",
+    "traditional indian",
+    "srinivasa kalyanam"
+   ],
+   "search": [
+    "krishna darbar",
+    "ram durbar",
+    "divine assembly wall",
+    "celestial court mural",
+    "hindu gods gathering",
+    "heavenly darbar painting",
+    "spiritual wall art",
+    "krishna hanuman rama",
+    "देवताओं की सभा",
+    "దేవతల సభ",
+    "ದೇವತೆಗಳ ದರ್ಬಾರ",
+    "lord krishna court",
+    "heavenly beings mural",
+    "pooja room wall design",
+    "temple inspired wall art",
+    "golden divine scene",
+    "spiritual home decor",
+    "राम दरबार",
+    "దివ్య సభ",
+    "celestial gathering artwork"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "traditional",
+    "devotional",
+    "artistic"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.241Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0258-15ej0lb.webp"
+  },
+  {
+   "code": "WB-0259",
+   "name": "Customized Personal Memories",
+   "img": "assets/uploads/designs/wb-0259-1y8nggu.jpg",
+   "tags": [
+    "wedding ceremony",
+    "hands",
+    "coconut",
+    "gold jewelry",
+    "bangles",
+    "henna",
+    "rice grains",
+    "brass pot",
+    "green leaves",
+    "indian wedding",
+    "celebration",
+    "togetherness",
+    "tradition",
+    "warm lighting"
+   ],
+   "search": [
+    "wedding mural",
+    "indian wedding art",
+    "bride groom hands",
+    "coconut blessing",
+    "henna design wall",
+    "gold jewelry painting",
+    "wedding ceremony decor",
+    "traditional indian wedding",
+    "shaadi decoration",
+    "mangalsutra moment",
+    "wedding ritual art",
+    "couple togetherness",
+    "cultural wedding",
+    "auspicious ceremony",
+    "bridal art",
+    "wedding blessing wall",
+    "indian tradition mural",
+    "coconut rice ritual",
+    "सुहागरात",
+    "शादी की रस्म",
+    "विवाह समारोह",
+    "కన్య",
+    "పెండ్లి",
+    "വിവാഹം",
+    "വിഷുവിളി"
+   ],
+   "spaces": [
+    "bedroom",
+    "living"
+   ],
+   "styles": [
+    "traditional",
+    "devotional",
+    "artistic"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.241Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0259-1y8nggu.webp"
+  },
+  {
+   "code": "WB-0260",
+   "name": "Kamadhenu Golden Tree",
+   "img": "assets/uploads/designs/wb-0260-s7k60x.jpg",
+   "tags": [
+    "cow",
+    "calf",
+    "bodhi tree",
+    "temple architecture",
+    "lotus flowers",
+    "water",
+    "ornate pillars",
+    "golden hour",
+    "devotional",
+    "spiritual",
+    "abundance",
+    "indian temple",
+    "deity art",
+    "kamadhenu"
+   ],
+   "search": [
+    "cow and calf painting",
+    "bodhi tree mural",
+    "golden tree wall art",
+    "temple background design",
+    "lotus pond artwork",
+    "prosperity wall mural",
+    "indian spiritual art",
+    "gaay aur bachchhe",
+    "bodhi vriksha",
+    "sampada wall design",
+    "lakshmi pooja backdrop",
+    "temple interior mural",
+    "divine nature art",
+    "wealth abundance mural",
+    "sacred cow painting",
+    "nandi cow design",
+    "living room pooja"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "devotional",
+    "artistic",
+    "traditional"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.242Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0260-s7k60x.webp"
+  },
+  {
+   "code": "WB-0261",
+   "name": "Kamadhenu Floral Design",
+   "img": "assets/uploads/designs/wb-0261-sa86r4.jpg",
+   "tags": [
+    "cow",
+    "calf",
+    "nandi",
+    "temple architecture",
+    "bell",
+    "flowers",
+    "floral garland",
+    "lotus",
+    "waterfall",
+    "sunset",
+    "golden hour",
+    "devotional",
+    "ornate columns",
+    "spiritual",
+    "peaceful",
+    "divine",
+    "kamadhenu"
+   ],
+   "search": [
+    "cow and calf mural",
+    "nandi temple wall art",
+    "divine cow painting",
+    "spiritual animal wall design",
+    "sacred cow mural",
+    "temple entrance art",
+    "lotus flower wall",
+    "devotional wall mural",
+    "hindu deity animal",
+    "ornate temple design",
+    "golden sunset mural",
+    "bell flower arch",
+    "peachy gold tones",
+    "गाय मुराल",
+    "गौ माता",
+    "नंदी",
+    "temple vastu",
+    "puja room wall",
+    "auspicious cow art",
+    "प्रार्थना कक्ष",
+    "معبد الفن",
+    "గోమాత",
+    "సన్నిహిత కళ"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "devotional",
+    "traditional",
+    "artistic",
+    "nature"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.243Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0261-sa86r4.webp"
+  },
+  {
+   "code": "WB-0262",
+   "name": "Kamadhenu Floral Designs",
+   "img": "assets/uploads/designs/wb-0262-1r8etve.jpg",
+   "tags": [
+    "cow",
+    "calf",
+    "temple",
+    "bells",
+    "flowers",
+    "lotus",
+    "golden hour",
+    "spiritual",
+    "hindu",
+    "architecture",
+    "ornate",
+    "divine",
+    "peaceful",
+    "fantasy",
+    "kamadhenu"
+   ],
+   "search": [
+    "cow and calf mural",
+    "temple gateway wall art",
+    "sacred cow painting",
+    "hindu devotional wall",
+    "gaushala design",
+    "lotus flower temple",
+    "brass bells decoration",
+    "spiritual cow art",
+    "ornate temple mural",
+    "golden sunset temple",
+    "cow calf bonding",
+    "religious wall mural",
+    "indian temple aesthetic",
+    "gaay mata art",
+    "gauya painting",
+    "temple entrance design",
+    "spiritual living room",
+    "devotional home decor",
+    "mandir style wall",
+    "ornamental cow design"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "devotional",
+    "artistic",
+    "traditional"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:49:04.244Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0262-1r8etve.webp"
   }
  ],
  "edits": {},
@@ -3937,7 +4511,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 252
+  "lastCode": 262
  },
  "faqs": [
   {
@@ -4031,7 +4605,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T06:42:50.343Z",
+ "updated": "2026-12-28T06:49:06.935Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
@@ -4629,6 +5203,66 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0252/card-nczivj.jpg",
    "nm": "Bharatanatyam Dancer",
    "q": "nczivj"
+  },
+  "d:WB-0253": {
+   "sig": "1dmljds",
+   "card": "d/WB-0253/card-1dmljds.jpg",
+   "nm": "Krishna and Radha",
+   "q": "1dmljds"
+  },
+  "d:WB-0254": {
+   "sig": "b21sqk",
+   "card": "d/WB-0254/card-b21sqk.jpg",
+   "nm": "Idea Bulb Mind Map",
+   "q": "b21sqk"
+  },
+  "d:WB-0255": {
+   "sig": "1b0q9v1",
+   "card": "d/WB-0255/card-1b0q9v1.jpg",
+   "nm": "Royal Dining Room Design",
+   "q": "1b0q9v1"
+  },
+  "d:WB-0256": {
+   "sig": "exuqz2",
+   "card": "d/WB-0256/card-exuqz2.jpg",
+   "nm": "Golden Buddha Money Tree",
+   "q": "exuqz2"
+  },
+  "d:WB-0257": {
+   "sig": "1bsb0km",
+   "card": "d/WB-0257/card-1bsb0km.jpg",
+   "nm": "Baby Krishna on Lotus",
+   "q": "1bsb0km"
+  },
+  "d:WB-0258": {
+   "sig": "1dq09fo",
+   "card": "d/WB-0258/card-1dq09fo.jpg",
+   "nm": "Celestial Srinivasa Kalyanam",
+   "q": "1dq09fo"
+  },
+  "d:WB-0259": {
+   "sig": "11w0mc9",
+   "card": "d/WB-0259/card-11w0mc9.jpg",
+   "nm": "Customized Personal Memories",
+   "q": "11w0mc9"
+  },
+  "d:WB-0260": {
+   "sig": "1nph6hk",
+   "card": "d/WB-0260/card-1nph6hk.jpg",
+   "nm": "Kamadhenu Golden Tree",
+   "q": "1nph6hk"
+  },
+  "d:WB-0261": {
+   "sig": "1ev1is4",
+   "card": "d/WB-0261/card-1ev1is4.jpg",
+   "nm": "Kamadhenu Floral Design",
+   "q": "1ev1is4"
+  },
+  "d:WB-0262": {
+   "sig": "y5dm2k",
+   "card": "d/WB-0262/card-y5dm2k.jpg",
+   "nm": "Kamadhenu Floral Designs",
+   "q": "y5dm2k"
   }
  }
 };
