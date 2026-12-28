@@ -123,10 +123,10 @@ window.WB_PUBLISHED = {
    "search": [],
    "spaces": [
     "living",
+    "bedroom",
     "cafe",
     "hotel",
-    "clinic",
-    "bedroom"
+    "clinic"
    ],
    "styles": [
     "devotional",
@@ -137,7 +137,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0142-uf2rxw.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0143",
@@ -3459,7 +3460,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T05:03:54.694Z",
+ "updated": "2026-12-28T06:13:46.654Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
