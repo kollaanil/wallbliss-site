@@ -981,8 +981,8 @@ window.WB_PUBLISHED = {
    "spaces": [
     "living",
     "office",
-    "hotel",
-    "cafe"
+    "cafe",
+    "hotel"
    ],
    "styles": [
     "texture3d"
@@ -991,7 +991,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0184-pwykph.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0185",
@@ -3449,7 +3450,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T04:29:31.293Z",
+ "updated": "2026-12-28T04:31:32.234Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
