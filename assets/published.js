@@ -219,30 +219,6 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-10-30T11:14:28.000Z"
   },
   {
-   "code": "WB-0147",
-   "name": "Yashoda krishna",
-   "img": "assets/uploads/designs/wb-0147-1rrecwf.jpg",
-   "tags": [
-    "krishna",
-    "yashoda",
-    "devotional"
-   ],
-   "search": [],
-   "spaces": [
-    "living",
-    "bedroom"
-   ],
-   "styles": [
-    "traditional",
-    "devotional"
-   ],
-   "orient": "tall",
-   "added": "2026-10",
-   "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0147-1rrecwf.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
-  },
-  {
    "code": "WB-0152",
    "name": "Shiva in cosmos",
    "img": "assets/uploads/designs/wb-0152-6k34j2.jpg",
@@ -3432,7 +3408,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T02:25:46.166Z",
+ "updated": "2026-12-28T02:42:40.571Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
