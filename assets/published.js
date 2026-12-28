@@ -3050,6 +3050,115 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-19T03:28:32.960Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0238-1ldrxei.jpg"
+  },
+  {
+   "code": "WB-0240",
+   "name": "Golden Bloom Elegance",
+   "img": "assets/uploads/designs/wb-0240-1gd0g70.jpg",
+   "tags": [
+    "white flowers",
+    "gold leaves",
+    "floral pattern",
+    "luxury aesthetic",
+    "botanical",
+    "ornamental",
+    "decorative",
+    "romantic",
+    "elegant",
+    "nature-inspired",
+    "metallic accents"
+   ],
+   "search": [
+    "white flowers gold leaves",
+    "golden floral design",
+    "luxury flower mural",
+    "elegant botanical wall art",
+    "white and gold flowers",
+    "decorative floral pattern",
+    "premium flower design",
+    "sophisti cated wall mural",
+    "golden leaf flowers",
+    "luxury home decoration",
+    "white phool gold patter",
+    "फूल",
+    "फूल डिजाइन",
+    "सोना पत्ती",
+    "फूलों की कला",
+    "luxury living room wall",
+    "elegant bedroom wall",
+    "premium cafe decoration"
+   ],
+   "spaces": [
+    "living",
+    "bedroom"
+   ],
+   "styles": [
+    "artistic",
+    "nature",
+    "traditional"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T02:19:57.096Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0240-1gd0g70.jpg"
+  },
+  {
+   "code": "WB-0241",
+   "name": "Ethereal Blooms",
+   "img": "assets/uploads/designs/wb-0241-1htqvku.jpg",
+   "tags": [
+    "iris flowers",
+    "botanical",
+    "line art",
+    "delicate petals",
+    "black and cream",
+    "botanical illustration",
+    "nature",
+    "minimalist",
+    "elegant",
+    "floral arrangement",
+    "monochromatic",
+    "artistic"
+   ],
+   "search": [
+    "iris flower mural",
+    "botanical wall art",
+    "line art flowers",
+    "delicate floral design",
+    "iris painting",
+    "black and white flowers",
+    "botanical illustration wall",
+    "nature artwork",
+    "elegant flower mural",
+    "iris blooms",
+    "phool ka design",
+    "pholon ka wall",
+    "फूलों की कला",
+    "మొక్కల నమూనా",
+    "फूल की दीवार कला",
+    "botanical art",
+    "minimalist flower",
+    "sophisticated floral",
+    "living room floral",
+    "bedroom flower wall"
+   ],
+   "spaces": [
+    "living",
+    "bedroom",
+    "office",
+    "hotel"
+   ],
+   "styles": [
+    "artistic",
+    "nature",
+    "minimal"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T02:19:57.098Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0241-1htqvku.jpg"
   }
  ],
  "edits": {},
@@ -3229,7 +3338,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 239
+  "lastCode": 241
  },
  "faqs": [
   {
@@ -3323,8 +3432,8 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T02:15:55.679Z",
- "by": "Manasa",
+ "updated": "2026-12-28T02:25:46.166Z",
+ "by": "Anil",
  "og": {
   "d:WB-0137": {
    "sig": "1uva2wb",
@@ -3843,6 +3952,18 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0239/card-1wyrofr.jpg",
    "nm": "Ethereal Blooms",
    "q": "1wyrofr"
+  },
+  "d:WB-0240": {
+   "sig": "19s1goc",
+   "card": "d/WB-0240/card-19s1goc.jpg",
+   "nm": "Golden Bloom Elegance",
+   "q": "19s1goc"
+  },
+  "d:WB-0241": {
+   "sig": "pdcef",
+   "card": "d/WB-0241/card-pdcef.jpg",
+   "nm": "Ethereal Blooms",
+   "q": "pdcef"
   }
  }
 };
