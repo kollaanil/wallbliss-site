@@ -3188,6 +3188,576 @@ window.WB_PUBLISHED = {
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0242-125mxml.jpg",
    "hidden": false
+  },
+  {
+   "code": "WB-0243",
+   "name": "Brand Logos",
+   "img": "assets/uploads/designs/wb-0243-vhuxri.jpg",
+   "tags": [
+    "abstract",
+    "geometric",
+    "modern",
+    "minimalist",
+    "orange",
+    "layered",
+    "contemporary",
+    "motion",
+    "dynamic",
+    "striped",
+    "artistic"
+   ],
+   "search": [
+    "abstract wall design",
+    "geometric orange bands",
+    "modern wall art",
+    "contemporary mural",
+    "minimalist stripes",
+    "layered abstract",
+    "orange geometric design",
+    "modern office wall",
+    "abstract stripe pattern",
+    "contemporary home decor",
+    "geometric wall mural",
+    "modern minimalist art",
+    "vibrant abstract bands",
+    "office wall design",
+    "modern stripe art"
+   ],
+   "spaces": [
+    "office",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "abstract",
+    "geometric",
+    "minimal"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.649Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0243-vhuxri.webp"
+  },
+  {
+   "code": "WB-0244",
+   "name": "Dakshinamurthy Blessings",
+   "img": "assets/uploads/designs/wb-0244-uyoi9b.jpg",
+   "tags": [
+    "harihara",
+    "vishnu",
+    "shiva",
+    "cow",
+    "krishna",
+    "devotional",
+    "temple",
+    "sacred geometry",
+    "golden hour",
+    "spiritual",
+    "divine",
+    "dakshina"
+   ],
+   "search": [
+    "harihara mural",
+    "vishnu shiva wall art",
+    "krishna cow painting",
+    "hindu temple wall design",
+    "devotional wall mural",
+    "sacred mural",
+    "religious wall art",
+    "harihara wall painting",
+    "divinity wall mural",
+    "spiritual wall design",
+    "puja room wall",
+    "temple aesthetic",
+    "hindu god mural",
+    "krishna radha art",
+    "harihaar",
+    "शंकर विष्णु",
+    "harihara wall sticker",
+    "divine blessing wall",
+    "spiritual home decor"
+   ],
+   "spaces": [
+    "living"
+   ],
+   "styles": [
+    "devotional",
+    "traditional",
+    "artistic"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.651Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0244-uyoi9b.webp"
+  },
+  {
+   "code": "WB-0245",
+   "name": "Golden Bloom Watercolor",
+   "img": "assets/uploads/designs/wb-0245-1sfnqoq.jpg",
+   "tags": [
+    "watercolor flowers",
+    "blue and gold",
+    "floral art",
+    "abstract petals",
+    "botanical",
+    "ethereal",
+    "soft palette",
+    "artistic",
+    "contemporary",
+    "delicate",
+    "nature inspired",
+    "dripping effect"
+   ],
+   "search": [
+    "watercolor flower mural",
+    "blue gold floral wall art",
+    "abstract flower painting",
+    "botanical wall design",
+    "soft floral mural",
+    "contemporary flower art",
+    "living room flower wall",
+    "bedroom floral decor",
+    "golden petals wall",
+    "phuul ki painting",
+    "फूल की पेंटिंग",
+    "फूलों की कला",
+    "phoolon ke saath wall",
+    "फूलों के साथ",
+    "abstract botanical design",
+    "dripping watercolor flowers",
+    "modern floral mural",
+    "elegant flower wall",
+    "light blue gold flowers",
+    "cafe flower wall",
+    "hotel lobby flowers"
+   ],
+   "spaces": [
+    "living",
+    "bedroom",
+    "office",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "artistic",
+    "abstract",
+    "nature"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.654Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0245-1sfnqoq.webp"
+  },
+  {
+   "code": "WB-0246",
+   "name": "Dreams Come True",
+   "img": "assets/uploads/designs/wb-0246-1ye3c3z.jpg",
+   "tags": [
+    "crescent moon",
+    "night sky",
+    "stars",
+    "crystals",
+    "geometric circle",
+    "inspirational",
+    "dreamy",
+    "pink and blue gradient",
+    "motivational quote",
+    "celestial",
+    "sparkle effect"
+   ],
+   "search": [
+    "dreams come true wall mural",
+    "inspirational bedroom wall",
+    "celestial night sky design",
+    "moon stars wall art",
+    "dreamy wall mural",
+    "geometric circle design",
+    "pink blue gradient wall",
+    "motivational wall decor",
+    "sparkly crystal wall art",
+    "dreams channd tak poster",
+    "inspiration wall painting",
+    "raat ka aasman wall",
+    "motivational quotes wall",
+    "glitter effect wall mural",
+    "founders circle achievement",
+    "dreams wall decal",
+    "dreamy aesthetic wall",
+    "inspirational home decor"
+   ],
+   "spaces": [
+    "bedroom",
+    "living",
+    "kids",
+    "office"
+   ],
+   "styles": [
+    "artistic",
+    "abstract",
+    "geometric"
+   ],
+   "orient": "square",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.656Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0246-1ye3c3z.webp"
+  },
+  {
+   "code": "WB-0247",
+   "name": "Krishna and Gopis with Sacred Cow",
+   "img": "assets/uploads/designs/wb-0247-17twth1.jpg",
+   "tags": [
+    "krishna",
+    "gopis",
+    "cow",
+    "calf",
+    "divine love",
+    "tree of life",
+    "golden ornaments",
+    "pastoral scene",
+    "devotional",
+    "hindu mythology",
+    "radha krishna",
+    "traditional art",
+    "spiritual",
+    "warm tones"
+   ],
+   "search": [
+    "krishna gopi cow mural",
+    "राधा कृष्ण",
+    "radha krishna wall art",
+    "divine couple painting",
+    "గోపాలక్రిష్ణ",
+    "gopala krishna",
+    "holy cow sacred",
+    "krishna butter stealing",
+    "makhan mishri",
+    "traditional hindu art",
+    "devotional wall design",
+    "krishna lila",
+    "ಕೃಷ್ಣ ಗೋಪಿ",
+    "krishna gowpika",
+    "sacred cow vastu",
+    "krishna poster",
+    "spiritual home decor",
+    "temple style mural",
+    "radha krishna together",
+    "krishna blue god",
+    "living room devotional"
+   ],
+   "spaces": [
+    "living",
+    "bedroom",
+    "kids",
+    "office",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "devotional",
+    "traditional",
+    "texture3d",
+    "artistic"
+   ],
+   "orient": "square",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.657Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0247-17twth1.webp"
+  },
+  {
+   "code": "WB-0248",
+   "name": "World Map Colorful 2",
+   "img": "assets/uploads/designs/wb-0248-zs7yq0.jpg",
+   "tags": [
+    "world map",
+    "geography",
+    "educational",
+    "colorful",
+    "countries",
+    "continents",
+    "global",
+    "atlas",
+    "vibrant",
+    "minimalist",
+    "travel theme"
+   ],
+   "search": [
+    "world map wall mural",
+    "colorful geography wall",
+    "countries map",
+    "educational wall art",
+    "global map design",
+    "vibrant continents",
+    "atlas wall decal",
+    "geography classroom",
+    "travel inspired decor",
+    "rainbow world map",
+    "bhaug naksha",
+    "duniya ka naksha",
+    "vishva map",
+    "sampoorna viswanirmana",
+    "countries and continents",
+    "world globe art",
+    "international map",
+    "colorful countries wall",
+    "educational decor kids",
+    "world atlas mural"
+   ],
+   "spaces": [
+    "living",
+    "office",
+    "kids",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "minimal",
+    "geometric"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.658Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0248-zs7yq0.webp"
+  },
+  {
+   "code": "WB-0249",
+   "name": "Custom Children Bedroom Walls",
+   "img": "assets/uploads/designs/wb-0249-scn6h0.jpg",
+   "tags": [
+    "motivational",
+    "educational",
+    "music",
+    "sports",
+    "chess",
+    "mathematics",
+    "colorful",
+    "geometric",
+    "inspirational",
+    "science",
+    "arts",
+    "youth",
+    "modern",
+    "vibrant"
+   ],
+   "search": [
+    "motivational wall mural",
+    "educational wall art",
+    "music and sports design",
+    "stem learning wall",
+    "colorful inspiration mural",
+    "beyondlimits theme",
+    "focus play inspire",
+    "youth motivation wall",
+    "multitalent display",
+    "guitar keyboard music mural",
+    "chess and learning",
+    "mathematical symbols art",
+    "badminton racket design",
+    "microphone music theme",
+    "motivational quotes wall",
+    "प्रेरणादायक दीवार",
+    "शिक्षा कला संगीत",
+    "संगीत और खेल",
+    "badminton sports wall",
+    "बहुमुखी प्रतिभा",
+    "సంగీత గీతకళ",
+    "ఆవిష్కరణ",
+    "ఫోకస్ ఆట ప్రేరణ",
+    "motivational office wall",
+    "inspiring student room",
+    "talent showcase mural"
+   ],
+   "spaces": [
+    "office",
+    "bedroom",
+    "kids",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "artistic",
+    "abstract"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.659Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0249-scn6h0.webp"
+  },
+  {
+   "code": "WB-0250",
+   "name": "Child Bedroom Wall Customized",
+   "img": "assets/uploads/designs/wb-0250-1yvncev.jpg",
+   "tags": [
+    "boy",
+    "football",
+    "soccer",
+    "sports",
+    "action",
+    "dynamic",
+    "ink splash",
+    "energetic",
+    "competitive",
+    "goal",
+    "athletic",
+    "youth"
+   ],
+   "search": [
+    "football player wall mural",
+    "soccer boy design",
+    "sports wall art",
+    "kid playing football",
+    "athletic wall decor",
+    "khel design",
+    "futbol wall art",
+    "sports themed mural",
+    "action splash art",
+    "motivational sports wall",
+    "boy athlete artwork",
+    "dynamic soccer mural",
+    "football lover gift",
+    "sports fan wall",
+    "energetic youth art",
+    "khiladi design",
+    "athletic inspiration wall",
+    "goal scorer mural",
+    "soccer passion",
+    "sports wall painting"
+   ],
+   "spaces": [
+    "kids",
+    "bedroom",
+    "office",
+    "cafe"
+   ],
+   "styles": [
+    "artistic",
+    "abstract",
+    "kids"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.660Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0250-1yvncev.webp"
+  },
+  {
+   "code": "WB-0251",
+   "name": "Kids Bedroom Walls Customized",
+   "img": "assets/uploads/designs/wb-0251-nedpac.jpg",
+   "tags": [
+    "cricket",
+    "batsman",
+    "sports",
+    "stadium",
+    "dynamic action",
+    "splash art",
+    "black and gold",
+    "athletic",
+    "energetic",
+    "sketch style",
+    "victory"
+   ],
+   "search": [
+    "cricket wall mural",
+    "batsman painting",
+    "sports wall art",
+    "cricket lover room",
+    "stadium wall design",
+    "cricket bat art",
+    "khel wall art",
+    "sports bedroom",
+    "dynamic cricket pose",
+    "cricket sketch",
+    "athlete wall mural",
+    "office sports art",
+    "cafe cricket theme",
+    "cricket fan gift",
+    "khiladi wall design",
+    "cricket action pose",
+    "sports energy art",
+    "बल्लेबाज",
+    "khel",
+    "cricket painting"
+   ],
+   "spaces": [
+    "office",
+    "bedroom",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "artistic",
+    "abstract",
+    "texture3d"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.661Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0251-nedpac.webp"
+  },
+  {
+   "code": "WB-0252",
+   "name": "Bharatanatyam Dancer",
+   "img": "assets/uploads/designs/wb-0252-1e31vq0.jpg",
+   "tags": [
+    "bharatanatyam",
+    "classical indian dance",
+    "woman dancer",
+    "white flowers",
+    "red gold saree",
+    "golden jewelry",
+    "mudra hand gesture",
+    "traditional dance pose",
+    "watercolor style",
+    "cultural performance",
+    "elegant",
+    "graceful"
+   ],
+   "search": [
+    "bharatanatyam dancer",
+    "classical dance mural",
+    "indian classical dance",
+    "traditional dance wall art",
+    "bharatanatyam girl",
+    "odissi dancer",
+    "kuchipudi dance",
+    "indian dance pose",
+    "temple dance",
+    "classical dancer painting",
+    "dance mudra",
+    "traditional indian art",
+    "cultural wall mural",
+    "भरतनाट्यम नृत्यांगना",
+    "భరతనాట్యం నృత్యకారిణి",
+    "ಭರತನಾಟ್ಯ ನೃತ್ಯಕಾರಿಣಿ",
+    "bharatanatyam nritya",
+    "classical indian dancer artwork",
+    "dance performance wall art"
+   ],
+   "spaces": [
+    "living",
+    "bedroom",
+    "office",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "traditional",
+    "devotional",
+    "artistic"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T06:42:47.662Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0252-1e31vq0.webp"
   }
  ],
  "edits": {},
@@ -3367,7 +3937,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 242
+  "lastCode": 252
  },
  "faqs": [
   {
@@ -3461,7 +4031,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T06:17:26.455Z",
+ "updated": "2026-12-28T06:42:50.343Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
@@ -3999,6 +4569,66 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0242/card-bdo5dn.jpg",
    "nm": "Golden Buddha Meditation",
    "q": "bdo5dn"
+  },
+  "d:WB-0243": {
+   "sig": "1f15s9j",
+   "card": "d/WB-0243/card-1f15s9j.jpg",
+   "nm": "Brand Logos",
+   "q": "1f15s9j"
+  },
+  "d:WB-0244": {
+   "sig": "9y39bq",
+   "card": "d/WB-0244/card-9y39bq.jpg",
+   "nm": "Dakshinamurthy Blessings",
+   "q": "9y39bq"
+  },
+  "d:WB-0245": {
+   "sig": "lq314z",
+   "card": "d/WB-0245/card-lq314z.jpg",
+   "nm": "Golden Bloom Watercolor",
+   "q": "lq314z"
+  },
+  "d:WB-0246": {
+   "sig": "hyr6c2",
+   "card": "d/WB-0246/card-hyr6c2.jpg",
+   "nm": "Dreams Come True",
+   "q": "hyr6c2"
+  },
+  "d:WB-0247": {
+   "sig": "1qhnbxj",
+   "card": "d/WB-0247/card-1qhnbxj.jpg",
+   "nm": "Krishna and Gopis with Sacred Cow",
+   "q": "1qhnbxj"
+  },
+  "d:WB-0248": {
+   "sig": "1fhdg75",
+   "card": "d/WB-0248/card-1fhdg75.jpg",
+   "nm": "World Map Colorful 2",
+   "q": "1fhdg75"
+  },
+  "d:WB-0249": {
+   "sig": "cvakv4",
+   "card": "d/WB-0249/card-cvakv4.jpg",
+   "nm": "Custom Children Bedroom Walls",
+   "q": "cvakv4"
+  },
+  "d:WB-0250": {
+   "sig": "lguuk8",
+   "card": "d/WB-0250/card-lguuk8.jpg",
+   "nm": "Child Bedroom Wall Customized",
+   "q": "lguuk8"
+  },
+  "d:WB-0251": {
+   "sig": "m1yhj4",
+   "card": "d/WB-0251/card-m1yhj4.jpg",
+   "nm": "Kids Bedroom Walls Customized",
+   "q": "m1yhj4"
+  },
+  "d:WB-0252": {
+   "sig": "nczivj",
+   "card": "d/WB-0252/card-nczivj.jpg",
+   "nm": "Bharatanatyam Dancer",
+   "q": "nczivj"
   }
  }
 };
