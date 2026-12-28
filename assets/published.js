@@ -220,7 +220,7 @@ window.WB_PUBLISHED = {
   },
   {
    "code": "WB-0152",
-   "name": "Shiva in cosmos",
+   "name": "Shiva in Cosmos",
    "img": "assets/uploads/designs/wb-0152-6k34j2.jpg",
    "tags": [
     "shiva",
@@ -243,7 +243,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0152-6k34j2.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0153",
@@ -3469,7 +3470,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T02:48:41.676Z",
+ "updated": "2026-12-28T02:59:40.414Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
