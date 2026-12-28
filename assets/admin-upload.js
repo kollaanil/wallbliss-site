@@ -206,7 +206,8 @@
   function scaled(c, long, q) { var s = Math.min(1, long / Math.max(c.width, c.height)), o = document.createElement("canvas"); o.width = Math.round(c.width * s); o.height = Math.round(c.height * s); o.getContext("2d").drawImage(c, 0, 0, o.width, o.height); return o.toDataURL("image/jpeg", q || .8); }
   function watermarked(it) {
     var c = document.createElement("canvas"); c.width = it.base.width; c.height = it.base.height;
-    c.getContext("2d").drawImage(it.base, 0, 0); WBImage.watermark(c, { code: it.code, logo: logo }); return c;
+    var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);   /* see-through PNG parts become white, not black, in the JPEG */
+    x.drawImage(it.base, 0, 0); WBImage.watermark(c, { code: it.code, logo: logo }); return c;
   }
 
   /* ---------- AI suggestions ---------- */
