@@ -854,7 +854,8 @@ window.WB_PUBLISHED = {
    "added": "2026-10",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0177-1e6eloo.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
+   "addedAt": "2026-10-30T11:14:28.000Z",
+   "hidden": false
   },
   {
    "code": "WB-0179",
@@ -3458,7 +3459,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T05:03:32.177Z",
+ "updated": "2026-12-28T05:03:54.694Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
