@@ -21,7 +21,8 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var CLIENT = (window.WB_ADMIN_CONFIG || {}).googleClientId, ACCOUNT = String(CFG.account || "").toLowerCase();
   var SCOPE = "https://www.googleapis.com/auth/drive.file", API = "https://www.googleapis.com/drive/v3", UP = "https://www.googleapis.com/upload/drive/v3";
-  var CHUNK = 8 * 1024 * 1024, HASH_MAX = 300 * 1024 * 1024;
+  /* phones: smaller pieces, so the % moves even when Safari sends no progress events */
+  var CHUNK = (matchMedia && matchMedia("(pointer: coarse)").matches ? 2 : 8) * 1024 * 1024, HASH_MAX = 300 * 1024 * 1024;
   var FIELDS = "id,name,size,mimeType,createdTime,trashed,parents,appProperties,imageMediaMetadata(width,height),webViewLink";
 
   /* ---------------- small stores ---------------- */
@@ -241,15 +242,16 @@
   var STALL = 40000, live = null;
   function put(url, blob, range) {
     return new Promise(function (res, rej) {
-      var x = new XMLHttpRequest(), last = Date.now(), dog;
+      var x = new XMLHttpRequest(), last = Date.now(), seen = false, dog;
       x.open("PUT", url);
       x.setRequestHeader("Content-Range", range);
       function done() { clearInterval(dog); if (live === x) live = null; }
-      x.upload.onprogress = function (e) { last = Date.now(); if (put.onp) put.onp(e.loaded); };
+      x.upload.onprogress = function (e) { last = Date.now(); seen = true; if (put.onp) put.onp(e.loaded); };
       x.onload = function () { done(); res({ status: x.status, range: x.getResponseHeader("Range"), body: x.responseText }); };
       x.onerror = function () { done(); rej(new Error("The connection dropped. It will continue.")); };
       x.onabort = function () { done(); rej(new Error("The upload paused (screen locked or app in the background). It will continue.")); };
-      dog = setInterval(function () { if (Date.now() - last > STALL) x.abort(); }, 5000);
+      /* iPhone Safari often sends no progress events at all: then allow 2 min for the piece before calling it stuck */
+      dog = setInterval(function () { if (Date.now() - last > (seen ? STALL : 3 * STALL)) x.abort(); }, 5000);
       live = x; x.stalledAt = function () { return Date.now() - last; };
       x.send(blob);
     });
@@ -261,7 +263,7 @@
       put.onp = function (n) { j.pct = Math.round((from + n) / Math.max(1, size) * 100); j.lastPct = j.pct; changed(true); };
       return put(j.session, size ? j.file.slice(from, to) : j.file, size ? "bytes " + from + "-" + (to - 1) + "/" + size : "bytes */0").then(function (r) {
         if (r.status === 200 || r.status === 201) { j.pct = 100; return JSON.parse(r.body); }
-        if (r.status === 308) { var m = /bytes=0-(\d+)/.exec(r.range || ""); j.offset = m ? +m[1] + 1 : to; qSave(j).catch(function () {}); return step(); }
+        if (r.status === 308) { var m = /bytes=0-(\d+)/.exec(r.range || ""); j.offset = m ? +m[1] + 1 : to; j.pct = j.lastPct = Math.round(j.offset / Math.max(1, size) * 100); changed(true); qSave(j).catch(function () {}); return step(); }
         if (r.status === 404 || r.status === 410) { j.session = null; j.offset = 0; throw new Error("The upload expired. Starting again."); }
         if (r.status === 401) throw new Error("AUTH");
         throw new Error("Drive said " + r.status + " while uploading.");
@@ -270,7 +272,7 @@
     /* after a break, ask Drive how much it already has */
     if (j.offset) return put(j.session, new Blob([]), "bytes */" + size).then(function (r) {
       if (r.status === 200 || r.status === 201) return JSON.parse(r.body);
-      if (r.status === 308) { var m = /bytes=0-(\d+)/.exec(r.range || ""); j.offset = m ? +m[1] + 1 : 0; return step(); }
+      if (r.status === 308) { var m = /bytes=0-(\d+)/.exec(r.range || ""); j.offset = m ? +m[1] + 1 : 0; j.pct = j.lastPct = Math.round(j.offset / Math.max(1, size) * 100); changed(true); return step(); }
       j.session = null; j.offset = 0; throw new Error("The upload expired. Starting again.");
     });
     return step();
