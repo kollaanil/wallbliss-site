@@ -3137,6 +3137,65 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-28T02:19:57.098Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0241-1htqvku.jpg"
+  },
+  {
+   "code": "WB-0242",
+   "name": "Golden Buddha Meditation",
+   "img": "assets/uploads/designs/wb-0242-125mxml.jpg",
+   "tags": [
+    "buddha",
+    "spiritual",
+    "devotional",
+    "gold relief",
+    "peaceful",
+    "meditation",
+    "eastern philosophy",
+    "ornamental",
+    "mandala-inspired",
+    "serene face",
+    "textured",
+    "luxury"
+   ],
+   "search": [
+    "buddha wall mural",
+    "golden buddha art",
+    "meditation room wall",
+    "spiritual wall design",
+    "buddha face mural",
+    "devotional wall art",
+    "zen wall decor",
+    "buddha relief wall",
+    "gold embossed buddha",
+    "peaceful wall design",
+    "dharma wall art",
+    "enlightenment wall",
+    "बुद्ध",
+    "dhyan kendra",
+    "ध्यान",
+    "yoga room wall",
+    "spa wall art",
+    "mandir wall design",
+    "divine wall decoration",
+    "3d relief wall",
+    "textured gold wall"
+   ],
+   "spaces": [
+    "living",
+    "office",
+    "cafe",
+    "hotel"
+   ],
+   "styles": [
+    "devotional",
+    "texture3d",
+    "traditional",
+    "artistic"
+   ],
+   "orient": "square",
+   "added": "2026-12",
+   "addedAt": "2026-12-28T02:48:39.809Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0242-125mxml.jpg"
   }
  ],
  "edits": {},
@@ -3316,7 +3375,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 241
+  "lastCode": 242
  },
  "faqs": [
   {
@@ -3410,7 +3469,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T02:47:37.116Z",
+ "updated": "2026-12-28T02:48:41.676Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
@@ -3942,6 +4001,12 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0241/card-pdcef.jpg",
    "nm": "Ethereal Blooms",
    "q": "pdcef"
+  },
+  "d:WB-0242": {
+   "sig": "bdo5dn",
+   "card": "d/WB-0242/card-bdo5dn.jpg",
+   "nm": "Golden Buddha Meditation",
+   "q": "bdo5dn"
   }
  }
 };
