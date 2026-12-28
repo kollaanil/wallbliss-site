@@ -3050,59 +3050,6 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-19T03:28:32.960Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0238-1ldrxei.jpg"
-  },
-  {
-   "code": "WB-0239",
-   "name": "Ethereal Blooms",
-   "img": "assets/uploads/designs/wb-0239-vjh4xx.jpg",
-   "tags": [
-    "iris flowers",
-    "botanical",
-    "line art",
-    "minimalist",
-    "floral illustration",
-    "delicate petals",
-    "nature",
-    "sepia tones",
-    "elegant",
-    "botanical drawing"
-   ],
-   "search": [
-    "iris flower mural",
-    "botanical wall art",
-    "line drawing flowers",
-    "elegant floral design",
-    "iris home decor",
-    "sepia botanical print",
-    "minimalist flower wall",
-    "nature inspired mural",
-    "iris painting",
-    "फूलों की कला",
-    "फूलों वाली दीवार",
-    "botanical art design",
-    "delicate flower mural",
-    "line art flowers",
-    "iris wall sticker",
-    "elegant botanical"
-   ],
-   "spaces": [
-    "living",
-    "bedroom",
-    "office",
-    "cafe",
-    "hotel"
-   ],
-   "styles": [
-    "artistic",
-    "nature",
-    "minimal"
-   ],
-   "orient": "tall",
-   "added": "2026-12",
-   "addedAt": "2026-12-27T10:43:25.916Z",
-   "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0239-vjh4xx.jpg",
-   "hidden": false
   }
  ],
  "edits": {},
@@ -3376,7 +3323,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-27T11:24:03.759Z",
+ "updated": "2026-12-28T02:15:55.679Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
