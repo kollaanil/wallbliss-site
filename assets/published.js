@@ -4665,6 +4665,27 @@ window.WB_PUBLISHED = {
  "edits": {},
  "projects": [
   {
+   "slug": "the-wall-where-divinity-finds-a-home-zl7f",
+   "title": "The wall where divinity finds a home",
+   "locality": "Horamavu",
+   "space": "Living room",
+   "segment": "residential",
+   "size": "6 ft by 12 ft",
+   "design": "WB-0234",
+   "time": "1",
+   "month": "2026-12",
+   "summary": "This 6 ft by 12 ft wall in Horamavu now carries the intricate Shiva and Murugan Divine Blessing design, printed directly onto it in 1 hour with no mess. The artwork's rich detail and sacred imagery make the entire room feel purposeful and blessed.",
+   "quote": "",
+   "consent": true,
+   "hidden": false,
+   "noHome": false,
+   "w": 1125,
+   "h": 2000,
+   "ratio": 0.5625,
+   "before": "assets/uploads/projects/the-wall-where-divinity-finds-a-home-zl7-before-jmtsit.jpg",
+   "after": "assets/uploads/projects/the-wall-where-divinity-finds-a-home-zl7-after-zdxz7b.jpg"
+  },
+  {
    "slug": "the-wall-that-brings-radha-krishna-home-vlwm",
    "title": "The wall that brings Radha Krishna home",
    "locality": "JP Nagar",
@@ -4954,7 +4975,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T07:39:51.505Z",
+ "updated": "2026-12-28T07:42:56.490Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
