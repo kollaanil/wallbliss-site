@@ -180,7 +180,8 @@
       next.busy = false; next.pct = 0;
       if (e.message === "AUTH") { state.need = "reconnect"; return; }
       if (e.message === "FULL") { state.full = true; return; }
-      next.tries++; next.err = e.message; next.errAt = Date.now(); next.pctAt = next.lastPct || 0;
+      if (!/paused/.test(e.message)) next.tries++;
+      next.err = e.message; next.errAt = Date.now(); next.pctAt = next.lastPct || 0;
       if (next.tries >= 3) { next.failed = true; return qSave(next).catch(function () {}); }
       return new Promise(function (r) { setTimeout(r, 2000 * next.tries); });
     }).then(function () { running = false; changed(); if (!state.need && !state.full) run(); });
@@ -234,13 +235,22 @@
       j.session = loc; j.offset = 0; return qSave(j).catch(function () {});
     });
   }
+  /* A chunk that stops moving (phone screen locked, Safari in the background, Wi-Fi/mobile data switch) used to
+     hang for ever and hold up every other original. Now: no progress for 40 s → stop that chunk; the retry asks
+     Drive how much it already has and carries on from there. */
+  var STALL = 40000, live = null;
   function put(url, blob, range) {
     return new Promise(function (res, rej) {
-      var x = new XMLHttpRequest(); x.open("PUT", url);
+      var x = new XMLHttpRequest(), last = Date.now(), dog;
+      x.open("PUT", url);
       x.setRequestHeader("Content-Range", range);
-      x.upload.onprogress = function (e) { if (put.onp) put.onp(e.loaded); };
-      x.onload = function () { res({ status: x.status, range: x.getResponseHeader("Range"), body: x.responseText }); };
-      x.onerror = function () { rej(new Error("The connection dropped. It will continue.")); };
+      function done() { clearInterval(dog); if (live === x) live = null; }
+      x.upload.onprogress = function (e) { last = Date.now(); if (put.onp) put.onp(e.loaded); };
+      x.onload = function () { done(); res({ status: x.status, range: x.getResponseHeader("Range"), body: x.responseText }); };
+      x.onerror = function () { done(); rej(new Error("The connection dropped. It will continue.")); };
+      x.onabort = function () { done(); rej(new Error("The upload paused (screen locked or app in the background). It will continue.")); };
+      dog = setInterval(function () { if (Date.now() - last > STALL) x.abort(); }, 5000);
+      live = x; x.stalledAt = function () { return Date.now() - last; };
       x.send(blob);
     });
   }
@@ -408,6 +418,10 @@
 
   /* start: load the queue, then catch up quietly if this device is still signed in to Drive */
   qLoad().then(function () { changed(); if (tokenOk()) refresh().then(run); else if (pendingCount()) { state.need = "reconnect"; changed(); } });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && tokenOk() && (!index || Date.now() - index.at > 5 * 60000)) refresh().then(run); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) return;
+    if (live && live.stalledAt() > 8000) live.abort();   /* back on the page after a lock/background: restart the stuck chunk now */
+    if (tokenOk() && (!index || Date.now() - index.at > 5 * 60000)) refresh().then(run);
+  });
   addEventListener("beforeunload", function (e) { if (queue.some(function (j) { return j.busy; })) { e.preventDefault(); e.returnValue = ""; } });
 })();
