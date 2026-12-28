@@ -176,11 +176,12 @@
     if (!navigator.onLine) { changed(); addEventListener("online", run, { once: true }); return; }
     running = true; next.busy = true; changed();
     (next.op === "upload" ? doUpload(next) : next.op === "rename" ? doRename(next) : doRetire(next)).then(function () {
-      queue.splice(queue.indexOf(next), 1); return Q.del(next.id).catch(function () {});
+      var i = queue.indexOf(next); if (i > -1) queue.splice(i, 1); return Q.del(next.id).catch(function () {});
     }, function (e) {
       next.busy = false; next.pct = 0;
       if (e.message === "AUTH") { state.need = "reconnect"; return; }
       if (e.message === "FULL") { state.full = true; return; }
+      if (next.cancelled || e.message === "CANCELLED") { var i = queue.indexOf(next); if (i > -1) queue.splice(i, 1); return Q.del(next.id).catch(function () {}); }
       if (!/paused/.test(e.message)) next.tries++;
       next.err = e.message; next.errAt = Date.now(); next.pctAt = next.lastPct || 0;
       if (next.tries >= 3) { next.failed = true; return qSave(next).catch(function () {}); }
@@ -211,6 +212,7 @@
       return list.filter(function (x) { return !x.trashed && (x.appProperties || {}).wbSha === j.sha && (x.parents || []).indexOf(conf().retiredId) < 0; })[0] || null;
     }).catch(function (e) { if (e.message === "AUTH") throw e; return null; }) : Promise.resolve(null);
     return already.then(function (hit) { return hit || startSession(j, meta).then(function () { return sendChunks(j); }); }).then(function (file) {
+      if (j.cancelled) { return retireFile(file, "design deleted " + day(new Date().toISOString())).catch(function () {}).then(refresh).catch(function () {}); }
       /* any older original of this code (replaced, or saved by the other editor meanwhile) moves to Retired */
       return refresh().then(function () {
         return listCode(j.code).then(function (list) {
@@ -259,6 +261,7 @@
   function sendChunks(j) {
     var size = j.file.size;
     function step() {
+      if (j.cancelled) return Promise.reject(new Error("CANCELLED"));
       var from = j.offset || 0, to = Math.min(size, from + CHUNK);
       put.onp = function (n) { j.pct = Math.round((from + n) / Math.max(1, size) * 100); j.lastPct = j.pct; changed(true); };
       return put(j.session, size ? j.file.slice(from, to) : j.file, size ? "bytes " + from + "-" + (to - 1) + "/" + size : "bytes */0").then(function (r) {
@@ -329,6 +332,41 @@
     });
   }
 
+  /* ---------------- files added to the folder from the Google Drive app ----------------
+     The site may only see files it made or that are picked in Google's picker ("drive.file"), so new files are
+     picked once, several at a time; each is matched to its design by the code at the start of its name. */
+  function codeOf(name) { var m = /\bWB[\s_-]?0*(\d{1,4})\b/i.exec(String(name || "")); return m ? "WB-" + ("000" + m[1]).slice(-4) : ""; }
+  function linkMany() {
+    var designs = {}; (A.designs ? A.designs() : []).forEach(function (d) { designs[d.code] = d; });
+    return (tokenOk() ? Promise.resolve() : signIn()).then(pickerLib).then(function () {
+      return new Promise(function (res, rej) {
+        var view = new google.picker.DocsView(google.picker.ViewId.DOCS).setParent(conf().folderId).setIncludeFolders(false).setSelectFolderEnabled(false);
+        new google.picker.PickerBuilder().addView(view).enableFeature(google.picker.Feature.MULTISELECT_ENABLED).setOAuthToken(tok.t).setDeveloperKey(CFG.apiKey).setAppId(CFG.appId)
+          .setTitle("Select the files you added from the Drive app").setCallback(function (d) {
+            if (d.action === google.picker.Action.PICKED) res(d.docs);
+            else if (d.action === google.picker.Action.CANCEL) rej(new Error("CANCEL"));
+          }).build().setVisible(true);
+      });
+    }).then(function (docs) {
+      var done = [], skip = [];
+      return docs.reduce(function (p, f) {
+        return p.then(function () {
+          var code = codeOf(f.name), d = designs[code];
+          if (!code || !d) { skip.push(f.name + (code ? " (no design " + code + ")" : " (no WB code in the name)")); return; }
+          var cur = index && index.files[code];
+          if (cur && cur.id === f.id) { done.push(code); return; }
+          return api("PATCH", "/files/" + f.id + "?fields=id", { name: cleanName(code, d.name, { name: f.name }), appProperties: { wbApp: "originals", wbCode: code, wbSha: "", wbBy: who() }, description: "WallBliss design " + code + " · " + (d.name || "") + " · added from Drive" })
+            .then(function () {
+              done.push(code);
+              queue.filter(function (j) { return j.code === code && j.op === "upload"; }).forEach(stopJob);   // no need to upload it again from here
+              /* the design's previous original (if any) moves to Retired, as with any replacement */
+              if (cur) return api("GET", "/files/" + cur.id + "?fields=" + FIELDS).then(function (o) { return retireFile(o, "replaced " + day(new Date().toISOString())); }).catch(function () {});
+            });
+        });
+      }, Promise.resolve()).then(refresh).then(function () { changed(); return { done: done, skip: skip }; });
+    }).catch(function (e) { if (e.message === "CANCEL") return null; WB.notify(e.message === "AUTH" ? "Reconnect Drive and try again." : popupHelp(e), { type: "error" }); return null; });
+  }
+
   /* ---------------- public API for the admin screens ---------------- */
   var listeners = [];
   var paintT = null;
@@ -378,7 +416,12 @@
     /* a design's code changed while publishing (both editors used the same new code): queued originals follow it */
     recode: function (from, to) { queue.forEach(function (j) { if (j.code === from && !j.busy) { j.code = to; qSave(j).catch(function () {}); } }); changed(); },
     rename: function (code, name) { if (O.status(code).s === "missing") return; return add({ op: "rename", code: code, name: name }); },
-    retire: function (code) { queue.filter(function (j) { return j.code === code && j.op === "upload" && !j.busy; }).forEach(function (j) { queue.splice(queue.indexOf(j), 1); Q.del(j.id).catch(function () {}); }); if (!index || !index.files[code]) return; return add({ op: "retire", code: code }); },
+    retire: function (code) {
+      var wasBusy = queue.some(function (j) { return j.code === code && j.op === "upload" && j.busy; });
+      queue.filter(function (j) { return j.code === code && j.op === "upload"; }).forEach(stopJob); changed();
+      if (!wasBusy && (!index || !index.files[code])) return;
+      return add({ op: "retire", code: code });
+    },
     retry: function (code) {
       queue.forEach(function (j) { if (!code || j.code === code) { j.failed = false; j.wait = false; j.tries = 0; j.err = ""; qSave(j).catch(function () {}); } });
       state.full = false; changed();
@@ -404,7 +447,10 @@
       }).then(refresh).then(function () { changed(); WB.notify(code + ": original linked."); return true; })
         .catch(function (e) { if (e.message === "CANCEL") return false; WB.notify(e.message === "AUTH" ? "Reconnect Drive and try again." : popupHelp(e), { type: "error" }); return false; });
     },
-    cancel: function (code) { queue.filter(function (j) { return j.code === code && !j.busy; }).forEach(function (j) { queue.splice(queue.indexOf(j), 1); Q.del(j.id).catch(function () {}); }); changed(); },
+    cancel: function (code) { queue.filter(function (j) { return j.code === code && j.op === "upload"; }).forEach(stopJob); changed(); },
+    cancelJob: function (id) { queue.filter(function (j) { return j.id === id; }).forEach(stopJob); changed(); },
+    waitAll: function () { queue.forEach(function (j) { if (j.op === "upload" && !j.busy) { j.wait = true; qSave(j).catch(function () {}); } }); changed(); },
+    linkMany: linkMany,
     /* same file content already saved for another design? */
     duplicateOf: function (file, code) {
       return sha(file).then(function (h) {
@@ -416,10 +462,22 @@
     open: function (code) { var f = index && (index.files[code] || (index.trash || {})[code]); if (f && f.link) window.open(f.link, "_blank", "noopener"); },
     mb: mb, day: day, coarse: coarse, needsTap: function () { return !tokenOk(); }, signIn: signIn, popupHelp: popupHelp
   };
+  /* stop a job now, even one that is uploading (its piece in flight is aborted; Drive drops unfinished uploads) */
+  function stopJob(j) {
+    var i = queue.indexOf(j);
+    if (j.busy) { j.cancelled = true; if (live) live.abort(); }
+    else if (i > -1) { queue.splice(i, 1); Q.del(j.id).catch(function () {}); }
+  }
+  /* queued originals of designs that no longer exist (deleted on this or the other device) */
+  function dropOrphans() {
+    var have = {}; (A.designs ? A.designs() : []).forEach(function (d) { have[d.code] = 1; });
+    if (!Object.keys(have).length) return;
+    queue.filter(function (j) { return j.op === "upload" && !have[j.code] && Date.now() - (j.at || 0) > 10 * 60000; }).forEach(stopJob);
+  }
   function pendingCount() { return queue.filter(function (j) { return !j.wait; }).length; }
 
   /* start: load the queue, then catch up quietly if this device is still signed in to Drive */
-  qLoad().then(function () { changed(); if (tokenOk()) refresh().then(run); else if (pendingCount()) { state.need = "reconnect"; changed(); } });
+  qLoad().then(function () { dropOrphans(); changed(); if (tokenOk()) refresh().then(run); else if (pendingCount()) { state.need = "reconnect"; changed(); } });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) return;
     if (live && live.stalledAt() > 8000) live.abort();   /* back on the page after a lock/background: restart the stuck chunk now */

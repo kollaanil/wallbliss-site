@@ -12,10 +12,31 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".og-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.9rem}" +
-    ".og-bar .ic{width:32px;height:32px;border-radius:50%;background:#E8F3EE;color:#1B6B4A;display:grid;place-items:center;font-weight:700;flex:none}" +
-    ".og-bar.warn .ic{background:#FFF3DC;color:#9A6400}.og-bar.bad{border-color:#F2B8B5;background:#FFF7F6}.og-bar.bad .ic{background:#FDE2E0;color:#B42318}" +
-    ".og-bar .grow{flex:1;min-width:200px}.og-bar b{color:var(--ink)}.og-bar small{color:var(--muted);display:block;font-size:.8rem;margin-top:2px}" +
+    ".og-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;min-height:46px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);font-size:.9rem;cursor:pointer;color:var(--ink-2)}" +
+    ".og-bar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.og-bar b{color:var(--ink)}" +
+    ".og-l{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    ".og-mini{display:inline-block;width:52px;height:4px;border-radius:4px;background:var(--line);overflow:hidden;flex:none}.og-mini i{display:block;height:100%;background:#1F6E6A;transition:width .3s}" +
+    ".og-go{font-weight:700;color:var(--muted);padding:0 8px;font-size:1.1rem}.og-miss{font-weight:700;color:#A2531B;white-space:nowrap;padding-right:6px}" +
+    ".og-act{border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 .82rem var(--font-body);padding:8px 13px;min-height:34px;cursor:pointer;white-space:nowrap;flex:none}" +
+    ".og-bar.up{background:#EEF7F6;border-color:#9CC9C4}.og-bar.warn{background:#FFF3E6;border-color:#E8B98A}.og-bar.bad{background:#FDEEEE;border-color:#E7A3A3}.og-bar.bad .og-act{background:#B42318}" +
+    ".og-tip{font-size:.84rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:8px 12px;margin:0}" +
+    ".og-sheet{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0;inset:0}" +
+    ".og-sheet::backdrop{background:rgba(30,27,24,.45)}" +
+    ".ogs-in{position:fixed;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2);font-size:.9rem}" +
+    "@media (min-width:700px){.ogs-in{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(480px,92vw);border-radius:18px;padding:16px 20px 20px}.ogs-grab{display:none}}" +
+    ".ogs-grab{width:40px;height:5px;border-radius:5px;background:var(--line-strong);margin:0 auto 10px}" +
+    ".ogs-h{display:flex;justify-content:space-between;align-items:center}.ogs-h b{font:700 1.2rem var(--font-display,Georgia)}.ogs-close{border:0;background:none;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}" +
+    ".ogs-meta{color:var(--muted);font-size:.8rem;margin:2px 0 0;overflow-wrap:anywhere}" +
+    ".ogs-sec{font:700 .7rem var(--font-body);letter-spacing:.1em;color:var(--muted);margin:16px 0 4px}" +
+    ".ogs-job{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ogs-job img,.ogs-ph{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--wall);flex:none}" +
+    ".ogs-job .t{flex:1;min-width:0;display:grid;gap:3px}.ogs-job .t b{font-size:.88rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ogs-job .t small{color:var(--muted);font-size:.78rem}.ogs-job.bad .og-prog i{background:#B42318}" +
+    ".ogs-x{border:1px solid var(--line-strong);background:var(--surface);border-radius:50%;width:32px;height:32px;flex:none;cursor:pointer;color:var(--muted);font-size:.85rem}" +
+    ".ogs-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ogs-row b{color:var(--ink)}.ogs-stor{display:block;margin-top:6px}.ogs-stor.warn i{background:#D97706}.ogs-stor.bad i{background:#B42318}" +
+    ".ogs-btns{display:flex;gap:8px;margin-top:10px}.ogs-btns:empty{display:none}.ogs-btns .og-btn{flex:1;min-height:44px}" +
+    ".ogs-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.85rem}.ogs-note.warn{background:#FFF3E6}.ogs-note.bad{background:#FDEEEE;color:#8A1C12}" +
+    ".ogs-tip{font-size:.8rem;color:var(--muted);margin:6px 0 0}" +
+    ".ogs-links{margin-top:12px;display:grid}.ogs-links button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 2px;font:600 .9rem var(--font-body);color:var(--ink);cursor:pointer}" +
+    ".ogs-links button small{display:block;font-weight:400;color:var(--muted);font-size:.76rem;margin-top:2px}.ogs-links .red{color:#B42318}" +
     ".og-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 .84rem var(--font-body);cursor:pointer;min-height:38px}" +
     ".og-btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.og-btn:disabled{opacity:.6;cursor:wait}" +
     ".og-more{position:relative}.og-more summary{list-style:none;cursor:pointer}.og-more summary::-webkit-details-marker{display:none}" +
@@ -66,51 +87,108 @@
   }
   function ago(t) { if (!t) return ""; var m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; }
 
+  /* One slim strip above the search: what's saved, what's uploading, or what needs a tap. The button on its right
+     fixes the problem in one tap; anywhere else opens the details sheet (queue, storage, Drive actions). */
+  function snap() {
+    var st = O.state(), n = counts(), up = O.pending().filter(function (j) { return j.op === "upload"; });
+    return { st: st, n: n, up: up, busy: up.filter(function (j) { return j.busy; })[0], failed: up.filter(function (j) { return j.failed; }),
+      wifi: up.filter(function (j) { return j.wait && !j.failed; }), q: st.quota, used: st.quota && +st.quota.limit ? +st.quota.usage / +st.quota.limit : 0 };
+  }
+  function mini(p) { return '<span class="og-mini"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></span>'; }
   function paintBar() {
-    var st = O.state(), f = O.folder(), n = counts(), jobs = O.pending(), up = jobs.filter(function (j) { return j.op === "upload"; });
-    var busy = up.filter(function (j) { return j.busy; })[0], failed = up.filter(function (j) { return j.failed; }).length, wifi = up.filter(function (j) { return j.wait; }).length;
-    var q = st.quota, used = q && +q.limit ? +q.usage / +q.limit : 0, cls = "", html;
-    if (st.need === "folder") {
-      cls = "warn";
-      html = '<span class="ic">☁</span><span class="grow"><b>Keep every design’s original file in Google Drive</b><small>Connect the studio Drive once (' + esc(((window.WB_ADMIN_CONFIG || {}).drive || {}).account || "") + ') and pick the “Design originals” folder.</small></span><button class="og-btn pri" type="button" data-og="connect">Connect originals folder</button>';
-    } else if (st.full) {
-      cls = "bad";
-      html = '<span class="ic">!</span><span class="grow"><b>The studio Drive is full</b><small>' + up.length + ' original(s) waiting. Free space in Drive or upgrade storage, then tap Retry.</small></span><button class="og-btn pri" type="button" data-og="retry">Retry</button>';
-    } else if (st.need === "reconnect") {
-      cls = "warn";
-      html = '<span class="ic">☁</span><span class="grow"><b>' + esc(f.folderName || "Design originals") + ' · reconnect Drive on this device</b><small>' + (up.length ? up.length + " original(s) waiting to upload. " : "") + 'Google asks again about once an hour.</small></span><button class="og-btn pri" type="button" data-og="connect">Reconnect Drive</button>';
-    } else {
-      if (failed) cls = "warn"; if (used >= .8) cls = used >= .95 ? "bad" : "warn";
-      var line = busy ? "Saving " + busy.code + (up.length > 1 ? " (1 of " + up.length + ")" : "") + "… " + (busy.pct || 0) + "%"
-        : failed ? failed + " original" + (failed > 1 ? "s" : "") + " couldn’t upload (" + up.filter(function (j) { return j.failed; }).map(function (j) { return j.code; }).slice(0, 4).join(", ") + ")"
-        : wifi ? wifi + " original" + (wifi > 1 ? "s" : "") + " waiting for Wi-Fi"
-        : O.known() ? n.saved + " of " + n.all + " designs have their original saved" + (n.skip ? " · " + n.skip + " not needed" : "") : "Checking Drive…";
-      var f1 = up.filter(function (j) { return j.failed; })[0];
-      var sub = (f1 ? "Last try: " + reason(f1) + ". Retry checks Drive first, so nothing is uploaded twice. · " : "") + (st.email || "") + (st.at ? " · checked " + ago(st.at) : "") + (q && +q.limit ? " · " + O.mb(+q.usage) + " of " + O.mb(+q.limit) + " used" + (used >= .8 ? " — nearly full" : "") : "");
-      html = '<span class="ic">' + (busy ? "⟳" : failed ? "!" : "☁") + '</span><span class="grow"><b>' + esc(f.folderName || "Design originals") + ' · ' + esc(line) + '</b><small>' + esc(sub) + '</small></span>' +
-        (failed || wifi ? '<button class="og-btn pri" type="button" data-og="retry">' + (failed ? "Retry" : "Upload now") + '</button>' : "") +
-        '<details class="og-more"><summary class="og-btn">More ▾</summary><div class="og-menu">' +
-        (failed ? '<button type="button" data-og="cancelfailed">Stop retrying (cancel failed uploads)</button>' : "") +
-        '<button type="button" data-og="refresh">Check Drive again</button><button type="button" data-og="folder">Change folder…</button><button type="button" data-og="disconnect">Disconnect Drive on this device</button></div></details>';
-    }
-    bar.className = "og-bar " + cls; bar.innerHTML = html;
+    var x = snap(), st = x.st, n = x.n, cls = "", left, right;
+    if (st.need === "folder") { cls = "warn"; left = "☁ Connect Drive to keep originals"; right = '<button class="og-act" type="button" data-og="connect">Connect</button>'; }
+    else if (st.full) { cls = "bad"; left = "! Drive is full" + (x.up.length ? " · " + x.up.length + " waiting" : ""); right = '<span class="og-go">›</span>'; }
+    else if (st.need === "reconnect") { cls = "warn"; left = "☁ Reconnect Drive" + (x.up.length ? " · " + x.up.length + " waiting" : ""); right = '<button class="og-act" type="button" data-og="connect">Reconnect</button>'; }
+    else if (x.busy) { cls = "up"; left = '⟳ Saving <b>' + esc(x.busy.code) + '</b>' + (x.up.length > 1 ? " · 1 of " + x.up.length : "") + " " + mini(x.busy.pct || 0) + " " + (x.busy.pct || 0) + "%"; right = '<span class="og-go">›</span>'; }
+    else if (x.failed.length) { cls = "bad"; left = "! " + x.failed.length + " couldn’t upload (" + esc(x.failed.map(function (j) { return j.code; }).slice(0, 2).join(", ")) + (x.failed.length > 2 ? "…" : "") + ")"; right = '<button class="og-act" type="button" data-og="retry">Retry</button>'; }
+    else if (x.wifi.length) { left = "⏸ " + x.wifi.length + " waiting for Wi-Fi"; right = '<button class="og-act" type="button" data-og="retry">Upload now</button>'; }
+    else if (!O.known()) { left = "☁ Checking Drive…"; right = '<span class="og-go">›</span>'; }
+    else if (!n.missing) { cls = "up"; left = "✓ All " + n.all + " originals saved"; right = '<span class="og-go">›</span>'; }
+    else { left = "☁ Originals <b>" + n.saved + "/" + n.all + "</b> " + mini(n.all ? n.saved / n.all * 100 : 0); right = '<span class="og-miss">' + n.missing + ' missing ›</span>'; }
+    if (!cls && x.used >= .8) cls = "warn";
+    bar.className = "og-bar " + cls; bar.setAttribute("role", "button"); bar.tabIndex = 0; bar.setAttribute("aria-label", "Design originals: details");
+    bar.innerHTML = '<span class="og-l">' + left + '</span>' + right;
     chip.hidden = !O.known() || st.need === "folder";
-    chip.innerHTML = 'Missing originals <b style="color:#9A4A00">' + n.missing + '</b>';
+    chip.innerHTML = 'No original <b style="color:#9A4A00">' + n.missing + '</b>';
+    if (sheet.open) paintSheet();
+  }
+  function act(k) {
+    if (k === "connect") return O.connect();                              // straight from the tap: Google's window may open
+    if (k === "retry") { if (O.needsTap()) O.connect().then(function () { O.retry(); }); else O.retry(); return; }
+    if (k === "refresh") { if (O.needsTap()) O.connect(); else O.refresh(); return; }
+    if (k === "folder") { if (confirm("Change the originals folder for both of you? Originals already saved stay where they are.")) O.changeFolder(); return; }
+    if (k === "disconnect") { if (confirm("Disconnect Drive on this device? Uploads waiting here pause until you reconnect.")) O.disconnect(); return; }
+    if (k === "wait") return O.waitAll();
+    if (k === "missing") { sheet.close(); A.setFilter("noorig"); var g = $("#d-grid"); if (g) g.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+    if (k === "drive") {
+      return O.linkMany().then(function (r) {
+        if (!r) return;
+        WB.notify((r.done.length ? r.done.length + " original" + (r.done.length > 1 ? "s" : "") + " matched: " + r.done.slice(0, 6).join(", ") + (r.done.length > 6 ? "…" : "") : "No files matched.") +
+          (r.skip.length ? " Skipped " + r.skip.length + ": " + r.skip.slice(0, 2).join("; ") + (r.skip.length > 2 ? "…" : "") : ""), { ms: 9000 });
+        A.renderDesigns();
+      });
+    }
   }
   bar.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-og]"); if (!b) return;
-    var k = b.dataset.og, more = b.closest("details"); if (more) more.open = false;
-    if (k === "connect") O.connect();                                   // straight from the tap: Google's window may open
-    else if (k === "retry") { if (O.needsTap()) O.connect().then(function () { O.retry(); }); else O.retry(); }
-    else if (k === "cancelfailed") { O.pending().filter(function (j) { return j.failed; }).forEach(function (j) { O.cancel(j.code); }); }
-    else if (k === "refresh") { if (O.needsTap()) O.connect(); else O.refresh(); }
-    else if (k === "folder") { if (confirm("Change the originals folder for both of you? Originals already saved stay where they are.")) O.changeFolder(); }
-    else if (k === "disconnect") O.disconnect();
+    var b = e.target.closest("[data-og]");
+    if (b) { e.stopPropagation(); return act(b.dataset.og); }
+    openSheet();
   });
+  bar.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === bar) { e.preventDefault(); openSheet(); } });
+
+  /* ---------------- the details sheet ---------------- */
+  var sheet = document.createElement("dialog"); sheet.className = "og-sheet"; sheet.id = "og-sheet"; sheet.setAttribute("aria-label", "Design originals"); document.body.appendChild(sheet);
+  function openSheet() { paintSheet(); if (!sheet.open) { if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", ""); } }
+  sheet.addEventListener("click", function (e) {
+    if (e.target === sheet) return sheet.close();                          // tap on the dimmed background
+    var b = e.target.closest("[data-ogs],[data-og],[data-ogx]"); if (!b) return;
+    if (b.dataset.ogs === "close") return sheet.close();
+    if (b.dataset.ogx) { var j = O.pending().filter(function (q) { return q.id === b.dataset.ogx; })[0]; if (j && confirm("Stop uploading " + j.code + "’s original from this device?")) { O.cancelJob(j.id); } return; }
+    act(b.dataset.og);
+  });
+  function jobRow(j) {
+    var d = design(j.code) || {}, st = j.failed ? "Stopped" + (j.pctAt ? " at " + j.pctAt + "%" : "") + " · " + reason(j) : j.busy ? (j.pct || 0) + "% · " + O.mb(j.size || 0) + (O.coarse() ? " · keep this page open" : "") : j.wait ? "Waiting for Wi-Fi · " + O.mb(j.size || 0) : "Waiting · " + O.mb(j.size || 0);
+    return '<div class="ogs-job' + (j.failed ? " bad" : "") + '">' + (d.img ? '<img src="' + esc(d.img) + '" alt="">' : '<span class="ogs-ph"></span>') +
+      '<span class="t"><b>' + esc(j.code) + (d.name ? " · " + esc(d.name) : " · design deleted") + '</b><small>' + esc(st) + '</small>' +
+      (j.busy || j.failed ? '<span class="og-prog"><i style="width:' + (j.busy ? j.pct || 0 : j.pctAt || 0) + '%"></i></span>' : "") + '</span>' +
+      '<button type="button" class="ogs-x" data-ogx="' + esc(j.id) + '" aria-label="Stop uploading ' + esc(j.code) + '">✕</button></div>';
+  }
+  var sheetT = 0;
+  function paintSheet() {
+    sheetT = Date.now();
+    var x = snap(), st = x.st, n = x.n, f = O.folder(), h = '<div class="ogs-grab"></div><div class="ogs-h"><b>Design originals</b><button type="button" class="ogs-close" data-ogs="close" aria-label="Close">×</button></div>';
+    h += '<p class="ogs-meta">' + esc(["Google Drive" + (f.folderName ? " · " + f.folderName : ""), st.email || "", st.at ? "checked " + ago(st.at) : ""].filter(Boolean).join(" · ")) + '</p>';
+    if (st.need === "folder") h += '<div class="ogs-note">Keep every design’s original file in the studio Google Drive. Connect once and pick the “Design originals” folder.</div><div class="ogs-btns"><button class="og-btn pri" type="button" data-og="connect">Connect originals folder</button></div>';
+    else if (st.need === "reconnect") h += '<div class="ogs-note warn">Google asks to reconnect about once an hour.' + (x.up.length ? " " + x.up.length + " original" + (x.up.length > 1 ? "s" : "") + " wait on this device." : "") + '</div><div class="ogs-btns"><button class="og-btn pri" type="button" data-og="connect">Reconnect Drive</button></div>';
+    if (st.full) h += '<div class="ogs-note bad">The studio Drive is full. Free space in Drive or upgrade storage, then tap Retry.</div><div class="ogs-btns"><button class="og-btn pri" type="button" data-og="retry">Retry</button></div>';
+    if (x.failed.length) h += '<p class="ogs-sec">NEEDS ATTENTION</p>' + x.failed.map(jobRow).join("") + '<p class="ogs-tip">Retry checks Drive first, so nothing is uploaded twice.</p><div class="ogs-btns"><button class="og-btn pri" type="button" data-og="retry">Retry</button></div>';
+    var rest = x.up.filter(function (j) { return !j.failed; });
+    if (rest.length) {
+      h += '<p class="ogs-sec">UPLOADING ON THIS DEVICE · ' + rest.length + '</p>' + rest.map(jobRow).join("");
+      var waitable = rest.some(function (j) { return !j.busy && !j.wait; });
+      h += '<div class="ogs-btns">' + (x.wifi.length ? '<button class="og-btn" type="button" data-og="retry">Upload now</button>' : waitable ? '<button class="og-btn" type="button" data-og="wait">⏸ Wait for Wi-Fi</button>' : "") + '</div>';
+    }
+    if (st.need !== "folder") {
+      var q = x.q;
+      h += '<p class="ogs-sec">SAVED IN DRIVE</p><div class="ogs-row"><b>' + (O.known() ? n.saved + " of " + n.all + " designs" : "Checking…") + (n.skip ? ' <small class="muted">· ' + n.skip + ' not needed</small>' : "") + '</b><span class="muted">' + (q && +q.limit ? O.mb(+q.usage) + " of " + O.mb(+q.limit) : "") + '</span></div>' +
+        (q && +q.limit ? '<span class="og-prog ogs-stor' + (x.used >= .95 ? " bad" : x.used >= .8 ? " warn" : "") + '"><i style="width:' + Math.round(x.used * 100) + '%"></i></span>' : "");
+      if (O.known() && n.missing) h += '<div class="ogs-btns"><button class="og-btn pri" type="button" data-og="missing">Show ' + n.missing + ' missing</button></div>';
+      h += '<div class="ogs-links"><button type="button" data-og="drive"><span>Add files uploaded from the Drive app<small>File names must start with the code, e.g. WB-0219 Lotus.png</small></span>›</button>' +
+        '<button type="button" data-og="refresh"><span>↻ Check Drive again</span>›</button><button type="button" data-og="folder"><span>📁 Change folder</span>›</button>' +
+        (O.needsTap() ? "" : '<button type="button" class="red" data-og="disconnect"><span>Disconnect Drive on this device</span>›</button>') + '</div>';
+    }
+    sheet.innerHTML = '<div class="ogs-in">' + h + '</div>';
+  }
+  /* "No original" filter: one line on how to fix them */
+  var tip = document.createElement("p"); tip.className = "og-tip"; tip.hidden = true;
+  tip.innerHTML = "These designs have no original file in Drive. Open one → <b>Edit</b> → choose the original → <b>Save</b>. Or upload them in the Google Drive app and use <b>Add files uploaded from the Drive app</b>.";
+  var grid0 = $("#d-grid"); grid0.parentNode.insertBefore(tip, grid0);
 
   /* ---------------- status on each design picture ---------------- */
   var LABEL = { saved: "☁ Original saved", missing: "⚠ No original", trash: "⚠ Original in Drive trash", failed: "⚠ Original upload failed", queued: "⟳ Original waiting", wifi: "⟳ Waiting for Wi-Fi" };
   function decorate() {
+    tip.hidden = chip.getAttribute("aria-pressed") !== "true";
     if (O.state().need === "folder" || !O.known() && !O.pending().length) { $$("#d-grid .oc").forEach(function (x) { x.remove(); }); return; }
     $$("#d-grid .d-card").forEach(function (c) {
       var b = c.querySelector(".pic[data-edit]"); if (!b) return;
@@ -233,6 +311,6 @@
     isMissing: function (code) { return O.known() && !O.has(code) && !skipped(code); }
   };
   O.on(function (fast) { if (fast) { decorate(); var s = cur && O.status(cur.code); if (s && s.s === "uploading" && !pick) { var bar2 = $(".og-prog i", box); if (bar2) bar2.style.width = (s.pct || 0) + "%"; } paintBarLight(); return; } paintBar(); decorate(); if ($("#d-dlg").open && !pick) paintSection(); });
-  var lightT = 0; function paintBarLight() { if (Date.now() - lightT > 400) { lightT = Date.now(); paintBar(); } }
+  var lightT = 0; function paintBarLight() { if (Date.now() - lightT > 400) { lightT = Date.now(); paintBar(); } }   /* paintBar also refreshes an open sheet */
   paintBar();
 })();

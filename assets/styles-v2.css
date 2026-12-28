@@ -766,6 +766,14 @@ html:has(dialog[open]) .mw-bar { display: none; }
 .wa-bar:has(.mw-wa-btn) .btn .wa-ico { width: 16px; height: 16px; }
 .mw-wallbar { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin-bottom: 14px; }
 .mw-wallbar[hidden] { display: none; }
+.mw-wallbar { position: relative; }
+.mw-wb-more { width: 36px; height: 38px; flex: none; border: 0; background: none; color: var(--muted); font: 700 1.2rem/1 var(--font-body); cursor: pointer; border-radius: 10px; }
+.mw-wb-more[aria-expanded="true"] { background: var(--surface-2, #f3efe9); color: var(--ink); }
+.mw-wb-menu { position: absolute; right: 6px; top: calc(100% + 6px); z-index: 40; display: grid; min-width: 200px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px -12px rgba(36,27,20,.35); }
+.mw-wb-menu[hidden] { display: none; }
+.mw-wb-menu button { border: 0; background: none; text-align: left; padding: 12px; border-radius: 8px; font: 600 .92rem var(--font-body); color: var(--ink); cursor: pointer; }
+.mw-wb-menu button:hover { background: var(--surface-2, #f3efe9); }
+.mw-wb-menu .red { color: #B42318; }
 .mw-wb-pic { width: 52px; height: 40px; border-radius: 8px; background: center / cover; flex: none; }
 .mw-wb-t { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
 .mw-wb-t b { color: var(--ink); font-size: .92rem; }
@@ -773,7 +781,14 @@ html:has(dialog[open]) .mw-bar { display: none; }
 .mw-sw { display: flex; align-items: center; gap: 6px; font: 600 .84rem var(--font-body); color: var(--ink); cursor: pointer; white-space: nowrap; }
 .mw-sw input { width: 18px; height: 18px; accent-color: #0F6B6E; }
 .mw-wb-open { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 600 .84rem var(--font-body); cursor: pointer; }
-@media (max-width: 480px) { .mw-wb-t small { display: none; } }
+@media (max-width: 480px) {
+  .mw-wb-t small { display: none; }
+  .mw-wallbar { gap: 6px; padding: 6px 6px 6px 8px; }
+  .mw-wb-pic { width: 40px; height: 34px; }
+  .mw-wb-t b { white-space: nowrap; font-size: .88rem; }
+  .mw-wb-open { padding: 0 10px; }
+  .mw-wb-more { width: 28px; }
+}
 .thumb .mwc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; z-index: 1; }
 .thumb .mwc.in { opacity: 1; }
 .grid.mw-grid .thumb .code { z-index: 2; }
