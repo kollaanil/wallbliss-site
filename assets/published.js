@@ -1518,32 +1518,6 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-10-30T11:14:28.000Z"
   },
   {
-   "code": "WB-0207",
-   "name": "3d Krishna",
-   "img": "assets/uploads/designs/wb-0207-x8gvrr.jpg",
-   "tags": [
-    "3d",
-    "krishna",
-    "cream",
-    "premium"
-   ],
-   "search": [],
-   "spaces": [
-    "living"
-   ],
-   "styles": [
-    "traditional",
-    "devotional",
-    "texture3d"
-   ],
-   "orient": "wide",
-   "added": "2026-10",
-   "pop": 5,
-   "hidden": false,
-   "thumb": "assets/uploads/designs/thumbs/wb-0207-x8gvrr.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
-  },
-  {
    "code": "WB-0208",
    "name": "Srinivasa Kalyanam Tirumala Hills",
    "img": "assets/uploads/designs/wb-0208-1ieir0.jpg",
@@ -4996,7 +4970,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-28T07:47:06.533Z",
+ "updated": "2026-12-29T05:23:26.610Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
