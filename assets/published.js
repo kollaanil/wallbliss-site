@@ -739,29 +739,6 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-10-30T11:14:28.000Z"
   },
   {
-   "code": "WB-0173",
-   "name": "Srinivasa Kalyanam New Border",
-   "img": "assets/uploads/designs/wb-0173-web1l.jpg",
-   "tags": [
-    "srinivasa kalyanam",
-    "srinivasa",
-    "kalyanam"
-   ],
-   "search": [],
-   "spaces": [
-    "living"
-   ],
-   "styles": [
-    "traditional",
-    "devotional"
-   ],
-   "orient": "wide",
-   "added": "2026-10",
-   "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0173-web1l.webp",
-   "addedAt": "2026-10-30T11:14:28.000Z"
-  },
-  {
    "code": "WB-0174",
    "name": "Srinivasa Kalyanam Dark Interior",
    "img": "assets/uploads/designs/wb-0174-h6iieu.jpg",
@@ -4970,7 +4947,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-29T05:23:26.610Z",
+ "updated": "2026-12-29T05:23:57.868Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
