@@ -4768,7 +4768,7 @@ window.WB_PUBLISHED = {
    "space": "Living room",
    "segment": "residential",
    "size": "5 ft by 6 ft",
-   "design": "WB-0178",
+   "design": "WB-0141",
    "time": "3",
    "month": "2026-10",
    "summary": "A plain 5 ft by 6 ft wall in this living room in South Bangalore now carries Kerala's traditional nettipattam printed straight onto the wall in 3 hours. It's now the first thing everyone sees when they walk in.",
@@ -4947,7 +4947,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-29T05:23:57.868Z",
+ "updated": "2026-12-29T05:26:17.000Z",
  "by": "Anil",
  "og": {
   "d:WB-0137": {
