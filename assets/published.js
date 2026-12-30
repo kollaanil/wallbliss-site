@@ -4611,6 +4611,181 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-28T07:36:16.166Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0269-rlm8t.webp"
+  },
+  {
+   "code": "WB-0270",
+   "name": "Custom Logos",
+   "img": "assets/uploads/designs/wb-0270-3uay02.jpg",
+   "tags": [
+    "lakshmi",
+    "goddess",
+    "lotus",
+    "gold",
+    "prosperity",
+    "hindu",
+    "devotional",
+    "ornamental",
+    "traditional",
+    "spiritual",
+    "auspicious",
+    "diwali"
+   ],
+   "search": [
+    "lakshmi",
+    "goddess lakshmi",
+    "lakshmi maa",
+    "mahalakshmi",
+    "lakshmi devi",
+    "prosperity goddess",
+    "wealth",
+    "fortune",
+    "lotus goddess",
+    "lakshmi puja",
+    "diwali decoration",
+    "लक्ष्मी",
+    "లక్ష్మీ",
+    "ಲಕ್ಷ್ಮೀ",
+    "divine feminine",
+    "hindu goddess",
+    "auspicious wall art",
+    "home prosperity",
+    "office wealth vastu",
+    "lakshmi wall mural",
+    "gold goddess",
+    "lakshmi murti",
+    "spiritual home decor",
+    "lakshmi illustration"
+   ],
+   "spaces": [
+    "office"
+   ],
+   "styles": [
+    "devotional",
+    "traditional",
+    "artistic"
+   ],
+   "orient": "square",
+   "added": "2026-12",
+   "addedAt": "2026-12-30T07:21:55.586Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0270-3uay02.jpg"
+  },
+  {
+   "code": "WB-0271",
+   "name": "3D Waterfalls",
+   "img": "assets/uploads/designs/wb-0271-fdt32l.jpg",
+   "tags": [
+    "waterfall",
+    "red maple tree",
+    "golden deer",
+    "bonsai",
+    "cascading water",
+    "rocks",
+    "moss",
+    "lantern",
+    "flying birds",
+    "nature landscape",
+    "serene",
+    "asian inspired",
+    "fantasy",
+    "peaceful"
+   ],
+   "search": [
+    "waterfall wall mural",
+    "red tree waterfall",
+    "bonsai landscape",
+    "asian nature art",
+    "maple tree mural",
+    "waterfall painting",
+    "peaceful nature wall",
+    "deer waterfall art",
+    "jal jharna design",
+    "cascading water wall",
+    "laal ped",
+    "red foliage",
+    "zen waterfall",
+    "fantasy landscape",
+    "living room nature mural",
+    "bedroom relaxation wall",
+    "office accent wall",
+    "japandi style"
+   ],
+   "spaces": [
+    "living",
+    "bedroom",
+    "office",
+    "hotel"
+   ],
+   "styles": [
+    "traditional",
+    "nature",
+    "artistic",
+    "texture3d"
+   ],
+   "orient": "tall",
+   "added": "2026-12",
+   "addedAt": "2026-12-30T07:21:55.588Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0271-fdt32l.jpg"
+  },
+  {
+   "code": "WB-0272",
+   "name": "Flower Garden with Butterflies",
+   "img": "assets/uploads/designs/wb-0272-1tf76h3.jpg",
+   "tags": [
+    "tulips",
+    "daisies",
+    "butterflies",
+    "garden",
+    "floral",
+    "spring",
+    "pastel colors",
+    "nature",
+    "romantic",
+    "peaceful",
+    "botanical",
+    "3d relief"
+   ],
+   "search": [
+    "flower wall mural",
+    "tulip design",
+    "butterfly garden",
+    "pastel flowers",
+    "spring wall art",
+    "floral mural",
+    "garden wallpaper",
+    "phool ka design",
+    "gulabi phool",
+    "titli wala mural",
+    "romantic flower wall",
+    "bedroom flower mural",
+    "living room floral",
+    "nature inspired wall",
+    "soft pastel colors",
+    "phool aur titli",
+    "garden scene",
+    "decorative flower wall",
+    "3d flower mural",
+    "फूल",
+    "तितली",
+    "बगीचा",
+    "फूलों की दीवार"
+   ],
+   "spaces": [
+    "living",
+    "bedroom",
+    "hotel"
+   ],
+   "styles": [
+    "nature",
+    "artistic",
+    "texture3d"
+   ],
+   "orient": "wide",
+   "added": "2026-12",
+   "addedAt": "2026-12-30T07:21:55.590Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0272-1tf76h3.jpg"
   }
  ],
  "edits": {},
@@ -4853,7 +5028,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 269
+  "lastCode": 272
  },
  "faqs": [
   {
@@ -4947,8 +5122,8 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-29T05:26:17.000Z",
- "by": "Anil",
+ "updated": "2026-12-30T07:21:58.027Z",
+ "by": "Manasa",
  "og": {
   "d:WB-0137": {
    "sig": "1uva2wb",
@@ -5641,6 +5816,24 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0269/card-7u1hy4.jpg",
    "nm": "Radha Krishna Divine Dance",
    "q": "7u1hy4"
+  },
+  "d:WB-0270": {
+   "sig": "1sp4u6d",
+   "card": "d/WB-0270/card-1sp4u6d.jpg",
+   "nm": "Custom Logos",
+   "q": "1sp4u6d"
+  },
+  "d:WB-0271": {
+   "sig": "17vzqcy",
+   "card": "d/WB-0271/card-17vzqcy.jpg",
+   "nm": "3D Waterfalls",
+   "q": "17vzqcy"
+  },
+  "d:WB-0272": {
+   "sig": "11ix3ua",
+   "card": "d/WB-0272/card-11ix3ua.jpg",
+   "nm": "Flower Garden with Butterflies",
+   "q": "11ix3ua"
   }
  }
 };
