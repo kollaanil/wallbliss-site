@@ -240,6 +240,25 @@
   .dl-ctr { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 700 .7rem var(--font-body); white-space: nowrap; pointer-events: none; }
   .dl-hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: .66rem; font-weight: 600; color: var(--faint); pointer-events: none; }
   body.dial-on .wa-bar .mw-wa-btn, body.dial-on #mw-wallbar { display: none; }
+  /* laptops and big tablets: the picked design gets the stage (left), its details sit beside it, and a wider dial with bigger thumbnails runs underneath */
+  @media (min-width: 900px) {
+    body.dial-on .crumbs { display: none; }
+    body.dial-on .cat-top { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* heading kept for Google and screen readers */
+    .dialv { max-width: 1180px; grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "stage info" "track track"; column-gap: 32px; row-gap: 8px; }
+    .dl-stage { grid-area: stage; } .dl-info { grid-area: info; flex-direction: column; align-items: flex-start; align-self: center; gap: 16px; }
+    .dl-t h3 { font: 700 1.75rem/1.15 var(--font-display); -webkit-line-clamp: 3; margin: 8px 0 4px; }
+    .dl-t .meta { font-size: .95rem; }
+    .dl-info .dl-open { display: inline-flex; }
+    .dl-hero img { max-width: 94%; max-height: 92%; }
+    .dl-tap { display: none; }
+    .dl-info .dl-win { position: static; width: auto; display: flex; align-items: center; gap: 12px; text-align: left; }   /* beside the picture, never over it */
+    .dl-info .dl-wf { width: 72px; height: 80px; border-radius: 14px; } .dl-info .dl-win small { margin: 0; font-size: .85rem; padding: 6px 12px; }
+    .dl-acts { display: flex; gap: 12px; align-items: center; }
+    .dl-track { grid-area: track; height: 224px; }
+    .dl-th { width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 18px; border-width: 3px; }
+    .dl-ctr { bottom: 34px; font-size: .8rem; padding: 3px 12px; } .dl-hint { font-size: .78rem; }
+  }
+  .dl-open { display: none; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 700 .95rem var(--font-body); cursor: pointer; }
   @media (max-width: 560px) {   /* phones: compact controls so the picked design gets about half the screen; "8 / 84" on the dial replaces the count line */
     body.dial-on .crumbs, body.dial-on #status, body.dial-on .dl-hint { display: none; }
     body.dial-on .cat-top { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* heading kept for Google and screen readers */
@@ -374,7 +393,8 @@
         <button type="button" class="dl-win" id="dl-win" aria-label="See this design on your wall"><span class="dl-wf" id="dl-wf"><img id="dl-wimg" alt=""></span><small>Your wall</small></button>
       </div>
       <div class="dl-info"><div class="dl-t"><div class="tags" id="dl-tags"></div><h3 id="dl-name"></h3><div class="meta" id="dl-meta"></div></div>
-        <button type="button" class="dl-heart" id="dl-heart" aria-pressed="false" aria-label="Add to shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+        <span class="dl-acts"><button type="button" class="dl-open" id="dl-open">View details &amp; price</button>
+        <button type="button" class="dl-heart" id="dl-heart" aria-pressed="false" aria-label="Add to shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></span></div>
       <div class="dl-track" id="dl-track" role="listbox" aria-label="Designs: drag sideways or use the arrow keys" tabindex="0"><svg id="dl-ring" aria-hidden="true"><circle fill="none" stroke="rgba(70,45,20,.22)" stroke-width="1.5" stroke-dasharray="2 7"/></svg><span class="dl-ctr" id="dl-ctr"></span><span class="dl-hint">⟵ spin the dial ⟶</span></div>
     </section>
   </div>
@@ -628,6 +648,7 @@
     var items = [], els = [], pos = 0, anim = 0, cur = -1, moved = false, W = 0, H = 0, R = 300, cx = 0, cy = 0, STEP = 16 * Math.PI / 180;
     function size() {
       W = track.clientWidth; H = track.clientHeight; R = Math.max(260, Math.min(W * 0.85, 420)); cx = W / 2; cy = H + R - (H < 120 ? 62 : H < 170 ? 106 : 116);
+      if (W >= 900) { R = Math.min(W * 0.62, 760); cy = H + R - 150; }   /* wide screens: a flatter, wider arc so the bigger thumbnails don't overlap */
       ring.setAttribute("width", W); ring.setAttribute("height", H);
       var c = ring.firstElementChild; c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", R);
     }
@@ -635,7 +656,8 @@
     function fit() {
       var h = document.getElementById("dl-hero"), wb = document.querySelector(".wa-bar"), top = dialv.getBoundingClientRect().top + scrollY;
       var bottom = innerHeight - (wb && getComputedStyle(wb).display !== "none" ? (innerWidth <= 560 ? 80 : 96) : 16);
-      var room = bottom - top - document.querySelector(".dl-info").offsetHeight - track.offsetHeight - 20;
+      var wide = innerWidth >= 900;   /* on wide screens the details sit beside the picture, not under it */
+      var room = bottom - top - (wide ? 0 : document.querySelector(".dl-info").offsetHeight) - track.offsetHeight - 20;
       h.style.height = Math.round(Math.max(200, Math.min(room, 560))) + "px";
     }
     function wrap(x) { var n = items.length; if (n < 2) return 0; x = ((x % n) + n) % n; return x > n / 2 ? x - n : x; }
@@ -706,6 +728,13 @@
     });
     addEventListener("resize", function () { if (!dialv.hidden) { fit(); size(); draw(); } });
     document.getElementById("dl-hero").onclick = function () { if (items[cur]) openDesign(items[cur].code); };
+    document.getElementById("dl-open").onclick = function () { if (items[cur]) openDesign(items[cur].code); };
+    /* wide screens: the "Your wall" window moves beside the picture so it never covers the design */
+    (function () {
+      var win = document.getElementById("dl-win"), stage = document.querySelector(".dl-stage"), info = document.querySelector(".dl-info"), mq = matchMedia("(min-width: 900px)");
+      function place() { if (mq.matches) info.appendChild(win); else stage.appendChild(win); }
+      place(); (mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place));
+    })();
     document.getElementById("dl-win").onclick = function () { if (items[cur]) WB.myWall.open(items[cur].code, "dial"); };
     document.getElementById("dl-heart").onclick = function () {
       var d = items[cur]; if (!d) return; var on = WB.shortlist.toggle(d.code); heart(); syncHearts();
