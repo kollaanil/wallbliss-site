@@ -4786,6 +4786,58 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-30T07:21:55.590Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0272-1tf76h3.jpg"
+  },
+  {
+   "code": "WB-0273",
+   "name": "Happy New Year 2027 Celebration",
+   "img": "assets/uploads/designs/wb-0273-soxo38.jpg",
+   "tags": [
+    "new year",
+    "2027",
+    "colorful blocks",
+    "festive",
+    "confetti",
+    "ribbons",
+    "fireworks",
+    "cheerful",
+    "celebration",
+    "joyful",
+    "bright colors",
+    "typography",
+    "dce",
+    "adb",
+    "cheers"
+   ],
+   "search": [
+    "new year 2027 wall mural",
+    "happy new year decoration",
+    "colorful new year design",
+    "2027 celebration wall art",
+    "festive wall decal",
+    "bright cheerful mural",
+    "new year greeting wall",
+    "colorful typography wall",
+    "confetti celebration design",
+    "नव वर्ष 2027",
+    "नए साल की दीवार",
+    "happy new year 2027",
+    "colorful blocks design",
+    "festive decoration wall",
+    "new year wishes mural",
+    "bright and joyful wall art"
+   ],
+   "spaces": [
+    "office"
+   ],
+   "styles": [
+    "geometric",
+    "abstract"
+   ],
+   "orient": "tall",
+   "added": "2027-01",
+   "addedAt": "2027-01-02T05:04:59.311Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0273-soxo38.jpg"
   }
  ],
  "edits": {},
@@ -5028,7 +5080,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 272
+  "lastCode": 273
  },
  "faqs": [
   {
@@ -5122,8 +5174,8 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2026-12-30T07:21:58.027Z",
- "by": "Manasa",
+ "updated": "2027-01-02T05:06:07.185Z",
+ "by": "Anil",
  "og": {
   "d:WB-0137": {
    "sig": "1uva2wb",
@@ -5834,6 +5886,12 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0272/card-11ix3ua.jpg",
    "nm": "Flower Garden with Butterflies",
    "q": "11ix3ua"
+  },
+  "d:WB-0273": {
+   "sig": "yzro09",
+   "card": "d/WB-0273/card-yzro09.jpg",
+   "nm": "Happy New Year 2027 Celebration",
+   "q": "yzro09"
   }
  }
 };
