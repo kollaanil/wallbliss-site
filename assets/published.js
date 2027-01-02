@@ -4786,6 +4786,64 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-30T07:21:55.590Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0272-1tf76h3.jpg"
+  },
+  {
+   "code": "WB-0274",
+   "name": "Mount Kailash",
+   "img": "assets/uploads/designs/wb-0274-yoxh65.jpg",
+   "tags": [
+    "mount kailash",
+    "snow-capped mountain",
+    "himalayan landscape",
+    "sacred geography",
+    "spiritual pilgrimage",
+    "golden sunrise",
+    "majestic peaks",
+    "devotional scenery",
+    "nature's grandeur",
+    "serene wilderness",
+    "himalayan terrain",
+    "divine abode",
+    "mountain",
+    "kailash"
+   ],
+   "search": [
+    "mount kailash",
+    "kailash parvat",
+    "sacred mountain",
+    "himalayan peak",
+    "snow mountain wall mural",
+    "spiritual landscape",
+    "kailash mandir",
+    "divine mountain",
+    "mountain scenery",
+    "spiritual wall art",
+    "कैलाश",
+    "sacred peak painting",
+    "sunrise mountain",
+    "majestic landscape",
+    "pilgrimage site",
+    "kailash yatra",
+    "himalaya wall",
+    "mountain devotion",
+    "spiritual home decor",
+    "sacred geography art",
+    "snow peak mural",
+    "kailash temple art"
+   ],
+   "spaces": [
+    "living",
+    "bedroom"
+   ],
+   "styles": [
+    "devotional",
+    "nature"
+   ],
+   "orient": "wide",
+   "added": "2027-01",
+   "addedAt": "2027-01-02T10:56:13.409Z",
+   "pop": 5,
+   "thumb": "assets/uploads/designs/thumbs/wb-0274-yoxh65.jpg"
   }
  ],
  "edits": {},
@@ -5032,7 +5090,7 @@ window.WB_PUBLISHED = {
    "by": "Anil",
    "at": "2026-10-30T10:48:47.817Z"
   },
-  "lastCode": 273
+  "lastCode": 274
  },
  "faqs": [
   {
@@ -5126,7 +5184,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2027-01-02T07:19:20.236Z",
+ "updated": "2027-01-02T10:56:15.652Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
@@ -5848,6 +5906,12 @@ window.WB_PUBLISHED = {
   "t:srinivasa-kalyanam": {
    "sig": "zd9p0p",
    "card": "t/srinivasa-kalyanam/card-zd9p0p.jpg"
+  },
+  "d:WB-0274": {
+   "sig": "852o63",
+   "card": "d/WB-0274/card-852o63.jpg",
+   "nm": "Mount Kailash",
+   "q": "852o63"
   }
  }
 };
