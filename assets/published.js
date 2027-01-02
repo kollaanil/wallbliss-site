@@ -4786,58 +4786,6 @@ window.WB_PUBLISHED = {
    "addedAt": "2026-12-30T07:21:55.590Z",
    "pop": 5,
    "thumb": "assets/uploads/designs/thumbs/wb-0272-1tf76h3.jpg"
-  },
-  {
-   "code": "WB-0273",
-   "name": "Happy New Year 2027 Celebration",
-   "img": "assets/uploads/designs/wb-0273-soxo38.jpg",
-   "tags": [
-    "new year",
-    "2027",
-    "colorful blocks",
-    "festive",
-    "confetti",
-    "ribbons",
-    "fireworks",
-    "cheerful",
-    "celebration",
-    "joyful",
-    "bright colors",
-    "typography",
-    "dce",
-    "adb",
-    "cheers"
-   ],
-   "search": [
-    "new year 2027 wall mural",
-    "happy new year decoration",
-    "colorful new year design",
-    "2027 celebration wall art",
-    "festive wall decal",
-    "bright cheerful mural",
-    "new year greeting wall",
-    "colorful typography wall",
-    "confetti celebration design",
-    "नव वर्ष 2027",
-    "नए साल की दीवार",
-    "happy new year 2027",
-    "colorful blocks design",
-    "festive decoration wall",
-    "new year wishes mural",
-    "bright and joyful wall art"
-   ],
-   "spaces": [
-    "office"
-   ],
-   "styles": [
-    "geometric",
-    "abstract"
-   ],
-   "orient": "tall",
-   "added": "2027-01",
-   "addedAt": "2027-01-02T05:04:59.311Z",
-   "pop": 5,
-   "thumb": "assets/uploads/designs/thumbs/wb-0273-soxo38.jpg"
   }
  ],
  "edits": {},
@@ -5174,8 +5122,8 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2027-01-02T05:08:58.978Z",
- "by": "Anil",
+ "updated": "2027-01-02T07:18:49.595Z",
+ "by": "Manasa",
  "og": {
   "d:WB-0137": {
    "sig": "1uva2wb",
