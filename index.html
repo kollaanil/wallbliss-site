@@ -314,7 +314,7 @@
 <script src="assets/catalogue-data.js"></script>
 <script src="assets/site-data.js"></script>
 <script>/* load the latest published content: a new address every minute, so browsers never show content older than ~1 minute */document.write('<script src="assets/published.js?v=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
-<script src="assets/live.js"></script>
+<script src="assets/live.js?v=20270102a"></script>
 <script src="assets/art.js"></script>
 <script src="assets/ba-carousel.js" defer></script>
 <script src="assets/videos.js" defer></script>
@@ -546,7 +546,7 @@
         </div>
       </div>
       <div class="panel contact-card reveal">
-        <img src="assets/img/logo.png" width="560" height="487" alt="WallBliss Studio logo" style="width:120px">
+        <img src="assets/img/logo-sm.webp" width="280" height="244" alt="WallBliss Studio logo" style="width:120px;height:auto">
         <div class="contact-row"><span>Call or WhatsApp</span><button type="button" class="pc-btn" data-call aria-haspopup="dialog"><svg class="pc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="tnum" data-phone>+91 76767 01113</span><span class="pc-car" aria-hidden="true">▾</span></button></div>
         <div class="contact-row"><span>We serve</span><b>All of Bengaluru (Bangalore)</b></div>
         <div class="contact-row"><span>Company</span><b>WallBliss Studio Pvt. Ltd.</b></div>
@@ -627,10 +627,10 @@
   document.querySelectorAll("[data-real], [data-slot]").forEach(function (a) {
     var d = pickFor(a.dataset.slot) || (a.dataset.real ? realFor(a.dataset.real) : null), pic = a.querySelector(".pic") || a; if (!d) return;
     /* small tiles use the light preview; the big lead story keeps the full picture */
-    var big = a.classList.contains("story") && !a.previousElementSibling, src = d.code && !big && WB.thumb ? WB.thumb(d) : d.img;
+    var big = a.classList.contains("story") && !a.previousElementSibling, src = d.code && !big && WB.thumb ? WB.thumb(d) : d.code && WB.mid ? WB.mid(d) : d.img;
     var u = String(src).replace(/"/g, "&quot;"), bg = String(d.code && WB.thumb ? WB.thumb(d) : d.img).replace(/"/g, "&quot;"), box = document.createElement("span");
     box.className = "fitbox";
-    box.innerHTML = '<img class="fit-bg" src="' + bg + '" alt="" aria-hidden="true" loading="lazy"><img class="fit fade" src="' + u + '" alt="' + String(d.name).replace(/"/g, "&quot;") + '" loading="lazy" decoding="async">';
+    box.innerHTML = '<img class="fit-bg" src="' + bg + '" alt="" aria-hidden="true" loading="lazy"><img class="fit fade" src="' + u + '"' + (src !== d.img && d.img ? ' onerror="this.onerror=null;this.src=\'' + String(d.img).replace(/"/g, "&quot;") + '\'"' : "") + ' alt="' + String(d.name).replace(/"/g, "&quot;") + '" loading="lazy" decoding="async">';
     var c = pic.querySelector("canvas, picture"); if (c) c.replaceWith(box); else pic.insertBefore(box, pic.firstChild);
     if (d.code) hideBadge(box.querySelector("img.fit"), src);
     if (d.code && a.getAttribute("href") && a.getAttribute("href").indexOf("catalogue.html") === 0 && a.classList.contains("story")) a.href = "catalogue.html#" + d.code;

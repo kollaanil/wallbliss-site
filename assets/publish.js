@@ -240,12 +240,20 @@
             if (!im) return;
             var s = Math.min(1, 600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
             c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
-            var x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, c.width, c.height);
+            var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);   /* see-through parts: white, never black */
+            x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, c.width, c.height);
             var url = c.toDataURL("image/webp", 0.78);
-            if (!/^data:image\/webp/.test(url)) url = c.toDataURL("image/jpeg", 0.8);   // browsers that can't write WebP (older Safari)
+            if (!/^data:image\/webp/.test(url)) url = c.toDataURL("image/jpeg", 0.72);   // browsers that can't write WebP (older Safari)
             var m = /^data:image\/(webp|jpeg);base64,(.+)$/.exec(url); if (!m) return;
             var base = d.img.split("/").pop().replace(/\.\w+$/, ""), path = "assets/uploads/designs/thumbs/" + base + "." + (m[1] === "jpeg" ? "jpg" : "webp");
             files.push({ path: path, content: m[2], encoding: "base64" }); d.thumb = path;
+            /* and a medium one (1000 px long side) for phone-size views: designs/mid/<same name>.jpg */
+            var k = Math.min(1, 1000 / Math.max(im.naturalWidth, im.naturalHeight)), c2 = document.createElement("canvas");
+            c2.width = Math.round(im.naturalWidth * k); c2.height = Math.round(im.naturalHeight * k);
+            var x2 = c2.getContext("2d"); x2.fillStyle = "#fff"; x2.fillRect(0, 0, c2.width, c2.height);
+            x2.imageSmoothingQuality = "high"; x2.drawImage(im, 0, 0, c2.width, c2.height);
+            var m2 = /^data:image\/jpeg;base64,(.+)$/.exec(c2.toDataURL("image/jpeg", 0.8));
+            if (m2) files.push({ path: "assets/uploads/designs/mid/" + base + ".jpg", content: m2[1], encoding: "base64" });
           });
         });
       }, Promise.resolve());

@@ -259,3 +259,10 @@ Google One Tap offers "Continue as …" with the account already in the browser;
 - Picking an original in Edit design shows the side-by-side check and "✓ Uploads to Drive when you tap Save" (Remove to drop it). The dialog's main button becomes "Save + upload original (size)" / "Save + replace original"; big files on a phone get a "Wait for Wi-Fi" switch.
 - Closing with a picked but unsaved original asks once: OK saves and uploads, Cancel discards.
 - Note: the Original box only stores the print file in Drive. To redo the website picture (e.g. a black background), use "Change image" at the top of Edit design; it keeps that file as the original too.
+
+## Picture sizes (2 Jan 2027)
+- Three sizes per design: thumbnail (designs/thumbs/, 600 px, ~55 KB), medium (designs/mid/<same name>.jpg, 1000 px, ~150 KB), full (designs/, 1600 px, ~550 KB).
+- Loaders show the thumbnail at once and swap in a sharper one (WB.upgrade): medium on phones/tablets, full on big screens (WB.sharp). A missing medium falls back to full.
+- My Wall: thumbnail on swap, medium after 0.9 s on the same design, next designs preloaded, superseded loads dropped; the picture sent on WhatsApp uses the full one.
+- Dial: sharper picture only after 0.8 s on a design, cancelled by a newer pick or when My Wall opens. Design pop-up: full picture only for "On your wall".
+- Publish makes the thumbnail and the medium picture for every new picture, on a white background.
