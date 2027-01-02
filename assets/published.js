@@ -4961,7 +4961,11 @@ window.WB_PUBLISHED = {
  "reviews": [],
  "settings": {
   "samplesRetired": true,
-  "themes": [],
+  "themes": [
+   {
+    "name": "Srinivasa Kalyanam"
+   }
+  ],
   "tiles": {
    "room-living": [
     "WB-0182"
@@ -5122,7 +5126,7 @@ window.WB_PUBLISHED = {
    "id": "f-how-do-i-book"
   }
  ],
- "updated": "2027-01-02T07:18:49.595Z",
+ "updated": "2027-01-02T07:19:20.236Z",
  "by": "Manasa",
  "og": {
   "d:WB-0137": {
@@ -5840,6 +5844,10 @@ window.WB_PUBLISHED = {
    "card": "d/WB-0273/card-yzro09.jpg",
    "nm": "Happy New Year 2027 Celebration",
    "q": "yzro09"
+  },
+  "t:srinivasa-kalyanam": {
+   "sig": "zd9p0p",
+   "card": "t/srinivasa-kalyanam/card-zd9p0p.jpg"
   }
  }
 };
