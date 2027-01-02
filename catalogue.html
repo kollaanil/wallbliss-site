@@ -90,9 +90,9 @@
 <script src="assets/catalogue-data.js"></script>
 <script src="assets/site-data.js"></script>
 <script>/* load the latest published content: a new address every minute, so browsers never show content older than ~1 minute */document.write('<script src="assets/published.js?v=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
-<script src="assets/live.js"></script>
+<script src="assets/live.js?v=20270102a"></script>
 <script src="assets/art.js"></script>
-<script src="assets/mywall.js?v=20261228c"></script>
+<script src="assets/mywall.js?v=20270102c"></script>
 <script src="assets/search-lexicon.js"></script>
 <script src="assets/search.js"></script>
 <style>
@@ -653,6 +653,9 @@
       els.forEach(function (e, k) { e.setAttribute("aria-selected", k === s); });
       if (s !== cur) { cur = s; show(items[s]); document.getElementById("dl-ctr").textContent = (s + 1) + " / " + items.length; }
     }
+    var upT = 0, fullIm = null;
+    function stopFull() { clearTimeout(upT); if (fullIm) { fullIm.onload = null; fullIm.src = ""; fullIm = null; } }
+    document.addEventListener("wb:mywall-open", stopFull);
     function show(d) {
       if (!d) return;
       var t = WB.thumb(d) || d.img;
@@ -660,7 +663,11 @@
       setTimeout(function () {
         if (items[cur] !== d) return;
         hero.src = t; hero.alt = d.name + " wall design"; hero.classList.remove("out");
-        if (t !== d.img) { var full = new Image(); full.onload = function () { if (items[cur] === d) hero.src = d.img; }; full.src = d.img; }
+        /* the full picture (~550 KB) only once they stop on a design for a moment; a newer pick or My Wall cancels it */
+        stopFull(); if (t !== d.img) upT = setTimeout(function () {
+          if (items[cur] !== d || document.querySelector("dialog[open]")) return;
+          fullIm = WB.upgrade(hero, d, WB.sharp(d, hero.clientWidth), function () { fullIm = null; return items[cur] === d; });
+        }, 800);
       }, 110);
       var rm = d.spaces.slice(0, 2).map(function (s) { return label("spaces", s); }).join(" · ");
       document.getElementById("dl-tags").innerHTML = badge(d) + '<span class="code-t">' + d.code + '</span>' + (rm ? '<span class="dl-rm">· ' + esc(rm) + '</span>' : "");
@@ -878,13 +885,19 @@
     document.getElementById("photo-tools").hidden = v !== "photo";
     c.classList.toggle("photo", v === "photo"); c.style.aspectRatio = "";
     designImg = null;
-    if (cur.img) { designImg = new Image(); designImg.src = cur.img; }
+    if (cur.img && v === "photo") { designImg = new Image(); designImg.src = cur.img; }   /* the full picture only for "On your wall" */
     if (v === "photo") {
       img.hidden = true; c.hidden = false;
       if (!photo) { document.getElementById("wall-file").click(); drawPrompt(c); return; }
       if (designImg && !designImg.complete) designImg.onload = drawPhoto; drawPhoto(); return;
     }
-    if (cur.img && v === "design") { img.src = cur.img; img.alt = cur.name; img.hidden = false; c.hidden = true; return; }
+    if (cur.img && v === "design") {
+      /* small picture at once (usually already loaded from the grid), the sharp one swaps in when it arrives */
+      var d0 = cur, t0 = WB.thumb ? WB.thumb(cur) : cur.img;
+      img.src = t0; img.alt = cur.name; img.hidden = false; c.hidden = true;
+      if (t0 !== cur.img) WB.upgrade(img, cur, WB.sharp(cur, img.parentNode.clientWidth || innerWidth), function () { return cur === d0 && view === "design"; });
+      return;
+    }
     img.hidden = true; c.hidden = false;
     WBArt.draw(c, cur);
   }

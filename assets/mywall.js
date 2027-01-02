@@ -74,14 +74,23 @@
 
   /* ---------- design pictures ---------- */
   function artFor(d, small) {
-    var key = d.code + (small ? "s" : "");
+    var key = d.code + (small === "m" ? "m" : small ? "s" : "");
     if (art[key]) return art[key];
-    var src = small && WB.thumb ? WB.thumb(d) : d.img;
+    var src = small === "m" && WB.mid ? WB.mid(d) : small && WB.thumb ? WB.thumb(d) : d.img;
+    var img0 = null;
     art[key] = new Promise(function (res) {
       if (!src) { var c = document.createElement("canvas"); c.width = 600; c.height = d.orient === "tall" ? 800 : d.orient === "square" ? 600 : 400; if (window.WBArt) WBArt.draw(c, d, { w: c.width, h: c.height }); return res(c); }
-      var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { if (small && d.img) { im.onerror = function () { res(null); }; im.src = d.img; } else res(null); }; im.src = src;
+      var im = img0 = new Image(); im.onload = function () { res(im); }; im.onerror = function () { if (small && d.img) { im.onerror = function () { res(null); }; im.src = d.img; } else res(null); }; im.src = src;
     });
+    art[key].im = img0; art[key].done = false; art[key].then(function () { if (art[key]) art[key].done = true; });
     return art[key];
+  }
+  /* a big picture still loading for a design they already swiped past: stop it, so it doesn't slow the next one */
+  function dropFull(keep) {
+    Object.keys(art).forEach(function (k) {
+      var p = art[k]; if (/s$/.test(k) || k === keep || p.done || !p.im) return;
+      p.im.onload = p.im.onerror = null; p.im.src = ""; delete art[k];
+    });
   }
   function ratio(a) { return a ? (a.naturalWidth || a.width) / (a.naturalHeight || a.height) : 1.5; }
   /* the design on the wall: multiply lets the wall's light and texture show through, a light normal pass keeps colours true */
@@ -269,7 +278,15 @@
     var d = cfg.byCode[code]; if (!d) return;
     cur = d; curArt = null; label(); draw();
     var on = dlg.querySelector('.mw-th[data-code="' + code + '"]'); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-    artFor(d).then(function (a) { if (cur !== d) return; curArt = a; draw(); });
+    /* fast: the small picture (~65 KB) shows at once; the full one (~550 KB) only if they stay on this design */
+    artFor(d, true).then(function (a) { if (cur !== d || (curArt && curArt.full)) return; curArt = a; draw(); });
+    dropFull(d.code); clearTimeout(swap.t); swap.t = setTimeout(function () {
+      if (cur !== d) return;
+      artFor(d, "m").then(function (a) { if (cur !== d || !a) return; a.full = true; curArt = a; draw(); });   /* medium is plenty on a phone; the picture they send uses the full one */
+    }, 900);
+    /* the next and previous designs' small pictures load in the background, so swiping is instant */
+    var list = order || [], i = list.indexOf(d);
+    if (i > -1) [1, -1, 2].forEach(function (k) { var n = list[(i + k + list.length) % list.length]; if (n) artFor(n, true); });
     if (photo) {
       var tried = ss("wb_mw_tried") || [];
       if (tried.indexOf(code) < 0) { tried.push(code); ss("wb_mw_tried", tried); label(); }
@@ -300,6 +317,7 @@
       cur = cfg.byCode[code] || cfg.designs()[0]; paintStrip(); swap(cur.code, via || "open");
       requestAnimationFrame(draw); turnHint();
     };
+    try { document.dispatchEvent(new Event("wb:mywall-open")); } catch (e) {}   /* lets the page stop big downloads that would slow this down */
     track("mywall_open", { code: code || "", via: via || "" });
     if (photo || wall === false) go(); else loadWall().then(go);
   }

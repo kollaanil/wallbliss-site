@@ -158,6 +158,22 @@
     return t && base && t.indexOf("/thumbs/" + base + ".") > -1 ? t : img;
   };
 
+  /* medium picture (1000 px long side, ~150 KB) for phone-size views: same name under designs/mid/.
+     Older designs without one fall back to the full picture (loaders try it, then the full one). */
+  WB.mid = function (d) {
+    var img = (d && d.img) || ""; if (!/^assets\/uploads\/designs\/[^/]+\.\w+$/.test(img)) return img;
+    return img.replace(/designs\/([^/]+)\.\w+$/, "designs/mid/$1.jpg");
+  };
+  /* the right size for a view this wide on this screen: medium on phones and tablets, full on big screens */
+  WB.sharp = function (d, cssW) { return (cssW || innerWidth) * Math.min(devicePixelRatio || 1, 2) > 1100 ? d.img : WB.mid(d); };
+  /* show a picture in steps: what's on screen stays, the sharper one swaps in once loaded (medium falls back to full) */
+  WB.upgrade = function (el, d, src, ok) {
+    var im = new Image();
+    im.onload = function () { if (!ok || ok()) el.src = src; };
+    im.onerror = function () { if (src !== d.img) { src = d.img; im.src = d.img; } };
+    im.src = src; return im;
+  };
+
   /* the admin previews its own draft; everyone else sees the published data */
   if (isAdmin) WB.db.catchUp(RAW);
   var db = isAdmin ? WB.db.load() : PUB;
